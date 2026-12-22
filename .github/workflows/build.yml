@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: apk-build
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -51,9 +55,9 @@ jobs:
       - name: Attach APK to a release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.5
-          name: "شات قروب العواطلية 1.2.5"
-          body: "نسخة الأندرويد: دخول، الغرف، الكتابة، الأعضاء، الخاص، الإشعارات، الهدايا، ملفي، والألعاب."
+          tag_name: v1.2.6
+          name: "شات قروب العواطلية 1.2.6"
+          body: "نسخة الأندرويد 1.2.6: دخول، الغرف، الكتابة، إرسال الصور، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، والألعاب."
           files: build/app/outputs/flutter-apk/app-release.apk
 
   screenshot:
@@ -91,6 +95,9 @@ jobs:
             rm -f state.log logcat.txt
             echo "run=${GITHUB_RUN_ID} sha=${GITHUB_SHA}" > state.log
             adb install -r app-release.apk
+            printf '/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwcJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPDs0NDP/wAALCAABAAEBAREA/8QAFAABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AmAA/9k=' | base64 -d > /tmp/test.jpg
+            adb push /tmp/test.jpg /sdcard/Pictures/test.jpg
+            adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/test.jpg > /dev/null 2>&1 || true
             adb shell settings put secure show_ime_with_hard_keyboard 0
             adb shell settings put secure show_ime_with_hard_keyboard 0 --user 0 2>/dev/null || true
             adb shell settings put global window_animation_scale 0
@@ -129,6 +136,14 @@ jobs:
             sleep 6
             adb exec-out screencap -p > shot-06-sent.png
             { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb shell input tap 1000 2180
+            sleep 4
+            adb exec-out screencap -p > shot-06b-image-picker.png
+            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb shell input tap 180 620
+            sleep 8
+            adb exec-out screencap -p > shot-06c-image-sent.png
+            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
             adb shell input tap 1006 215
             sleep 3
             if adb shell dumpsys input_method | grep -q 'mInputShown=true'; then adb shell input keyevent 4; sleep 2; fi
@@ -158,6 +173,22 @@ jobs:
             adb shell input tap 540 567
             sleep 8
             adb exec-out screencap -p > shot-10-member-with-photo.png
+            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb shell input tap 540 1215
+            sleep 3
+            adb exec-out screencap -p > shot-10b-sarih-dialog.png
+            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb shell input tap 540 1100
+            sleep 2
+            adb shell input text "sarih%sprobe%sfrom%sthe%sapp"
+            sleep 2
+            adb exec-out screencap -p > shot-10c-sarih-typed.png
+            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb shell input keyevent 4
+            sleep 2
+            adb shell input tap 900 1500
+            sleep 5
+            adb exec-out screencap -p > shot-10d-sarih-sent.png
             { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
             adb shell input tap 1006 215
             sleep 3
@@ -225,6 +256,10 @@ jobs:
             sleep 5
             adb exec-out screencap -p > shot-20-my-profile.png
             { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb shell input tap 540 1375
+            sleep 4
+            adb exec-out screencap -p > shot-21-sarih-inbox.png
+            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
             { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
             adb logcat -d > logcat.txt
             [ -s logcat.txt ] || echo "logcat produced no output" > logcat.txt
@@ -237,7 +272,7 @@ jobs:
       - name: Check capture files
         run: |
           echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA" > RUN.txt
-          echo "version=1.2.5" >> RUN.txt
+          echo "version=1.2.6" >> RUN.txt
           echo "shots:" >> RUN.txt
           for f in shot-*.png; do
             sz=$(wc -c < "$f")
@@ -265,7 +300,7 @@ jobs:
       - name: Attach screenshots and logs to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.5
+          tag_name: v1.2.6
           files: |
             shot-*.png
             state.log
