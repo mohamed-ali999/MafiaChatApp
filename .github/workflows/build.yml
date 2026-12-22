@@ -55,3 +55,47 @@ jobs:
           name: "شات قروب العواطلية 1.0"
           body: "أول نسخة من تطبيق الأندرويد: دخول، الغرف، الكتابة، الأعضاء، الخاص، ملفي."
           files: build/app/outputs/flutter-apk/app-release.apk
+
+  screenshot:
+    needs: build
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 45
+    steps:
+      - name: Download APK
+        uses: actions/download-artifact@v4
+        with:
+          name: mafiachat-apk
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run the app on an Android phone emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          script: |
+            adb install -r app-release.apk
+            adb shell am start -n com.mafiachat.mafiachat_app/.MainActivity
+            sleep 25
+            adb exec-out screencap -p > shot-login.png
+            adb shell dumpsys activity activities | grep -i mafiachat | head -3 || true
+
+      - name: Upload screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-screenshot
+          path: shot-login.png
+
+      - name: Attach screenshot to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          files: shot-login.png
