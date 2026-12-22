@@ -133,7 +133,7 @@ jobs:
             sleep 7
             adb exec-out screencap -p > shot-08-member-card.png
             adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
-            adb shell input tap 700 1500
+            adb shell input tap 540 1080
             sleep 5
             adb exec-out screencap -p > shot-09-gifts.png
             adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
@@ -141,52 +141,58 @@ jobs:
             sleep 2
             adb shell input keyevent 4
             sleep 3
+            adb shell input tap 540 1625
+            sleep 7
+            adb exec-out screencap -p > shot-10-member-with-photo.png
+            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell input keyevent 4
+            sleep 3
             adb shell input tap 540 2150
             sleep 5
-            adb exec-out screencap -p > shot-10-dms-tab.png
+            adb exec-out screencap -p > shot-11-dms-tab.png
             adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
             adb shell input tap 540 450
             sleep 6
-            adb exec-out screencap -p > shot-11-dm.png
+            adb exec-out screencap -p > shot-12-dm.png
             adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
             adb shell input keyevent 4
             sleep 3
             adb shell input tap 215 215
             sleep 5
-            adb exec-out screencap -p > shot-12-notifications.png
+            adb exec-out screencap -p > shot-13-notifications.png
             adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
             adb shell input keyevent 4
             sleep 3
             adb shell input tap 324 2150
             sleep 5
-            adb exec-out screencap -p > shot-13-games-tab.png
+            adb exec-out screencap -p > shot-14-games-tab.png
             adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
             adb shell input tap 540 433
             sleep 5
-            adb exec-out screencap -p > shot-14-game-rps.png
-            adb shell input tap 540 1310
+            adb exec-out screencap -p > shot-15-game-rps.png
+            adb shell input tap 540 1913
             sleep 3
-            adb exec-out screencap -p > shot-15-game-rps-played.png
+            adb exec-out screencap -p > shot-16-game-rps-played.png
             adb shell input keyevent 4
             sleep 3
             adb shell input tap 540 687
             sleep 5
-            adb exec-out screencap -p > shot-16-game-sudoku.png
+            adb exec-out screencap -p > shot-17-game-sudoku.png
             adb shell input keyevent 4
             sleep 3
             adb shell input tap 540 941
             sleep 5
-            adb exec-out screencap -p > shot-17-game-snakes.png
+            adb exec-out screencap -p > shot-18-game-snakes.png
             adb shell input keyevent 4
             sleep 3
             adb shell input tap 540 1195
             sleep 5
-            adb exec-out screencap -p > shot-18-game-domino.png
+            adb exec-out screencap -p > shot-19-game-domino.png
             adb shell input keyevent 4
             sleep 3
             adb shell input tap 111 2150
             sleep 5
-            adb exec-out screencap -p > shot-19-my-profile.png
+            adb exec-out screencap -p > shot-20-my-profile.png
             adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
             adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb logcat -d > logcat.txt
