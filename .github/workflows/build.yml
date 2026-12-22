@@ -88,6 +88,8 @@ jobs:
           disable-animations: true
           script: |
             set +e
+            rm -f state.log logcat.txt
+            echo "run=${GITHUB_RUN_ID} sha=${GITHUB_SHA}" > state.log
             adb install -r app-release.apk
             adb shell settings put global window_animation_scale 0
             adb shell settings put global transition_animation_scale 0
@@ -215,11 +217,30 @@ jobs:
             adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb logcat -d > logcat.txt
+            [ -s logcat.txt ] || echo "logcat produced no output" > logcat.txt
             echo "--- crash markers ---"
             grep -c "FATAL EXCEPTION" logcat.txt || true
             grep -c "ANR in com.mafiachat" logcat.txt || true
             echo "--- final focus ---"
             tail -3 state.log
+
+      - name: Check capture files
+        run: |
+          echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA" > RUN.txt
+          echo "version=1.2.5" >> RUN.txt
+          echo "shots:" >> RUN.txt
+          for f in shot-*.png; do
+            sz=$(wc -c < "$f")
+            echo "  $f $sz" >> RUN.txt
+            if [ "$sz" -lt 1000 ]; then
+              echo "EMPTY capture: $f" | tee -a state.log
+              rm -f "$f"
+            fi
+          done
+          [ -s state.log ] || echo "state log empty" > state.log
+          [ -s logcat.txt ] || echo "logcat empty" > logcat.txt
+          cat RUN.txt
+          ls -l shot-*.png state.log logcat.txt
 
       - name: Upload screenshots and logs
         uses: actions/upload-artifact@v4
@@ -229,6 +250,7 @@ jobs:
             shot-*.png
             state.log
             logcat.txt
+            RUN.txt
 
       - name: Attach screenshots and logs to the release
         uses: softprops/action-gh-release@v2
@@ -238,3 +260,4 @@ jobs:
             shot-*.png
             state.log
             logcat.txt
+            RUN.txt
