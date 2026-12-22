@@ -426,7 +426,7 @@ class _SnakesScreenState extends State<SnakesScreen> {
   int _bot = 0;
   int _dice = 0;
   bool _busy = false;
-  String _msg = 'ارمي الزهر';
+  String _msg = 'دورك — ارمي الزهر';
 
   Future<void> _roll() async {
     if (_busy || _me >= 100 || _bot >= 100) return;

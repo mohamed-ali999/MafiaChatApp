@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:firebase_auth/firebase_auth.dart';
@@ -13,6 +14,8 @@ import 'gifts.dart';
 // ---------------------------------------------------------------------------
 // Firebase — نفس مشروع الشات (mafiachat99)
 // ---------------------------------------------------------------------------
+
+const String kAppVersion = '1.2.5';
 
 const String kDbUrl = 'https://mafiachat99-default-rtdb.firebaseio.com';
 
@@ -182,7 +185,7 @@ class AvatarCache {
       for (final k in const ['photo', 'avatar']) {
         final snap = await db.ref('users/$uid/$k').get();
         final v = s(snap.value).trim();
-        if (v.startsWith('http')) {
+        if (v.startsWith('http') || v.startsWith('data:image')) {
           _photo[uid] = v;
           return;
         }
@@ -193,6 +196,71 @@ class AvatarCache {
     } finally {
       _busy.remove(uid);
     }
+  }
+}
+
+class NameCache {
+  static final Map<String, String> _name = <String, String>{};
+  static final Set<String> _busy = <String>{};
+
+  static String? of(String uid) => _name[uid];
+
+  static Future<void> ensure(String uid) async {
+    if (uid.isEmpty || _name.containsKey(uid) || _busy.contains(uid)) return;
+    _busy.add(uid);
+    try {
+      final snap = await db.ref('users/$uid/name').get();
+      _name[uid] = s(snap.value).trim();
+    } catch (_) {
+      _name[uid] = '';
+    } finally {
+      _busy.remove(uid);
+    }
+  }
+}
+
+class DisplayName extends StatefulWidget {
+  const DisplayName({
+    super.key,
+    required this.uid,
+    required this.fallback,
+    this.style,
+    this.maxLines = 1,
+  });
+  final String uid;
+  final String fallback;
+  final TextStyle? style;
+  final int maxLines;
+
+  @override
+  State<DisplayName> createState() => _DisplayNameState();
+}
+
+class _DisplayNameState extends State<DisplayName> {
+  String? _name;
+
+  @override
+  void initState() {
+    super.initState();
+    _name = NameCache.of(widget.uid);
+    if (_name == null) {
+      NameCache.ensure(widget.uid).then((_) {
+        if (!mounted) return;
+        setState(() => _name = NameCache.of(widget.uid));
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final n = _name;
+    final shown = (n == null || n.isEmpty) ? widget.fallback : n;
+    return Text(
+      shown,
+      maxLines: widget.maxLines,
+      overflow: TextOverflow.ellipsis,
+      style: widget.style,
+    );
   }
 }
 
@@ -247,6 +315,24 @@ class _AvatarState extends State<Avatar> {
       ),
     );
     if (url == null || url.isEmpty) return fallback;
+    if (url.startsWith('data:image')) {
+      final i = url.indexOf('base64,');
+      if (i < 0) return fallback;
+      try {
+        final bytes = base64Decode(url.substring(i + 7));
+        return ClipOval(
+          child: Image.memory(
+            bytes,
+            width: widget.size,
+            height: widget.size,
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => fallback,
+          ),
+        );
+      } catch (_) {
+        return fallback;
+      }
+    }
     return ClipOval(
       child: Image.network(
         url,
@@ -1317,7 +1403,12 @@ class _MembersTabState extends State<MembersTab> {
                   final name = rows[idx].value;
                   return ListTile(
                     leading: Avatar(uid: u, name: name, size: 40),
-                    title: Text(name, style: const TextStyle(color: kText)),
+                    title: DisplayName(
+                        uid: u,
+                        fallback: name,
+                        style: const TextStyle(color: kText)),
+                    subtitle: Text('@$name',
+                        style: const TextStyle(color: kMuted, fontSize: 11)),
                     trailing: const Icon(Icons.chevron_right, color: kMuted),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(
                       builder: (_) => ProfileScreen(
@@ -1641,7 +1732,10 @@ class DmsTab extends StatelessWidget {
             final name = nameOf(other);
             return ListTile(
               leading: Avatar(uid: other, name: name, size: 40),
-              title: Text(name, style: const TextStyle(color: kText)),
+              title: DisplayName(
+                  uid: other,
+                  fallback: name,
+                  style: const TextStyle(color: kText)),
               subtitle: Text(
                 s(it['lastText']).isEmpty ? '—' : s(it['lastText']),
                 maxLines: 1,
@@ -2133,7 +2227,7 @@ class MeTab extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         const Center(
-          child: Text('النسخة 1.0 — الغرف والكتابة والخاص',
+          child: Text('النسخة $kAppVersion — الغرف والكتابة والخاص',
               style: TextStyle(color: kMuted, fontSize: 11)),
         ),
       ],
