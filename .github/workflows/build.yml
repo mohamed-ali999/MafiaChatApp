@@ -94,20 +94,21 @@ jobs:
             adb shell input keyevent 4 || true
             sleep 3
             adb exec-out screencap -p > shot-login.png
-            if [ -n "$TEST_USER" ] && [ -n "$TEST_PASS" ]; then
-              adb shell input keyevent 61 || true
-              sleep 1
-              adb shell input text "$TEST_USER" || true
-              sleep 1
-              adb shell input keyevent 61 || true
-              sleep 1
-              adb shell input text "$TEST_PASS" || true
-              sleep 1
-              adb exec-out screencap -p > shot-filled.png
-              adb shell input keyevent 66 || true
-              sleep 15
-              adb exec-out screencap -p > shot-after-login.png
-            fi
+            adb shell input keyevent 61 || true
+            sleep 1
+            adb shell input text "$TEST_USER" || true
+            sleep 1
+            adb shell input keyevent 61 || true
+            sleep 1
+            adb shell input text "$TEST_PASS" || true
+            sleep 1
+            adb exec-out screencap -p > shot-filled.png
+            adb shell input keyevent 66 || true
+            sleep 15
+            adb exec-out screencap -p > shot-after-login.png
+            adb shell input tap 540 290 || true
+            sleep 8
+            adb exec-out screencap -p > shot-room.png
             adb shell dumpsys window | grep -i mafiachat | head -3 || true
 
       - name: Upload screenshot
