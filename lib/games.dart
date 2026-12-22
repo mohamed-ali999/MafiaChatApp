@@ -10,11 +10,9 @@ class GamesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('الألعاب')),
-      body: ListView(
-        padding: const EdgeInsets.all(14),
-        children: [
+    return ListView(
+      padding: const EdgeInsets.all(14),
+      children: [
           _tile(
             context,
             emoji: '✊',
@@ -31,14 +29,14 @@ class GamesScreen extends StatelessWidget {
           ),
           _tile(
             context,
-            emoji: '🎲',
+            emoji: '🐍',
             name: 'سلم وتعبان',
             sub: '100 خانة — ضد البوت',
             builder: (_) => const SnakesScreen(),
           ),
           _tile(
             context,
-            emoji: '🁣',
+            emoji: '🎲',
             name: 'دومينو',
             sub: 'ضد البوت — 7 قطع لكل واحد',
             builder: (_) => const DominoScreen(),
@@ -49,8 +47,7 @@ class GamesScreen extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(color: kMuted, fontSize: 12, height: 1.5),
           ),
-        ],
-      ),
+      ],
     );
   }
 
@@ -89,7 +86,7 @@ class GamesScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Icon(Icons.chevron_left, color: kMuted),
+                const Icon(Icons.chevron_right, color: kMuted),
               ],
             ),
           ),

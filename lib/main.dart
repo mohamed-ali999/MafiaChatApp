@@ -620,7 +620,12 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final titles = ['الغرف', 'الأعضاء', 'الخاص', 'الألعاب', 'ملفي'];
-    return Scaffold(
+    return PopScope(
+      canPop: _tab == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && _tab != 0) setState(() => _tab = 0);
+      },
+      child: Scaffold(
       appBar: AppBar(
         title: Text(titles[_tab]),
         actions: [
@@ -665,6 +670,7 @@ class _HomeScreenState extends State<HomeScreen> {
           NavigationDestination(icon: Icon(Icons.extension_outlined), label: 'الألعاب'),
           NavigationDestination(icon: Icon(Icons.person_outline), label: 'ملفي'),
         ],
+      ),
       ),
     );
   }
@@ -794,7 +800,7 @@ class RoomsTab extends StatelessWidget {
                             if (locked || hasPass)
                               const Icon(Icons.lock_outline, color: kMuted, size: 18)
                             else
-                              const Icon(Icons.chevron_left, color: kMuted),
+                              const Icon(Icons.chevron_right, color: kMuted),
                           ],
                         );
                       }),
@@ -1312,7 +1318,7 @@ class _MembersTabState extends State<MembersTab> {
                   return ListTile(
                     leading: Avatar(uid: u, name: name, size: 40),
                     title: Text(name, style: const TextStyle(color: kText)),
-                    trailing: const Icon(Icons.chevron_left, color: kMuted),
+                    trailing: const Icon(Icons.chevron_right, color: kMuted),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(
                       builder: (_) => ProfileScreen(
                           uid: u,
