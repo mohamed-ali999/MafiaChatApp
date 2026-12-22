@@ -51,8 +51,8 @@ jobs:
       - name: Attach APK to a release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.2
-          name: "شات قروب العواطلية 1.2.2"
+          tag_name: v1.2.3
+          name: "شات قروب العواطلية 1.2.3"
           body: "أول نسخة من تطبيق الأندرويد: دخول، الغرف، الكتابة، الأعضاء، الخاص، ملفي."
           files: build/app/outputs/flutter-apk/app-release.apk
 
@@ -73,10 +73,13 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      - name: Write test credentials to files
+        run: |
+          printf '%s' "${{ secrets.TEST_USER }}" > .ci_user
+          printf '%s' "${{ secrets.TEST_PASS }}" > .ci_pass
+          wc -c .ci_user .ci_pass
+
       - name: Run the app on an Android phone emulator
-        env:
-          TEST_USER: ${{ secrets.TEST_USER }}
-          TEST_PASS: ${{ secrets.TEST_PASS }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -90,8 +93,55 @@ jobs:
             adb shell settings put global transition_animation_scale 0
             adb shell settings put global animator_duration_scale 0
             adb shell am start -n com.mafiachat.mafiachat_app/.MainActivity
-            sleep 35
-            adb exec-out screencap -p > shot-login.png
+            sleep 30
+            adb exec-out screencap -p > shot-01-login.png
+            adb shell input tap 540 1191
+            sleep 3
+            adb exec-out screencap -p > shot-02-focus-user.png
+            adb shell input text "$(cat .ci_user)"
+            sleep 1
+            adb shell input keyevent 66
+            sleep 2
+            adb shell input text "$(cat .ci_pass)"
+            sleep 1
+            adb exec-out screencap -p > shot-03-filled.png
+            adb shell input keyevent 66
+            sleep 15
+            adb exec-out screencap -p > shot-04-rooms.png
+            adb shell input tap 540 300
+            sleep 8
+            adb exec-out screencap -p > shot-05-room.png
+            adb shell input tap 540 2200
+            sleep 2
+            adb shell input text "hello from the app"
+            sleep 1
+            adb shell input keyevent 66
+            sleep 6
+            adb exec-out screencap -p > shot-06-sent.png
+            adb shell input keyevent 4
+            sleep 3
+            adb shell input tap 324 2230
+            sleep 5
+            adb exec-out screencap -p > shot-07-members.png
+            adb shell input tap 540 420
+            sleep 6
+            adb exec-out screencap -p > shot-08-profile.png
+            adb shell input keyevent 4
+            sleep 2
+            adb shell input tap 540 2230
+            sleep 4
+            adb exec-out screencap -p > shot-09-dms.png
+            adb shell input tap 972 130
+            sleep 5
+            adb exec-out screencap -p > shot-10-notifs.png
+            adb shell input keyevent 4
+            sleep 2
+            adb shell input tap 756 2230
+            sleep 4
+            adb exec-out screencap -p > shot-11-games.png
+            adb shell input tap 540 300
+            sleep 4
+            adb exec-out screencap -p > shot-12-game1.png
             adb shell dumpsys window | grep -i mafiachat | head -3 || true
 
       - name: Upload screenshot
@@ -103,5 +153,5 @@ jobs:
       - name: Attach screenshot to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.2
+          tag_name: v1.2.3
           files: shot-*.png
