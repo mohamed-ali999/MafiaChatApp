@@ -1011,26 +1011,55 @@ class _MembersTabState extends State<MembersTab> {
 // كارت البروفايل
 // ---------------------------------------------------------------------------
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key, required this.uid, required this.fallbackName});
   final String uid;
   final String fallbackName;
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  late final Future<Map<String, dynamic>> _data = _load();
+
+  // الموقع بيقرا حقول البروفايل حقل حقل (القواعد بتمنع قراءة عقدة عضو كاملة
+  // للعضو العادي)، فبنعمل نفس الحاجة.
+  Future<Map<String, dynamic>> _load() async {
+    const keys = [
+      'name',
+      'username',
+      'role',
+      'bio',
+      'coins',
+      'gold',
+      'msgCount',
+      'avatar',
+      'profLock'
+    ];
+    final out = <String, dynamic>{};
+    await Future.wait(keys.map((k) async {
+      try {
+        final snap = await db.ref('users/${widget.uid}/$k').get();
+        if (snap.value != null) out[k] = snap.value;
+      } catch (_) {}
+    }));
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('الملف')),
-      body: FutureBuilder<DataSnapshot>(
-        future: db.ref('users/$uid').get(),
+      body: FutureBuilder<Map<String, dynamic>>(
+        future: _data,
         builder: (context, snap) {
-          Map<String, dynamic> u = <String, dynamic>{};
-          var denied = false;
-          if (snap.hasData) u = asMap(snap.data!.value);
-          if (snap.hasError) denied = true;
+          final u = snap.data ?? <String, dynamic>{};
+          final loading = snap.connectionState == ConnectionState.waiting;
           final name = s(u['name']).isNotEmpty
               ? s(u['name'])
-              : (s(u['username']).isNotEmpty ? s(u['username']) : fallbackName);
+              : (s(u['username']).isNotEmpty ? s(u['username']) : widget.fallbackName);
           final role = s(u['role']).isEmpty ? 'member' : s(u['role']);
+          final locked = u['profLock'] == true;
           return ListView(
             padding: const EdgeInsets.all(20),
             children: [
@@ -1063,6 +1092,17 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 18),
+              if (loading)
+                const Padding(
+                  padding: EdgeInsets.all(20),
+                  child: Center(child: CircularProgressIndicator(color: kAccent)),
+                ),
+              if (locked)
+                const Padding(
+                  padding: EdgeInsets.all(10),
+                  child: Text('الملف مقفول',
+                      textAlign: TextAlign.center, style: TextStyle(color: kMuted)),
+                ),
               if (s(u['bio']).isNotEmpty)
                 Card(
                   color: kCard,
@@ -1071,18 +1111,7 @@ class ProfileScreen extends StatelessWidget {
                     child: Text(s(u['bio']), style: const TextStyle(color: kText)),
                   ),
                 ),
-              if (snap.connectionState == ConnectionState.waiting)
-                const Padding(
-                  padding: EdgeInsets.all(20),
-                  child: Center(child: CircularProgressIndicator(color: kAccent)),
-                ),
-              if (denied)
-                const Padding(
-                  padding: EdgeInsets.all(12),
-                  child: Text('الملف مش متاح للعرض من التطبيق',
-                      textAlign: TextAlign.center, style: TextStyle(color: kMuted)),
-                ),
-              if (u.isNotEmpty) ...[
+              if (u.isNotEmpty && !locked) ...[
                 const SizedBox(height: 10),
                 _kv('النقاط', '${i(u['coins'])}'),
                 _kv('الذهب', '${i(u['gold'])}'),
