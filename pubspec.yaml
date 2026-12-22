@@ -1,7 +1,7 @@
 name: mafiachat_app
 description: "شات قروب العواطلية — تطبيق أندرويد"
 publish_to: 'none'
-version: 1.2.6+10
+version: 1.2.7+11
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -15,6 +15,9 @@ dependencies:
   firebase_auth: any
   firebase_database: any
   image_picker: any
+  video_player: any
+  path_provider: any
+  flutter_webrtc: any
 
 dev_dependencies:
   flutter_test:
