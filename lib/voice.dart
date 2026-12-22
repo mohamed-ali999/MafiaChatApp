@@ -1,0 +1,363 @@
+import 'dart:async';
+
+import 'package:firebase_database/firebase_database.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_webrtc/flutter_webrtc.dart';
+
+import 'main.dart'
+    show db, s, i, asMap, nowMs, kAccent, kCard, kCard2, kText, kMuted, DisplayName;
+
+/// Same ICE servers the site uses.
+const Map<String, dynamic> _rtcConfig = {
+  'iceServers': [
+    {
+      'urls': ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302']
+    },
+    {
+      'urls': [
+        'turn:global.relay.metered.ca:80',
+        'turn:global.relay.metered.ca:80?transport=tcp',
+        'turn:global.relay.metered.ca:443',
+        'turns:global.relay.metered.ca:443?transport=tcp'
+      ],
+      'username': '96b589bea5e4c0041fce0136',
+      'credential': '3JvqakLWH4xCne5V'
+    }
+  ]
+};
+
+/// Mic seats for a room, with real WebRTC audio between everyone on mic.
+/// Node shapes match the site: mics/{room}/{seat} = uid and
+/// signal/{room}/{uidA__uidB}/{offer|answer|ice/{uid}}.
+class VoiceBar extends StatefulWidget {
+  const VoiceBar({
+    super.key,
+    required this.roomId,
+    required this.me,
+    required this.myName,
+  });
+  final String roomId;
+  final String me;
+  final String myName;
+
+  @override
+  State<VoiceBar> createState() => _VoiceBarState();
+}
+
+class _VoiceBarState extends State<VoiceBar> {
+  StreamSubscription<DatabaseEvent>? _micSub;
+  Map<String, dynamic> _mics = <String, dynamic>{};
+  int _seats = 3;
+  int? _mySeat;
+  bool _muted = false;
+  bool _busy = false;
+  MediaStream? _local;
+  final Map<String, RTCPeerConnection> _peers = <String, RTCPeerConnection>{};
+  final Map<String, StreamSubscription<DatabaseEvent>> _sig =
+      <String, StreamSubscription<DatabaseEvent>>{};
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSeatCount();
+    _micSub = db.ref('mics/${widget.roomId}').onValue.listen((e) {
+      final v = asMap(e.snapshot.value);
+      if (!mounted) return;
+      setState(() {
+        _mics = v;
+        final mine = v.entries
+            .where((x) => s(x.value) == widget.me)
+            .map((x) => int.tryParse(x.key))
+            .whereType<int>()
+            .toList();
+        _mySeat = mine.isEmpty ? null : mine.first;
+      });
+      _syncPeers();
+    }, onError: (_) {});
+  }
+
+  Future<void> _loadSeatCount() async {
+    try {
+      final snap = await db.ref('rooms/${widget.roomId}/maxMics').get();
+      final n = i(snap.value);
+      if (!mounted) return;
+      setState(() => _seats = n > 0 ? (n > 8 ? 8 : n) : 3);
+    } catch (_) {}
+  }
+
+  @override
+  void dispose() {
+    _micSub?.cancel();
+    for (final x in _sig.values) {
+      x.cancel();
+    }
+    for (final p in _peers.values) {
+      p.close();
+    }
+    _local?.getTracks().forEach((t) => t.stop());
+    _local?.dispose();
+    super.dispose();
+  }
+
+  String _pair(String other) {
+    final l = [widget.me, other]..sort();
+    return '${l[0]}__${l[1]}';
+  }
+
+  void _syncPeers() {
+    if (_local == null) return;
+    final uids = _mics.values
+        .map((v) => s(v))
+        .where((u) => u.isNotEmpty && u != widget.me)
+        .toSet();
+    for (final u in uids) {
+      if (!_peers.containsKey(u)) _connect(u);
+    }
+    for (final u in _peers.keys.toList()) {
+      if (!uids.contains(u)) _close(u);
+    }
+  }
+
+  Future<void> _connect(String other) async {
+    final local = _local;
+    if (local == null) return;
+    final pair = _pair(other);
+    final offerer = widget.me.compareTo(other) < 0;
+    RTCPeerConnection pc;
+    try {
+      pc = await createPeerConnection(_rtcConfig);
+    } catch (_) {
+      return;
+    }
+    _peers[other] = pc;
+    for (final t in local.getTracks()) {
+      try {
+        await pc.addTrack(t, local);
+      } catch (_) {}
+    }
+    pc.onIceCandidate = (c) {
+      if (c.candidate == null) return;
+      db.ref('signal/${widget.roomId}/$pair/ice/${widget.me}').push().set({
+        'from': widget.me,
+        'cand': c.toMap(),
+        'ts': nowMs(),
+      }).catchError((_) {});
+    };
+
+    _sig['sig_$other'] =
+        db.ref('signal/${widget.roomId}/$pair').onValue.listen((e) async {
+      final v = asMap(e.snapshot.value);
+      try {
+        if (offerer) {
+          final sdp = asMap(asMap(v['answer'])['sdp']);
+          if (sdp.isNotEmpty &&
+              pc.signalingState !=
+                  RTCSignalingState.RTCSignalingStateStable) {
+            await pc.setRemoteDescription(
+                RTCSessionDescription(s(sdp['sdp']), s(sdp['type'])));
+          }
+        } else {
+          final sdp = asMap(asMap(v['offer'])['sdp']);
+          if (sdp.isNotEmpty && pc.getRemoteDescription() == null) {
+            await pc.setRemoteDescription(
+                RTCSessionDescription(s(sdp['sdp']), s(sdp['type'])));
+            final a = await pc.createAnswer();
+            await pc.setLocalDescription(a);
+            await db.ref('signal/${widget.roomId}/$pair/answer').set({
+              'from': widget.me,
+              'sdp': {'type': 'answer', 'sdp': a.sdp},
+              'ts': nowMs(),
+            });
+          }
+        }
+      } catch (_) {}
+    }, onError: (_) {});
+
+    _sig['ice_$other'] =
+        db.ref('signal/${widget.roomId}/$pair/ice/$other').onValue.listen((e) async {
+      final m = asMap(e.snapshot.value);
+      for (final row in m.values) {
+        final cand = asMap(asMap(row)['cand']);
+        if (cand.isEmpty) continue;
+        try {
+          await pc.addCandidate(RTCIceCandidate(
+            s(cand['candidate']),
+            s(cand['sdpMid']),
+            i(cand['sdpMLineIndex']),
+          ));
+        } catch (_) {}
+      }
+    }, onError: (_) {});
+
+    if (offerer) {
+      try {
+        final o = await pc.createOffer();
+        await pc.setLocalDescription(o);
+        await db.ref('signal/${widget.roomId}/$pair/offer').set({
+          'from': widget.me,
+          'sdp': {'type': 'offer', 'sdp': o.sdp},
+          'ts': nowMs(),
+        });
+      } catch (_) {}
+    }
+  }
+
+  Future<void> _close(String other) async {
+    await _sig.remove('sig_$other')?.cancel();
+    await _sig.remove('ice_$other')?.cancel();
+    final pc = _peers.remove(other);
+    try {
+      await pc?.close();
+    } catch (_) {}
+    final pair = _pair(other);
+    try {
+      await db.ref('signal/${widget.roomId}/$pair').remove();
+    } catch (_) {}
+  }
+
+  Future<void> _join(int seat) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      _local = await navigator.mediaDevices.getUserMedia({
+        'audio': true,
+        'video': false,
+      });
+      final ref = db.ref('mics/${widget.roomId}/$seat');
+      await ref.set(widget.me);
+      try {
+        await ref.onDisconnect().remove();
+      } catch (_) {}
+      if (!mounted) return;
+      setState(() {
+        _mySeat = seat;
+        _muted = false;
+      });
+      _syncPeers();
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: const Text('مش عارف أفتح المايك — اتأكد من إذن المايك'),
+          backgroundColor: kCard2,
+        ));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _leave() async {
+    final seat = _mySeat;
+    for (final u in _peers.keys.toList()) {
+      await _close(u);
+    }
+    _local?.getTracks().forEach((t) => t.stop());
+    await _local?.dispose();
+    _local = null;
+    if (seat != null) {
+      final ref = db.ref('mics/${widget.roomId}/$seat');
+      try {
+        await ref.onDisconnect().cancel();
+      } catch (_) {}
+      try {
+        await ref.remove();
+      } catch (_) {}
+    }
+    if (mounted) {
+      setState(() {
+        _mySeat = null;
+        _muted = false;
+      });
+    }
+  }
+
+  void _toggleMute() {
+    final l = _local;
+    if (l == null) return;
+    final on = !_muted;
+    for (final t in l.getAudioTracks()) {
+      t.enabled = !on;
+    }
+    setState(() => _muted = on);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final seats = List.generate(_seats, (k) => k + 1);
+    return Container(
+      color: kCard,
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      child: Row(
+        children: [
+          const Icon(Icons.mic, size: 16, color: kMuted),
+          const SizedBox(width: 6),
+          Expanded(
+            child: SizedBox(
+              height: 40,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                children: [
+                  for (final n in seats)
+                    _seatChip(n, s(_mics['$n'])),
+                ],
+              ),
+            ),
+          ),
+          if (_mySeat != null)
+            IconButton(
+              onPressed: _toggleMute,
+              icon: Icon(_muted ? Icons.mic_off : Icons.mic,
+                  color: _muted ? const Color(0xFFF87171) : kAccent),
+              tooltip: _muted ? 'شغّل المايك' : 'اكتم',
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _seatChip(int seat, String uid) {
+    final mine = uid == widget.me;
+    final empty = uid.isEmpty;
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(end: 6),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(10),
+        onTap: _busy
+            ? null
+            : () {
+                if (mine) {
+                  _leave();
+                } else if (empty && _mySeat == null) {
+                  _join(seat);
+                }
+              },
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          decoration: BoxDecoration(
+            color: empty ? kCard2 : (mine ? kAccent : kCard2),
+            borderRadius: BorderRadius.circular(10),
+            border: mine ? Border.all(color: Colors.white24) : null,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(empty ? Icons.add : Icons.mic,
+                  size: 14, color: empty ? kMuted : Colors.white),
+              const SizedBox(width: 4),
+              if (!empty)
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 90),
+                  child: DisplayName(
+                    uid: uid,
+                    fallback: uid,
+                    maxLines: 1,
+                    style: const TextStyle(color: Colors.white, fontSize: 12),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
