@@ -51,15 +51,14 @@ jobs:
       - name: Attach APK to a release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.4
-          name: "شات قروب العواطلية 1.2.4"
+          tag_name: v1.2.5
+          name: "شات قروب العواطلية 1.2.5"
           body: "نسخة الأندرويد: دخول، الغرف، الكتابة، الأعضاء، الخاص، الإشعارات، الهدايا، ملفي، والألعاب."
           files: build/app/outputs/flutter-apk/app-release.apk
 
   screenshot:
     needs: build
     runs-on: ubuntu-latest
-    continue-on-error: true
     timeout-minutes: 45
     steps:
       - name: Download APK
@@ -92,9 +91,11 @@ jobs:
             adb shell settings put global window_animation_scale 0
             adb shell settings put global transition_animation_scale 0
             adb shell settings put global animator_duration_scale 0
+            adb shell dumpsys package com.mafiachat.mafiachat_app | grep -m1 versionName
             adb shell am start -n com.mafiachat.mafiachat_app/.MainActivity
             sleep 30
             adb exec-out screencap -p > shot-01-login.png
+            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log
             adb shell input tap 540 1191
             sleep 2
             adb shell input text "$(cat .ci_user)"
@@ -103,14 +104,16 @@ jobs:
             sleep 1
             adb shell input text "$(cat .ci_pass)"
             sleep 1
-            adb exec-out screencap -p > shot-02-typed.png
+            adb exec-out screencap -p > shot-02-login-typed.png
             adb shell input keyevent 66
             sleep 20
-            adb exec-out screencap -p > shot-03-rooms.png
-            adb shell input tap 540 400
+            adb exec-out screencap -p > shot-03-room-list.png
+            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log
+            adb shell input tap 540 430
             sleep 8
             adb exec-out screencap -p > shot-04-room.png
-            adb shell input tap 540 2130
+            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log
+            adb shell input tap 540 2180
             sleep 2
             adb shell input text "hello from the app"
             sleep 1
@@ -118,70 +121,94 @@ jobs:
             adb shell input keyevent 66
             sleep 6
             adb exec-out screencap -p > shot-06-sent.png
+            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log
             adb shell input keyevent 4
             sleep 3
-            adb shell input tap 324 2230
+            adb shell input tap 756 2150
             sleep 5
-            adb exec-out screencap -p > shot-07-members.png
-            adb shell input tap 540 520
+            adb exec-out screencap -p > shot-07-members-tab.png
+            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log
+            adb shell input tap 540 560
             sleep 7
-            adb exec-out screencap -p > shot-08-profile.png
+            adb exec-out screencap -p > shot-08-member-card.png
+            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log
             adb shell input tap 700 1500
             sleep 5
             adb exec-out screencap -p > shot-09-gifts.png
+            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log
             adb shell input keyevent 4
             sleep 2
             adb shell input keyevent 4
             sleep 3
-            adb shell input tap 540 2230
+            adb shell input tap 540 2150
             sleep 5
-            adb exec-out screencap -p > shot-10-dms.png
-            adb shell input tap 540 400
+            adb exec-out screencap -p > shot-10-dms-tab.png
+            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log
+            adb shell input tap 540 450
             sleep 6
             adb exec-out screencap -p > shot-11-dm.png
+            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log
             adb shell input keyevent 4
             sleep 3
-            adb shell input tap 972 130
+            adb shell input tap 215 215
             sleep 5
-            adb exec-out screencap -p > shot-12-notifs.png
+            adb exec-out screencap -p > shot-12-notifications.png
+            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log
             adb shell input keyevent 4
             sleep 3
-            adb shell input tap 756 2230
+            adb shell input tap 324 2150
             sleep 5
-            adb exec-out screencap -p > shot-13-games.png
-            adb shell input tap 540 340
+            adb exec-out screencap -p > shot-13-games-tab.png
+            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log
+            adb shell input tap 540 433
             sleep 5
-            adb exec-out screencap -p > shot-14-game1.png
+            adb exec-out screencap -p > shot-14-game-rps.png
+            adb shell input tap 540 1310
+            sleep 3
+            adb exec-out screencap -p > shot-15-game-rps-played.png
             adb shell input keyevent 4
             sleep 3
-            adb shell input tap 540 560
+            adb shell input tap 540 687
             sleep 5
-            adb exec-out screencap -p > shot-15-game2.png
+            adb exec-out screencap -p > shot-16-game-sudoku.png
             adb shell input keyevent 4
             sleep 3
-            adb shell input tap 540 780
+            adb shell input tap 540 941
             sleep 5
-            adb exec-out screencap -p > shot-16-game3.png
+            adb exec-out screencap -p > shot-17-game-snakes.png
             adb shell input keyevent 4
             sleep 3
-            adb shell input tap 540 1000
+            adb shell input tap 540 1195
             sleep 5
-            adb exec-out screencap -p > shot-17-game4.png
+            adb exec-out screencap -p > shot-18-game-domino.png
             adb shell input keyevent 4
             sleep 3
-            adb shell input tap 972 2230
+            adb shell input tap 111 2150
             sleep 5
-            adb exec-out screencap -p > shot-18-me.png
-            adb shell dumpsys package com.mafiachat.mafiachat_app | grep -m1 versionName || true
+            adb exec-out screencap -p > shot-19-my-profile.png
+            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log
+            adb logcat -d > logcat.txt
+            echo "--- crash markers ---"
+            grep -c "FATAL EXCEPTION" logcat.txt || true
+            grep -c "ANR in com.mafiachat" logcat.txt || true
+            echo "--- final focus ---"
+            tail -3 state.log
 
-      - name: Upload screenshots
+      - name: Upload screenshots and logs
         uses: actions/upload-artifact@v4
         with:
-          name: app-screenshots
-          path: shot-*.png
+          name: app-walkthrough
+          path: |
+            shot-*.png
+            state.log
+            logcat.txt
 
-      - name: Attach screenshots to the release
+      - name: Attach screenshots and logs to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.4
-          files: shot-*.png
+          tag_name: v1.2.5
+          files: |
+            shot-*.png
+            state.log
+            logcat.txt
