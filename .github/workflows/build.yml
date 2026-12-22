@@ -91,9 +91,9 @@ jobs:
             adb shell settings put global animator_duration_scale 0
             adb shell am start -n com.mafiachat.mafiachat_app/.MainActivity
             sleep 30
-            adb shell input keyevent 4 || true
-            sleep 3
             adb exec-out screencap -p > shot-login.png
+            adb shell am start -n com.mafiachat.mafiachat_app/.MainActivity || true
+            sleep 3
             adb shell input keyevent 61 || true
             sleep 1
             adb shell input text "$TEST_USER" || true
