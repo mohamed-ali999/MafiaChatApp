@@ -141,8 +141,14 @@ jobs:
             sleep 2
             adb shell input keyevent 4
             sleep 3
-            adb shell input tap 540 1625
-            sleep 7
+            adb shell input tap 540 390
+            sleep 2
+            adb shell input text "mohamed"
+            sleep 2
+            adb shell input keyevent 4
+            sleep 2
+            adb shell input tap 540 560
+            sleep 8
             adb exec-out screencap -p > shot-10-member-with-photo.png
             adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
             adb shell input keyevent 4
