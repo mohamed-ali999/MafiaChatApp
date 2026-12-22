@@ -96,9 +96,8 @@ jobs:
             echo "run=${GITHUB_RUN_ID} sha=${GITHUB_SHA}" > state.log
             adb install -r app-release.apk
             adb shell pm grant com.mafiachat.mafiachat_app android.permission.RECORD_AUDIO || true
-            printf '/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwcJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPDs0NDP/wAALCAABAAEBAREA/8QAFAABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AmAA/9k=' | base64 -d > /tmp/test.jpg
-            adb push /tmp/test.jpg /sdcard/Pictures/test.jpg
-            adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/test.jpg > /dev/null 2>&1 || true
+            adb shell screencap -p /sdcard/Pictures/test.png || true
+            adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/test.png > /dev/null 2>&1 || true
             adb shell settings put secure show_ime_with_hard_keyboard 0
             adb shell settings put secure show_ime_with_hard_keyboard 0 --user 0 2>/dev/null || true
             adb shell settings put global window_animation_scale 0
