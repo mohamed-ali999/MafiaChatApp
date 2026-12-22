@@ -96,7 +96,7 @@ jobs:
             adb shell am start -n com.mafiachat.mafiachat_app/.MainActivity
             sleep 30
             adb exec-out screencap -p > shot-01-login.png
-            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell input tap 540 1191
             sleep 2
             adb shell input text "$(cat .ci_user)"
@@ -106,39 +106,39 @@ jobs:
             adb shell input text "$(cat .ci_pass)"
             sleep 1
             adb exec-out screencap -p > shot-02-login-typed.png
-            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell input keyevent 66
             sleep 20
             adb exec-out screencap -p > shot-03-room-list.png
-            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell input tap 540 430
             sleep 8
             adb exec-out screencap -p > shot-04-room.png
-            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell input tap 540 2180
             sleep 2
             adb shell input text "hello from the app"
             sleep 1
             adb exec-out screencap -p > shot-05-composing.png
-            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell input keyevent 66
             sleep 6
             adb exec-out screencap -p > shot-06-sent.png
-            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell input tap 1006 215
             sleep 3
             adb shell input tap 756 2150
             sleep 5
             adb exec-out screencap -p > shot-07-members-tab.png
-            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell input tap 540 560
             sleep 7
             adb exec-out screencap -p > shot-08-member-card.png
-            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell input tap 540 1080
             sleep 5
             adb exec-out screencap -p > shot-09-gifts.png
-            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell input keyevent 4
             sleep 2
             adb shell input tap 1006 215
@@ -148,43 +148,41 @@ jobs:
             adb shell input tap 540 390
             sleep 2
             adb shell input text "mohamed"
-            sleep 2
-            adb shell input keyevent 4
-            sleep 2
-            adb shell input tap 540 560
+            sleep 3
+            adb shell input tap 540 567
             sleep 8
             adb exec-out screencap -p > shot-10-member-with-photo.png
-            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell input tap 1006 215
             sleep 3
             adb shell input tap 540 2150
             sleep 5
             adb exec-out screencap -p > shot-11-dms-tab.png
-            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell input tap 540 450
             sleep 6
             adb exec-out screencap -p > shot-12-dm.png
-            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell input tap 1006 215
             sleep 3
             adb shell input tap 215 215
             sleep 5
             adb exec-out screencap -p > shot-13-notifications.png
-            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell input tap 1006 215
             sleep 3
             adb shell input tap 324 2150
             sleep 5
             adb exec-out screencap -p > shot-14-games-tab.png
-            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell input tap 540 433
             sleep 5
             adb exec-out screencap -p > shot-15-game-rps.png
-            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell input tap 540 1913
             sleep 3
             adb exec-out screencap -p > shot-16-game-rps-played.png
-            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell input tap 1006 215
             sleep 3
             adb shell input tap 324 2150
@@ -192,7 +190,7 @@ jobs:
             adb shell input tap 540 687
             sleep 5
             adb exec-out screencap -p > shot-17-game-sudoku.png
-            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell input tap 1006 215
             sleep 3
             adb shell input tap 324 2150
@@ -200,7 +198,7 @@ jobs:
             adb shell input tap 540 941
             sleep 5
             adb exec-out screencap -p > shot-18-game-snakes.png
-            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell input tap 1006 215
             sleep 3
             adb shell input tap 324 2150
@@ -208,13 +206,13 @@ jobs:
             adb shell input tap 540 1195
             sleep 5
             adb exec-out screencap -p > shot-19-game-domino.png
-            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell input tap 1006 215
             sleep 3
             adb shell input tap 111 2150
             sleep 5
             adb exec-out screencap -p > shot-20-my-profile.png
-            adb shell dumpsys window | grep -m1 mCurrentFocus >> state.log 2>&1 || true
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb shell dumpsys activity activities | grep -m1 mResumedActivity >> state.log 2>&1 || true
             adb logcat -d > logcat.txt
             echo "--- crash markers ---"
