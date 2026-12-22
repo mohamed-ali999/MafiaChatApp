@@ -1,4 +1,3 @@
-import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 
 import 'gifts_data.dart';
@@ -61,7 +60,8 @@ class _GiftSheetState extends State<GiftSheet> {
         throw 'رصيدك مش كفاية';
       }
       await ref.set(now - price);
-      await db.ref('gifts/${widget.toUid}').push().set(<String, dynamic>{
+      try {
+        await db.ref('gifts/${widget.toUid}').push().set(<String, dynamic>{
         'from': widget.me,
         'fromName': widget.myName,
         'to': widget.toUid,
@@ -76,7 +76,13 @@ class _GiftSheetState extends State<GiftSheet> {
         'qty': 1,
         'ts': ts,
         'room': widget.roomId,
-      });
+        });
+      } catch (e) {
+        try {
+          await ref.set(now);
+        } catch (_) {}
+        throw 'الهدية مبعتتش — اتخصم منك $price نقطة، كلم الإدارة ترجّعهم';
+      }
       try {
         await db.ref('sentGifts/${widget.me}').push().set(<String, dynamic>{
           'to': widget.toUid,
