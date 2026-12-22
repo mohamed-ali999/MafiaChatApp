@@ -45,12 +45,16 @@ FirebaseDatabase get db =>
 // ألوان وهوية
 // ---------------------------------------------------------------------------
 
-const Color kBg = Color(0xFF12101A);
-const Color kCard = Color(0xFF1B1826);
-const Color kCard2 = Color(0xFF241F33);
-const Color kAccent = Color(0xFF7C5CFF);
-const Color kText = Color(0xFFEDEAF6);
-const Color kMuted = Color(0xFF9C97AE);
+// Values taken from his site's default theme (themes.css, the blue theme:
+// --th-bg, --th-bar, --th-bar2, --th-acc, --th-txt, --th-dim, --th-bub, --th-bub2).
+const Color kBg = Color(0xFF050B14);
+const Color kCard = Color(0xFF0B1A28);
+const Color kCard2 = Color(0xFF0E2C42);
+const Color kAccent = Color(0xFF38BDF8);
+const Color kText = Color(0xFFE8F6FF);
+const Color kMuted = Color(0xFF8FB4CC);
+const Color kBubbleMine = Color(0xFF0E2C42);
+const Color kBubbleOther = Color(0xFF0B1A28);
 
 const Map<String, String> kRoleAr = {
   'owner': 'صاحب الموقع',
@@ -1458,7 +1462,7 @@ class _Bubble extends StatelessWidget {
             style: const TextStyle(color: kMuted, fontSize: 12)),
       );
     }
-    final color = mine ? kAccent : kCard2;
+    final color = mine ? kBubbleMine : kBubbleOther;
     final bubble = Container(
       margin: const EdgeInsets.symmetric(vertical: 4),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -2264,7 +2268,7 @@ class _DmScreenState extends State<DmScreen> {
                           const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                       constraints: const BoxConstraints(maxWidth: 280),
                       decoration: BoxDecoration(
-                        color: mine ? kAccent : kCard2,
+                        color: mine ? kBubbleMine : kBubbleOther,
                         borderRadius: BorderRadius.circular(14),
                       ),
                       child: Column(
