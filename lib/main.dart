@@ -173,24 +173,23 @@ String friendlyAuth(Object e) {
 // ---------------------------------------------------------------------------
 
 String compactNum(String raw) {
-  final v = int.tryParse(raw.replaceAll(',', '').trim());
-  if (v == null) return raw;
-  String fmt(double d, String unit) {
-    final t = d.toStringAsFixed(1);
-    return (t.endsWith('.0') ? t.substring(0, t.length - 2) : t) + unit;
+  final t = raw.replaceAll(',', '').replaceAll(' ', '').trim();
+  if (t.isEmpty) return raw;
+  final neg = t.startsWith('-');
+  final body = neg ? t.substring(1) : t;
+  final dot = body.indexOf('.');
+  final intPart = dot < 0 ? body : body.substring(0, dot);
+  final frac = dot < 0 ? '' : body.substring(dot);
+  if (intPart.isEmpty) return raw;
+  for (final c in intPart.codeUnits) {
+    if (c < 48 || c > 57) return raw;
   }
-
-  final a = v.abs();
-  if (a >= 1000000000) return fmt(v / 1000000000, 'B');
-  if (a >= 1000000) return fmt(v / 1000000, 'M');
-  if (a >= 10000) return fmt(v / 1000, 'K');
-  final s = a.toString();
   final b = StringBuffer();
-  for (int i = 0; i < s.length; i++) {
-    if (i > 0 && (s.length - i) % 3 == 0) b.write(',');
-    b.write(s[i]);
+  for (int i = 0; i < intPart.length; i++) {
+    if (i > 0 && (intPart.length - i) % 3 == 0) b.write(',');
+    b.write(intPart[i]);
   }
-  return (v < 0 ? '-' : '') + b.toString();
+  return (neg ? '-' : '') + b.toString() + frac;
 }
 
 class AvatarCache {
@@ -2194,20 +2193,20 @@ class MeTab extends StatelessWidget {
               ListTile(
                 leading: const Icon(Icons.stars_outlined, color: kMuted),
                 title: const Text('النقاط', style: TextStyle(color: kMuted, fontSize: 13)),
-                trailing: Text('${i(prof['coins'])}',
+                trailing: Text(compactNum('${i(prof['coins'])}'),
                     style: const TextStyle(color: kText, fontSize: 15)),
               ),
               ListTile(
                 leading: const Icon(Icons.workspace_premium_outlined, color: kMuted),
                 title: const Text('الذهب', style: TextStyle(color: kMuted, fontSize: 13)),
-                trailing: Text('${i(prof['gold'])}',
+                trailing: Text(compactNum('${i(prof['gold'])}'),
                     style: const TextStyle(color: kText, fontSize: 15)),
               ),
               ListTile(
                 leading: const Icon(Icons.forum_outlined, color: kMuted),
                 title: const Text('عدد الرسايل',
                     style: TextStyle(color: kMuted, fontSize: 13)),
-                trailing: Text('${i(prof['msgCount'])}',
+                trailing: Text(compactNum('${i(prof['msgCount'])}'),
                     style: const TextStyle(color: kText, fontSize: 15)),
               ),
               ListTile(
