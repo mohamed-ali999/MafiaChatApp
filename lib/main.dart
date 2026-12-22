@@ -9,6 +9,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
@@ -23,7 +24,7 @@ import 'voice.dart';
 // Firebase — نفس مشروع الشات (mafiachat99)
 // ---------------------------------------------------------------------------
 
-const String kAppVersion = '1.2.7';
+const String kAppVersion = '1.3.0';
 
 const String kDbUrl = 'https://mafiachat99-default-rtdb.firebaseio.com';
 
@@ -47,12 +48,13 @@ FirebaseDatabase get db =>
 
 // Values taken from his site's default light theme (app.css,
 // html[data-theme="light"] plus its v70 contrast pass).
-const Color kBg = Color(0xFFF7F5FF);
+const Color kBg = Color(0xFFEDEDED);
 const Color kCard = Color(0xFFFFFFFF);
 const Color kCard2 = Color(0xFFF1ECFD);
-const Color kAccent = Color(0xFF7C3AED);
+const Color kAccent = Color(0xFF6D28D9);
+const Color kAccent2 = Color(0xFF8B5CF6);
 const Color kText = Color(0xFF1A1430);
-const Color kMuted = Color(0xFF5B5470);
+const Color kMuted = Color(0xFF4B4560);
 const Color kBar = Color(0xFF4C1D95);
 const Color kLine = Color(0xFFE6DCFB);
 
@@ -471,6 +473,7 @@ class _MafiaChatAppState extends State<MafiaChatApp> {
       ],
       theme: ThemeData(
         brightness: Brightness.light,
+        textTheme: GoogleFonts.cairoTextTheme(ThemeData.light().textTheme),
         scaffoldBackgroundColor: kBg,
         colorScheme: const ColorScheme.light(
           primary: kAccent,
@@ -1314,6 +1317,7 @@ class _RoomScreenState extends State<RoomScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: kCard,
       appBar: AppBar(
         title: Text(widget.roomName),
         actions: [
@@ -1405,18 +1409,20 @@ class _RoomScreenState extends State<RoomScreen> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  SizedBox(
+                  Container(
                     width: 46,
                     height: 46,
-                    child: FilledButton(
-                      onPressed: _sending ? null : _send,
-                      style: FilledButton.styleFrom(
-                        backgroundColor: kAccent,
-                        padding: EdgeInsets.zero,
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14)),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [kAccent2, kAccent],
                       ),
-                      child: const Icon(Icons.send, size: 20),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: IconButton(
+                      onPressed: _sending ? null : _send,
+                      icon: const Icon(Icons.send, size: 20, color: Colors.white),
                     ),
                   ),
                 ],
@@ -1467,8 +1473,10 @@ class _Bubble extends StatelessWidget {
     }
     // His site's own rule (v87/v90): every message is plain text with the
     // sender's name inline, on the surface, his own included. No filled bubble.
+    final nameColor = mine ? kAccent : roleColor(s(m['role']));
     final content = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment:
+          mine ? CrossAxisAlignment.end : CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
         Row(
@@ -1478,7 +1486,7 @@ class _Bubble extends StatelessWidget {
               child: Text(
                 s(m['name']).isEmpty ? 'عضو' : s(m['name']),
                 style: TextStyle(
-                    color: roleColor(s(m['role'])),
+                    color: nameColor,
                     fontWeight: FontWeight.w800,
                     fontSize: 12.5),
               ),
@@ -1516,19 +1524,23 @@ class _Bubble extends StatelessWidget {
           ),
       ],
     );
+    final av = Avatar(
+        uid: s(m['uid']), name: s(m['name']), role: s(m['role']), size: 30);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Avatar(
-              uid: s(m['uid']),
-              name: s(m['name']),
-              role: s(m['role']),
-              size: 30),
-          const SizedBox(width: 8),
-          Expanded(child: content),
-        ],
+        children: mine
+            ? [
+                Expanded(child: content),
+                const SizedBox(width: 8),
+                av,
+              ]
+            : [
+                av,
+                const SizedBox(width: 8),
+                Expanded(child: content),
+              ],
       ),
     );
   }
@@ -2266,7 +2278,11 @@ class _DmScreenState extends State<DmScreen> {
                           const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                       constraints: const BoxConstraints(maxWidth: 280),
                       decoration: BoxDecoration(
-                        color: kCard,
+                        color: mine ? kAccent : kCard,
+                        border: mine
+                            ? Border.all(color: Colors.white24)
+                            : Border.all(
+                                color: kAccent.withValues(alpha: 0.18)),
                         borderRadius: BorderRadius.circular(14),
                       ),
                       child: Column(
@@ -2279,7 +2295,9 @@ class _DmScreenState extends State<DmScreen> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8, vertical: 5),
                               decoration: BoxDecoration(
-                                color: Colors.black.withValues(alpha: 0.18),
+                                color: mine
+                                    ? Colors.black.withValues(alpha: 0.18)
+                                    : kCard2,
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Column(
@@ -2404,18 +2422,20 @@ class _DmScreenState extends State<DmScreen> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  SizedBox(
+                  Container(
                     width: 46,
                     height: 46,
-                    child: FilledButton(
-                      onPressed: _sending ? null : _send,
-                      style: FilledButton.styleFrom(
-                        backgroundColor: kAccent,
-                        padding: EdgeInsets.zero,
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14)),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [kAccent2, kAccent],
                       ),
-                      child: const Icon(Icons.send, size: 20),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: IconButton(
+                      onPressed: _sending ? null : _send,
+                      icon: const Icon(Icons.send, size: 20, color: Colors.white),
                     ),
                   ),
                 ],
