@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -8,14 +9,17 @@ import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import 'package:image_picker/image_picker.dart';
+
 import 'games.dart';
 import 'gifts.dart';
+import 'sarih.dart';
 
 // ---------------------------------------------------------------------------
 // Firebase — نفس مشروع الشات (mafiachat99)
 // ---------------------------------------------------------------------------
 
-const String kAppVersion = '1.2.5';
+const String kAppVersion = '1.2.6';
 
 const String kDbUrl = 'https://mafiachat99-default-rtdb.firebaseio.com';
 
@@ -190,6 +194,39 @@ String compactNum(String raw) {
     b.write(intPart[i]);
   }
   return (neg ? '-' : '') + b.toString() + frac;
+}
+
+/// Picks an image from the gallery, compresses it, and returns a data URL.
+/// Returns null when the user cancels, or 'ERR:big' when it is still too large.
+Future<String?> pickImageData({
+  int maxWidth = 1024,
+  int quality = 70,
+  int maxBytes = 400000,
+}) async {
+  try {
+    final f = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: maxWidth.toDouble(),
+      imageQuality: quality,
+    );
+    if (f == null) return null;
+    final b = await f.readAsBytes();
+    if (b.length > maxBytes) return 'ERR:big';
+    return 'data:image/jpeg;base64,${base64Encode(b)}';
+  } catch (e) {
+    return 'ERR:$e';
+  }
+}
+
+/// Decodes a data URL (or returns null when it is not one).
+Uint8List? decodeDataUrl(String v) {
+  final i = v.indexOf('base64,');
+  if (i < 0) return null;
+  try {
+    return base64Decode(v.substring(i + 7));
+  } catch (_) {
+    return null;
+  }
 }
 
 class AvatarCache {
@@ -720,7 +757,9 @@ class _HomeScreenState extends State<HomeScreen> {
   String nameOf(String otherUid) {
     final n = _uidName[otherUid];
     if (n != null && n.isNotEmpty) return n;
-    return otherUid.length > 6 ? otherUid.substring(0, 6) : otherUid;
+    final c = NameCache.of(otherUid);
+    if (c != null && c.isNotEmpty) return c;
+    return otherUid;
   }
 
   @override
@@ -1149,6 +1188,39 @@ class _RoomScreenState extends State<RoomScreen> {
     }
   }
 
+  Future<void> _sendImage() async {
+    if (_sending) return;
+    setState(() => _sending = true);
+    try {
+      final data = await pickImageData();
+      if (data == null) return;
+      if (data.startsWith('ERR:')) {
+        if (mounted) {
+          _snack(context,
+              data == 'ERR:big' ? 'الصورة كبيرة — جرّب صورة أصغر' : 'مش عارف أفتح الصورة');
+        }
+        return;
+      }
+      final m = <String, dynamic>{
+        'uid': widget.uid,
+        'name': s(widget.prof['name']).isEmpty ? 'عضو' : s(widget.prof['name']),
+        'role': s(widget.prof['role']).isEmpty ? 'member' : s(widget.prof['role']),
+        'color': s(widget.prof['color']).isEmpty
+            ? '#22d3ee'
+            : s(widget.prof['color']),
+        'type': 'image',
+        'text': '[صورة]',
+        'img': data,
+        'ts': nowMs(),
+      };
+      await db.ref('rooms/${widget.roomId}/messages').push().set(m);
+    } catch (e) {
+      if (mounted) _snack(context, 'الصورة مبعتتش: ${friendlyAuth(e)}');
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -1219,6 +1291,11 @@ class _RoomScreenState extends State<RoomScreen> {
               color: kCard,
               child: Row(
                 children: [
+                  IconButton(
+                    onPressed: _sending ? null : _sendImage,
+                    icon: const Icon(Icons.image_outlined, color: kMuted),
+                    tooltip: 'ابعت صورة',
+                  ),
                   Expanded(
                     child: TextField(
                       controller: _input,
@@ -1325,9 +1402,25 @@ class _Bubble extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 3),
-          Text(text,
-              style: TextStyle(
-                  color: mine ? Colors.white : kText, fontSize: 14, height: 1.35)),
+          if (s(m['img']).isNotEmpty && decodeDataUrl(s(m['img'])) != null) ...[
+            ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: Image.memory(
+                decodeDataUrl(s(m['img']))!,
+                width: 210,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => const Text('[صورة]',
+                    style: TextStyle(color: kMuted)),
+              ),
+            ),
+            if (text != '[صورة]') const SizedBox(height: 4),
+          ],
+          if (text != '[صورة]' || s(m['img']).isEmpty)
+            Text(text,
+                style: TextStyle(
+                    color: mine ? Colors.white : kText,
+                    fontSize: 14,
+                    height: 1.35)),
         ],
       ),
     );
@@ -1615,6 +1708,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           },
                         ),
                       ),
+                    if (widget.me.isNotEmpty && widget.uid != widget.me)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: OutlinedButton.icon(
+                          icon: const Icon(Icons.visibility_off_outlined,
+                              size: 16, color: kMuted),
+                          label: const Text('صارحني'),
+                          onPressed: () => sarihCompose(
+                            context,
+                            me: widget.me,
+                            toUid: widget.uid,
+                            toName: name,
+                          ),
+                        ),
+                      ),
                     if (loading)
                       const Padding(
                         padding: EdgeInsets.all(18),
@@ -1677,7 +1785,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Expanded(
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 4),
-        padding: const EdgeInsets.symmetric(vertical: 12),
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
         decoration: BoxDecoration(
           color: kCard,
           borderRadius: BorderRadius.circular(14),
@@ -1689,7 +1797,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Text(compactNum(value),
                   maxLines: 1,
                   style: const TextStyle(
-                      color: kText, fontSize: 17, fontWeight: FontWeight.bold)),
+                      color: kText, fontSize: 16, fontWeight: FontWeight.bold)),
             ),
             const SizedBox(height: 3),
             Text(label, style: const TextStyle(color: kMuted, fontSize: 11)),
@@ -1868,6 +1976,50 @@ class _DmScreenState extends State<DmScreen> {
     }
   }
 
+  Future<void> _sendImage() async {
+    if (_sending) return;
+    setState(() => _sending = true);
+    try {
+      final data = await pickImageData();
+      if (data == null) return;
+      if (data.startsWith('ERR:')) {
+        if (mounted) {
+          _snack(context,
+              data == 'ERR:big' ? 'الصورة كبيرة — جرّب صورة أصغر' : 'مش عارف أفتح الصورة');
+        }
+        return;
+      }
+      final ts = nowMs();
+      final msg = <String, dynamic>{
+        'uid': widget.me,
+        'to': widget.other,
+        'type': 'image',
+        'text': '[صورة]',
+        'img': data,
+        'ts': ts,
+      };
+      await db.ref('dms/$_key/messages').push().set(msg);
+      try {
+        await db.ref('dmIndex/${widget.me}/${widget.other}').update({
+          'other': widget.other,
+          'lastText': '[صورة]',
+          'lastFrom': widget.me,
+          'lastTs': ts,
+        });
+        await db.ref('dmIndex/${widget.other}/${widget.me}').update({
+          'other': widget.me,
+          'lastText': '[صورة]',
+          'lastFrom': widget.me,
+          'lastTs': ts,
+        });
+      } catch (_) {}
+    } catch (e) {
+      if (mounted) _snack(context, 'الصورة مبعتتش: ${friendlyAuth(e)}');
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -1898,7 +2050,19 @@ class _DmScreenState extends State<DmScreen> {
                     final src = s(meta['src']);
                     final replyTo = asMap(m['replyTo']);
                     Widget inner;
-                    if (type == 'image' && src.isNotEmpty) {
+                    final imgData = s(m['img']).isNotEmpty
+                        ? decodeDataUrl(s(m['img']))
+                        : decodeDataUrl(src);
+                    if (imgData != null) {
+                      inner = ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: Image.memory(imgData,
+                            width: 200,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) => const Text('[صورة]',
+                                style: TextStyle(color: kMuted))),
+                      );
+                    } else if (type == 'image' && src.isNotEmpty) {
                       inner = ClipRRect(
                         borderRadius: BorderRadius.circular(10),
                         child: Image.network(src,
@@ -2049,6 +2213,11 @@ class _DmScreenState extends State<DmScreen> {
               color: kCard,
               child: Row(
                 children: [
+                  IconButton(
+                    onPressed: _sending ? null : _sendImage,
+                    icon: const Icon(Icons.image_outlined, color: kMuted),
+                    tooltip: 'ابعت صورة',
+                  ),
                   Expanded(
                     child: TextField(
                       controller: _input,
@@ -2222,7 +2391,24 @@ class MeTab extends StatelessWidget {
         const SizedBox(height: 24),
         SizedBox(
           height: 50,
-          child: OutlinedButton.icon(
+          child: Column(
+            children: [
+              ListTile(
+                tileColor: kCard,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14)),
+                leading: const Icon(Icons.visibility_off_outlined, color: kAccent),
+                title: const Text('الرسايل المجهولة',
+                    style: TextStyle(color: kText, fontSize: 14)),
+                subtitle: const Text('صارحني — اللي حد بعتهولك من غير اسم',
+                    style: TextStyle(color: kMuted, fontSize: 11)),
+                trailing: const Icon(Icons.chevron_left, color: kMuted),
+                onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => SarihScreen(me: widget.uid),
+                )),
+              ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
             onPressed: () async {
               final ok = await showDialog<bool>(
                 context: context,
@@ -2247,11 +2433,13 @@ class MeTab extends StatelessWidget {
             icon: const Icon(Icons.logout, color: Color(0xFFF87171)),
             label: const Text('تسجيل الخروج',
                 style: TextStyle(color: Color(0xFFF87171))),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 16),
         const Center(
-          child: Text('النسخة $kAppVersion — الغرف والكتابة والخاص',
+          child: Text('النسخة $kAppVersion — الصور والرسايل المجهولة',
               style: TextStyle(color: kMuted, fontSize: 11)),
         ),
       ],
