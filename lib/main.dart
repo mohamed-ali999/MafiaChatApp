@@ -574,12 +574,12 @@ class RoomsTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return StreamBuilder<Map<String, dynamic>>(
-      stream: mapStream(db.ref('rooms')),
-      builder: (context, snap) {
-        if (snap.hasError) return _ErrBox(error: snap.error!);
-        if (!snap.hasData) return const Center(child: CircularProgressIndicator(color: kAccent));
-        final rooms = snap.data!.entries
+    return LiveMap(
+      query: () => db.ref('rooms'),
+      builder: (context, data, err, retry) {
+        if (err != null) return _ErrBox(message: err, onRetry: retry);
+        if (data == null) return const Center(child: CircularProgressIndicator(color: kAccent));
+        final rooms = data.entries
             .map((e) => MapEntry(e.key, asMap(e.value)))
             .where((e) => e.value.isNotEmpty)
             .toList();
@@ -684,8 +684,9 @@ void _snack(BuildContext context, String msg) {
 }
 
 class _ErrBox extends StatelessWidget {
-  const _ErrBox({required this.error});
-  final Object error;
+  const _ErrBox({required this.message, this.onRetry});
+  final String message;
+  final VoidCallback? onRetry;
   @override
   Widget build(BuildContext context) {
     return Center(
@@ -694,15 +695,94 @@ class _ErrBox extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.wifi_off, color: Color(0xFFF87171), size: 36),
+            const Icon(Icons.error_outline, color: Color(0xFFF87171), size: 36),
             const SizedBox(height: 10),
-            Text(friendlyAuth(error),
+            Text(message,
                 textAlign: TextAlign.center, style: const TextStyle(color: kMuted)),
+            if (onRetry != null) ...[
+              const SizedBox(height: 14),
+              OutlinedButton.icon(
+                onPressed: onRetry,
+                icon: const Icon(Icons.refresh, size: 18),
+                label: const Text('جرب تاني'),
+              ),
+            ],
           ],
         ),
       ),
     );
   }
+}
+
+/// بتربط على مسار في قاعدة البيانات مرة واحدة (مش مع كل rebuild)،
+/// وبعد 12 ثانية من غير رد بتطلع رسالة خطأ بدل السبينر اللانهائي.
+class LiveMap extends StatefulWidget {
+  const LiveMap({super.key, required this.query, required this.builder});
+  final Query Function() query;
+  final Widget Function(BuildContext context, Map<String, dynamic>? data,
+      String? error, VoidCallback retry) builder;
+
+  @override
+  State<LiveMap> createState() => _LiveMapState();
+}
+
+class _LiveMapState extends State<LiveMap> {
+  Map<String, dynamic>? _data;
+  String? _err;
+  StreamSubscription<DatabaseEvent>? _sub;
+  Timer? _watch;
+
+  @override
+  void initState() {
+    super.initState();
+    _start();
+  }
+
+  void _start() {
+    _sub?.cancel();
+    _watch?.cancel();
+    setState(() {
+      _err = null;
+    });
+    try {
+      _sub = widget.query().onValue.listen((e) {
+        if (!mounted) return;
+        _watch?.cancel();
+        setState(() {
+          _data = asMap(e.snapshot.value);
+          _err = null;
+        });
+      }, onError: (Object e) {
+        if (!mounted) return;
+        _watch?.cancel();
+        setState(() => _err = friendlyAuth(e));
+      });
+      _watch = Timer(const Duration(seconds: 12), () {
+        if (!mounted || _data != null) return;
+        setState(() => _err = 'مفيش رد من قاعدة البيانات — اتأكد من النت وجرب تاني.');
+      });
+    } catch (e) {
+      _err = friendlyAuth(e);
+    }
+  }
+
+  void _retry() {
+    setState(() {
+      _data = null;
+      _err = null;
+    });
+    _start();
+  }
+
+  @override
+  void dispose() {
+    _watch?.cancel();
+    _sub?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder(context, _data, _err, _retry);
 }
 
 // ---------------------------------------------------------------------------
@@ -770,15 +850,16 @@ class _RoomScreenState extends State<RoomScreen> {
       body: Column(
         children: [
           Expanded(
-            child: StreamBuilder<Map<String, dynamic>>(
-              stream: mapStream(
-                  db.ref('rooms/${widget.roomId}/messages').limitToLast(120)),
-              builder: (context, snap) {
-                if (snap.hasError) return _ErrBox(error: snap.error!);
-                if (!snap.hasData) {
+            child: LiveMap(
+              query: () => db.ref('rooms/${widget.roomId}/messages')
+                  .orderByKey()
+                  .limitToLast(120),
+              builder: (context, data, err, retry) {
+                if (err != null) return _ErrBox(message: err, onRetry: retry);
+                if (data == null) {
                   return const Center(child: CircularProgressIndicator(color: kAccent));
                 }
-                final keys = snap.data!.keys.toList()..sort();
+                final keys = data.keys.toList()..sort();
                 if (keys.isEmpty) {
                   return const Center(
                       child: Text('مفيش رسايل لسه — ابدأ الكلام',
@@ -789,7 +870,7 @@ class _RoomScreenState extends State<RoomScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
                   itemCount: keys.length,
                   itemBuilder: (context, idx) {
-                    final m = asMap(snap.data![keys[idx]]);
+                    final m = asMap(data[keys[idx]]);
                     return _Bubble(m: m, mine: s(m['uid']) == widget.uid);
                   },
                 );
@@ -960,16 +1041,16 @@ class _MembersTabState extends State<MembersTab> {
           ),
         ),
         Expanded(
-          child: StreamBuilder<Map<String, dynamic>>(
-            stream: mapStream(db.ref('usernames')),
-            builder: (context, snap) {
-              if (snap.hasError) return _ErrBox(error: snap.error!);
-              if (!snap.hasData) {
+          child: LiveMap(
+            query: () => db.ref('usernames'),
+            builder: (context, data, err, retry) {
+              if (err != null) return _ErrBox(message: err, onRetry: retry);
+              if (data == null) {
                 return const Center(child: CircularProgressIndicator(color: kAccent));
               }
               final query = _q.text.trim().toLowerCase();
               final rows = <MapEntry<String, String>>[];
-              snap.data!.forEach((name, id) {
+              data.forEach((name, id) {
                 final u = s(id);
                 if (u.isEmpty || u == widget.uid) return;
                 if (query.isNotEmpty && !name.toLowerCase().contains(query)) return;
@@ -1150,14 +1231,14 @@ class DmsTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return StreamBuilder<Map<String, dynamic>>(
-      stream: mapStream(db.ref('dmIndex/$uid')),
-      builder: (context, snap) {
-        if (snap.hasError) return _ErrBox(error: snap.error!);
-        if (!snap.hasData) {
+    return LiveMap(
+      query: () => db.ref('dmIndex/$uid'),
+      builder: (context, data, err, retry) {
+        if (err != null) return _ErrBox(message: err, onRetry: retry);
+        if (data == null) {
           return const Center(child: CircularProgressIndicator(color: kAccent));
         }
-        final items = snap.data!.entries
+        final items = data.entries
             .map((e) => MapEntry(s(asMap(e.value)['other']).isEmpty ? e.key : s(asMap(e.value)['other']),
                 asMap(e.value)))
             .where((e) => e.key.isNotEmpty)
@@ -1269,14 +1350,14 @@ class _DmScreenState extends State<DmScreen> {
       body: Column(
         children: [
           Expanded(
-            child: StreamBuilder<Map<String, dynamic>>(
-              stream: mapStream(db.ref('dms/$_key/messages').limitToLast(80)),
-              builder: (context, snap) {
-                if (snap.hasError) return _ErrBox(error: snap.error!);
-                if (!snap.hasData) {
+            child: LiveMap(
+              query: () => db.ref('dms/$_key/messages').orderByKey().limitToLast(80),
+              builder: (context, data, err, retry) {
+                if (err != null) return _ErrBox(message: err, onRetry: retry);
+                if (data == null) {
                   return const Center(child: CircularProgressIndicator(color: kAccent));
                 }
-                final keys = snap.data!.keys.toList()..sort();
+                final keys = data.keys.toList()..sort();
                 if (keys.isEmpty) {
                   return const Center(
                       child: Text('ابدأ المحادثة', style: TextStyle(color: kMuted)));
@@ -1285,7 +1366,7 @@ class _DmScreenState extends State<DmScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
                   itemCount: keys.length,
                   itemBuilder: (context, idx) {
-                    final m = asMap(snap.data![keys[idx]]);
+                    final m = asMap(data[keys[idx]]);
                     final mine = s(m['uid']) == widget.me;
                     return Align(
                       alignment: mine
