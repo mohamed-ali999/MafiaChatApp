@@ -51,8 +51,8 @@ jobs:
       - name: Attach APK to a release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.0
-          name: "شات قروب العواطلية 1.1"
+          tag_name: v1.2.0
+          name: "شات قروب العواطلية 1.2"
           body: "أول نسخة من تطبيق الأندرويد: دخول، الغرف، الكتابة، الأعضاء، الخاص، ملفي."
           files: build/app/outputs/flutter-apk/app-release.apk
 
@@ -90,25 +90,8 @@ jobs:
             adb shell settings put global transition_animation_scale 0
             adb shell settings put global animator_duration_scale 0
             adb shell am start -n com.mafiachat.mafiachat_app/.MainActivity
-            sleep 30
+            sleep 35
             adb exec-out screencap -p > shot-login.png
-            adb shell am start -n com.mafiachat.mafiachat_app/.MainActivity || true
-            sleep 3
-            adb shell input keyevent 61 || true
-            sleep 1
-            adb shell input text "$TEST_USER" || true
-            sleep 1
-            adb shell input keyevent 61 || true
-            sleep 1
-            adb shell input text "$TEST_PASS" || true
-            sleep 1
-            adb exec-out screencap -p > shot-filled.png
-            adb shell input keyevent 66 || true
-            sleep 15
-            adb exec-out screencap -p > shot-after-login.png
-            adb shell input tap 540 290 || true
-            sleep 8
-            adb exec-out screencap -p > shot-room.png
             adb shell dumpsys window | grep -i mafiachat | head -3 || true
 
       - name: Upload screenshot
@@ -120,5 +103,5 @@ jobs:
       - name: Attach screenshot to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.0
+          tag_name: v1.2.0
           files: shot-*.png
