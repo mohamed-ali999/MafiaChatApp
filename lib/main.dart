@@ -172,6 +172,27 @@ String friendlyAuth(Object e) {
 // صور الأعضاء (بتتحمّل مرة واحدة لكل عضو)
 // ---------------------------------------------------------------------------
 
+String compactNum(String raw) {
+  final v = int.tryParse(raw.replaceAll(',', '').trim());
+  if (v == null) return raw;
+  String fmt(double d, String unit) {
+    final t = d.toStringAsFixed(1);
+    return (t.endsWith('.0') ? t.substring(0, t.length - 2) : t) + unit;
+  }
+
+  final a = v.abs();
+  if (a >= 1000000000) return fmt(v / 1000000000, 'B');
+  if (a >= 1000000) return fmt(v / 1000000, 'M');
+  if (a >= 10000) return fmt(v / 1000, 'K');
+  final s = a.toString();
+  final b = StringBuffer();
+  for (int i = 0; i < s.length; i++) {
+    if (i > 0 && (s.length - i) % 3 == 0) b.write(',');
+    b.write(s[i]);
+  }
+  return (v < 0 ? '-' : '') + b.toString();
+}
+
 class AvatarCache {
   static final Map<String, String> _photo = <String, String>{};
   static final Set<String> _busy = <String>{};
@@ -1664,9 +1685,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         child: Column(
           children: [
-            Text(value,
-                style: const TextStyle(
-                    color: kText, fontSize: 17, fontWeight: FontWeight.bold)),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(compactNum(value),
+                  maxLines: 1,
+                  style: const TextStyle(
+                      color: kText, fontSize: 17, fontWeight: FontWeight.bold)),
+            ),
             const SizedBox(height: 3),
             Text(label, style: const TextStyle(color: kMuted, fontSize: 11)),
           ],
