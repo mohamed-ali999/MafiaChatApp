@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
@@ -10,16 +11,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:video_player/video_player.dart';
 
 import 'games.dart';
 import 'gifts.dart';
 import 'sarih.dart';
+import 'voice.dart';
 
 // ---------------------------------------------------------------------------
 // Firebase — نفس مشروع الشات (mafiachat99)
 // ---------------------------------------------------------------------------
 
-const String kAppVersion = '1.2.6';
+const String kAppVersion = '1.2.7';
 
 const String kDbUrl = 'https://mafiachat99-default-rtdb.firebaseio.com';
 
@@ -213,6 +217,22 @@ Future<String?> pickImageData({
     final b = await f.readAsBytes();
     if (b.length > maxBytes) return 'ERR:big';
     return 'data:image/jpeg;base64,${base64Encode(b)}';
+  } catch (e) {
+    return 'ERR:$e';
+  }
+}
+
+/// Picks a short video from the gallery and returns it as a data URL.
+Future<String?> pickVideoData({int maxBytes = 1200000}) async {
+  try {
+    final f = await ImagePicker().pickVideo(
+      source: ImageSource.gallery,
+      maxDuration: const Duration(seconds: 20),
+    );
+    if (f == null) return null;
+    final b = await f.readAsBytes();
+    if (b.length > maxBytes) return 'ERR:big';
+    return 'data:video/mp4;base64,${base64Encode(b)}';
   } catch (e) {
     return 'ERR:$e';
   }
@@ -1221,6 +1241,69 @@ class _RoomScreenState extends State<RoomScreen> {
     }
   }
 
+  void _showAttach() {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: kCard,
+      builder: (c) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.image_outlined, color: kAccent),
+              title: const Text('صورة', style: TextStyle(color: kText)),
+              onTap: () {
+                Navigator.pop(c);
+                _sendImage();
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.videocam_outlined, color: kAccent),
+              title: const Text('فيديو', style: TextStyle(color: kText)),
+              onTap: () {
+                Navigator.pop(c);
+                _sendVideo();
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _sendVideo() async {
+    if (_sending) return;
+    setState(() => _sending = true);
+    try {
+      final data = await pickVideoData();
+      if (data == null) return;
+      if (data.startsWith('ERR:')) {
+        if (mounted) {
+          _snack(context,
+              data == 'ERR:big' ? 'الفيديو كبير — جرّب فيديو أقصر' : 'مش عارف أفتح الفيديو');
+        }
+        return;
+      }
+      final m = <String, dynamic>{
+        'uid': widget.uid,
+        'name': s(widget.prof['name']).isEmpty ? 'عضو' : s(widget.prof['name']),
+        'role': s(widget.prof['role']).isEmpty ? 'member' : s(widget.prof['role']),
+        'color': s(widget.prof['color']).isEmpty
+            ? '#22d3ee'
+            : s(widget.prof['color']),
+        'type': 'video',
+        'text': '[فيديو]',
+        'vid': data,
+        'ts': nowMs(),
+      };
+      await db.ref('rooms/${widget.roomId}/messages').push().set(m);
+    } catch (e) {
+      if (mounted) _snack(context, 'الفيديو مبعتش: ${friendlyAuth(e)}');
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -1250,6 +1333,11 @@ class _RoomScreenState extends State<RoomScreen> {
       ),
       body: Column(
         children: [
+          VoiceBar(
+            roomId: widget.roomId,
+            me: widget.uid,
+            myName: s(widget.prof['name']),
+          ),
           Expanded(
             child: LiveMap(
               query: () => db.ref('rooms/${widget.roomId}/messages')
@@ -1292,9 +1380,9 @@ class _RoomScreenState extends State<RoomScreen> {
               child: Row(
                 children: [
                   IconButton(
-                    onPressed: _sending ? null : _sendImage,
-                    icon: const Icon(Icons.image_outlined, color: kMuted),
-                    tooltip: 'ابعت صورة',
+                    onPressed: _sending ? null : _showAttach,
+                    icon: const Icon(Icons.attach_file, color: kMuted),
+                    tooltip: 'ابعت مرفق',
                   ),
                   Expanded(
                     child: TextField(
@@ -1402,6 +1490,8 @@ class _Bubble extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 3),
+          if (s(m['vid']).isNotEmpty && decodeDataUrl(s(m['vid'])) != null)
+            VideoThumb(data: s(m['vid'])),
           if (s(m['img']).isNotEmpty && decodeDataUrl(s(m['img'])) != null) ...[
             ClipRRect(
               borderRadius: BorderRadius.circular(10),
@@ -2020,6 +2110,80 @@ class _DmScreenState extends State<DmScreen> {
     }
   }
 
+  void _showAttach() {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: kCard,
+      builder: (c) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.image_outlined, color: kAccent),
+              title: const Text('صورة', style: TextStyle(color: kText)),
+              onTap: () {
+                Navigator.pop(c);
+                _sendImage();
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.videocam_outlined, color: kAccent),
+              title: const Text('فيديو', style: TextStyle(color: kText)),
+              onTap: () {
+                Navigator.pop(c);
+                _sendVideo();
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _sendVideo() async {
+    if (_sending) return;
+    setState(() => _sending = true);
+    try {
+      final data = await pickVideoData();
+      if (data == null) return;
+      if (data.startsWith('ERR:')) {
+        if (mounted) {
+          _snack(context,
+              data == 'ERR:big' ? 'الفيديو كبير — جرّب فيديو أقصر' : 'مش عارف أفتح الفيديو');
+        }
+        return;
+      }
+      final ts = nowMs();
+      final msg = <String, dynamic>{
+        'uid': widget.me,
+        'to': widget.other,
+        'type': 'video',
+        'text': '[فيديو]',
+        'vid': data,
+        'ts': ts,
+      };
+      await db.ref('dms/$_key/messages').push().set(msg);
+      try {
+        await db.ref('dmIndex/${widget.me}/${widget.other}').update({
+          'other': widget.other,
+          'lastText': '[فيديو]',
+          'lastFrom': widget.me,
+          'lastTs': ts,
+        });
+        await db.ref('dmIndex/${widget.other}/${widget.me}').update({
+          'other': widget.me,
+          'lastText': '[فيديو]',
+          'lastFrom': widget.me,
+          'lastTs': ts,
+        });
+      } catch (_) {}
+    } catch (e) {
+      if (mounted) _snack(context, 'الفيديو مبعتش: ${friendlyAuth(e)}');
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -2050,10 +2214,15 @@ class _DmScreenState extends State<DmScreen> {
                     final src = s(meta['src']);
                     final replyTo = asMap(m['replyTo']);
                     Widget inner;
+                    final vidData = s(m['vid']).isNotEmpty
+                        ? decodeDataUrl(s(m['vid']))
+                        : null;
                     final imgData = s(m['img']).isNotEmpty
                         ? decodeDataUrl(s(m['img']))
                         : decodeDataUrl(src);
-                    if (imgData != null) {
+                    if (vidData != null) {
+                      inner = VideoThumb(data: s(m['vid']));
+                    } else if (imgData != null) {
                       inner = ClipRRect(
                         borderRadius: BorderRadius.circular(10),
                         child: Image.memory(imgData,
@@ -2214,9 +2383,9 @@ class _DmScreenState extends State<DmScreen> {
               child: Row(
                 children: [
                   IconButton(
-                    onPressed: _sending ? null : _sendImage,
-                    icon: const Icon(Icons.image_outlined, color: kMuted),
-                    tooltip: 'ابعت صورة',
+                    onPressed: _sending ? null : _showAttach,
+                    icon: const Icon(Icons.attach_file, color: kMuted),
+                    tooltip: 'ابعت مرفق',
                   ),
                   Expanded(
                     child: TextField(
@@ -2404,7 +2573,7 @@ class MeTab extends StatelessWidget {
                     style: TextStyle(color: kMuted, fontSize: 11)),
                 trailing: const Icon(Icons.chevron_left, color: kMuted),
                 onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                  builder: (_) => SarihScreen(me: widget.uid),
+                  builder: (_) => SarihScreen(me: uid),
                 )),
               ),
               const SizedBox(height: 12),
@@ -2439,10 +2608,114 @@ class MeTab extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         const Center(
-          child: Text('النسخة $kAppVersion — الصور والرسايل المجهولة',
+          child: Text('النسخة $kAppVersion — الصور والفيديو والمايك والرسايل المجهولة',
               style: TextStyle(color: kMuted, fontSize: 11)),
         ),
       ],
+    );
+  }
+}
+
+
+// ---------------------------------------------------------------------------
+// فيديو في الشات
+// ---------------------------------------------------------------------------
+
+class VideoThumb extends StatelessWidget {
+  const VideoThumb({super.key, required this.data});
+  final String data;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => VideoScreen(data: data)),
+      ),
+      child: Container(
+        width: 210,
+        height: 140,
+        decoration: BoxDecoration(
+          color: Colors.black.withValues(alpha: 0.45),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: const Center(
+          child: Icon(Icons.play_circle_fill, size: 48, color: Colors.white70),
+        ),
+      ),
+    );
+  }
+}
+
+class VideoScreen extends StatefulWidget {
+  const VideoScreen({super.key, required this.data});
+  final String data;
+
+  @override
+  State<VideoScreen> createState() => _VideoScreenState();
+}
+
+class _VideoScreenState extends State<VideoScreen> {
+  VideoPlayerController? _c;
+  String? _err;
+
+  @override
+  void initState() {
+    super.initState();
+    _init();
+  }
+
+  Future<void> _init() async {
+    try {
+      final bytes = decodeDataUrl(widget.data);
+      if (bytes == null) {
+        setState(() => _err = 'الفيديو مش مقروء');
+        return;
+      }
+      final dir = await getTemporaryDirectory();
+      final f = File('${dir.path}/clip_${bytes.length}.mp4');
+      if (!await f.exists()) await f.writeAsBytes(bytes);
+      final c = VideoPlayerController.file(f);
+      await c.initialize();
+      if (!mounted) return;
+      setState(() => _c = c);
+      c.play();
+    } catch (e) {
+      if (mounted) setState(() => _err = 'الفيديو مش راضي يشتغل');
+    }
+  }
+
+  @override
+  void dispose() {
+    _c?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(title: const Text('فيديو')),
+      body: Center(
+        child: _err != null
+            ? Text(_err!, style: const TextStyle(color: kMuted))
+            : _c == null
+                ? const CircularProgressIndicator(color: kAccent)
+                : AspectRatio(
+                    aspectRatio: _c!.value.aspectRatio,
+                    child: VideoPlayer(_c!),
+                  ),
+      ),
+      floatingActionButton: _c == null
+          ? null
+          : FloatingActionButton(
+              backgroundColor: kAccent,
+              onPressed: () {
+                setState(() {
+                  _c!.value.isPlaying ? _c!.pause() : _c!.play();
+                });
+              },
+              child: Icon(_c!.value.isPlaying ? Icons.pause : Icons.play_arrow),
+            ),
     );
   }
 }
