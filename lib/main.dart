@@ -7,6 +7,8 @@ import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import 'gifts.dart';
+
 // ---------------------------------------------------------------------------
 // Firebase — نفس مشروع الشات (mafiachat99)
 // ---------------------------------------------------------------------------
@@ -642,7 +644,7 @@ class _HomeScreenState extends State<HomeScreen> {
         index: _tab,
         children: [
           RoomsTab(prof: _prof, uid: uid),
-          MembersTab(uid: uid, nameOf: nameOf),
+          MembersTab(uid: uid, nameOf: nameOf, me: uid, myName: myName),
           DmsTab(uid: uid, nameOf: nameOf),
           MeTab(prof: _prof, uid: uid),
         ],
@@ -1235,9 +1237,17 @@ class _Bubble extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class MembersTab extends StatefulWidget {
-  const MembersTab({super.key, required this.uid, required this.nameOf});
+  const MembersTab({
+    super.key,
+    required this.uid,
+    required this.nameOf,
+    required this.me,
+    required this.myName,
+  });
   final String uid;
   final String Function(String) nameOf;
+  final String me;
+  final String myName;
   @override
   State<MembersTab> createState() => _MembersTabState();
 }
@@ -1299,7 +1309,11 @@ class _MembersTabState extends State<MembersTab> {
                     title: Text(name, style: const TextStyle(color: kText)),
                     trailing: const Icon(Icons.chevron_left, color: kMuted),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                      builder: (_) => ProfileScreen(uid: u, fallbackName: name),
+                      builder: (_) => ProfileScreen(
+                          uid: u,
+                          fallbackName: name,
+                          me: widget.me,
+                          myName: widget.myName),
                     )),
                   );
                 },
@@ -1317,9 +1331,19 @@ class _MembersTabState extends State<MembersTab> {
 // ---------------------------------------------------------------------------
 
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({super.key, required this.uid, required this.fallbackName});
+  const ProfileScreen({
+    super.key,
+    required this.uid,
+    required this.fallbackName,
+    this.me = '',
+    this.myName = '',
+    this.roomId = '',
+  });
   final String uid;
   final String fallbackName;
+  final String me;
+  final String myName;
+  final String roomId;
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
@@ -1439,6 +1463,36 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               fontSize: 12,
                               fontWeight: FontWeight.bold)),
                     ),
+                    if (widget.me.isNotEmpty && widget.uid != widget.me)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: OutlinedButton.icon(
+                          icon: const Text('🎁', style: TextStyle(fontSize: 16)),
+                          label: const Text('ابعت هدية'),
+                          onPressed: () async {
+                            var bal = 0;
+                            try {
+                              final snap =
+                                  await db.ref('users/${widget.me}/coins').get();
+                              bal = i(snap.value);
+                            } catch (_) {}
+                            if (!context.mounted) return;
+                            showModalBottomSheet(
+                              context: context,
+                              backgroundColor: Colors.transparent,
+                              isScrollControlled: true,
+                              builder: (_) => GiftSheet(
+                                me: widget.me,
+                                myName: widget.myName,
+                                toUid: widget.uid,
+                                toName: name,
+                                roomId: widget.roomId,
+                                balance: bal,
+                              ),
+                            );
+                          },
+                        ),
+                      ),
                     if (loading)
                       const Padding(
                         padding: EdgeInsets.all(18),
