@@ -83,19 +83,29 @@ jobs:
           disable-animations: true
           script: |
             adb install -r app-release.apk
+            adb shell settings put global window_animation_scale 0
+            adb shell settings put global transition_animation_scale 0
+            adb shell settings put global animator_duration_scale 0
             adb shell am start -n com.mafiachat.mafiachat_app/.MainActivity
-            sleep 25
+            sleep 30
+            adb shell input keyevent 4 || true
+            sleep 3
             adb exec-out screencap -p > shot-login.png
-            adb shell dumpsys activity activities | grep -i mafiachat | head -3 || true
+            adb shell input tap 540 1595 || true
+            sleep 3
+            adb shell input keyevent 4 || true
+            sleep 1
+            adb exec-out screencap -p > shot-login-2.png
+            adb shell dumpsys window | grep -i mafiachat | head -3 || true
 
       - name: Upload screenshot
         uses: actions/upload-artifact@v4
         with:
           name: app-screenshot
-          path: shot-login.png
+          path: shot-*.png
 
       - name: Attach screenshot to the release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.0
-          files: shot-login.png
+          files: shot-*.png
