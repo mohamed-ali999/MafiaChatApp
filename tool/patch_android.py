@@ -38,6 +38,16 @@ for path in glob.glob('android/app/build.gradle*'):
     orig = t
     t = t.replace('minSdk = flutter.minSdkVersion', 'minSdk = 23')
     t = t.replace('minSdkVersion flutter.minSdkVersion', 'minSdkVersion 23')
+    # lint بيكراش على firebase_core مع نسخة AGP دي، فبنقفله للـrelease
+    if 'checkReleaseBuilds' not in t:
+        if path.endswith('.kts'):
+            t = t.replace('android {',
+                          'android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }',
+                          1)
+        else:
+            t = t.replace('android {',
+                          'android {\n    lintOptions {\n        checkReleaseBuilds false\n        abortOnError false\n    }',
+                          1)
     if path.endswith('.kts'):
         if 'signingConfigs.getByName("debug")' not in t:
             t = t.replace('release {',
