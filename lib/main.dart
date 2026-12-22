@@ -509,6 +509,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: _user,
                   textDirection: TextDirection.ltr,
                   textAlign: TextAlign.right,
+                  textInputAction: TextInputAction.next,
+                  onSubmitted: (_) => FocusScope.of(context).nextFocus(),
                   style: const TextStyle(color: kText),
                   decoration: const InputDecoration(
                     hintText: 'اسم المستخدم',
