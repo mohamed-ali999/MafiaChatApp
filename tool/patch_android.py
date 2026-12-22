@@ -26,10 +26,12 @@ changed = []
 manifest = 'android/app/src/main/AndroidManifest.xml'
 s = read(manifest)
 s = re.sub(r'android:label="[^"]*"', 'android:label="شات قروب العواطلية"', s, count=1)
-if 'android.permission.INTERNET' not in s:
-    s = s.replace('<application',
-                  '<uses-permission android:name="android.permission.INTERNET"/>\n    <application',
-                  1)
+for perm in ('android.permission.INTERNET', 'android.permission.RECORD_AUDIO',
+             'android.permission.MODIFY_AUDIO_SETTINGS'):
+    if perm not in s:
+        s = s.replace('<application',
+                      '<uses-permission android:name="%s"/>\n    <application' % perm,
+                      1)
 write(manifest, s)
 changed.append(manifest)
 
