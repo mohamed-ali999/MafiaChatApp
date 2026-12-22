@@ -45,16 +45,16 @@ FirebaseDatabase get db =>
 // ألوان وهوية
 // ---------------------------------------------------------------------------
 
-// Values taken from his site's default theme (themes.css, the blue theme:
-// --th-bg, --th-bar, --th-bar2, --th-acc, --th-txt, --th-dim, --th-bub, --th-bub2).
-const Color kBg = Color(0xFF050B14);
-const Color kCard = Color(0xFF0B1A28);
-const Color kCard2 = Color(0xFF0E2C42);
-const Color kAccent = Color(0xFF38BDF8);
-const Color kText = Color(0xFFE8F6FF);
-const Color kMuted = Color(0xFF8FB4CC);
-const Color kBubbleMine = Color(0xFF0E2C42);
-const Color kBubbleOther = Color(0xFF0B1A28);
+// Values taken from his site's default light theme (app.css,
+// html[data-theme="light"] plus its v70 contrast pass).
+const Color kBg = Color(0xFFF7F5FF);
+const Color kCard = Color(0xFFFFFFFF);
+const Color kCard2 = Color(0xFFF1ECFD);
+const Color kAccent = Color(0xFF7C3AED);
+const Color kText = Color(0xFF1A1430);
+const Color kMuted = Color(0xFF5B5470);
+const Color kBar = Color(0xFF4C1D95);
+const Color kLine = Color(0xFFE6DCFB);
 
 const Map<String, String> kRoleAr = {
   'owner': 'صاحب الموقع',
@@ -470,16 +470,16 @@ class _MafiaChatAppState extends State<MafiaChatApp> {
         GlobalCupertinoLocalizations.delegate,
       ],
       theme: ThemeData(
-        brightness: Brightness.dark,
+        brightness: Brightness.light,
         scaffoldBackgroundColor: kBg,
-        colorScheme: const ColorScheme.dark(
+        colorScheme: const ColorScheme.light(
           primary: kAccent,
           secondary: kAccent,
           surface: kCard,
         ),
         appBarTheme: const AppBarTheme(
-          backgroundColor: kCard,
-          foregroundColor: kText,
+          backgroundColor: kBar,
+          foregroundColor: Colors.white,
           elevation: 0,
           centerTitle: true,
         ),
@@ -828,8 +828,11 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       bottomNavigationBar: NavigationBar(
-        backgroundColor: kCard,
-        indicatorColor: kAccent.withValues(alpha: 0.25),
+        backgroundColor: kBar,
+        indicatorColor: Colors.white.withValues(alpha: 0.18),
+        labelTextStyle: const WidgetStatePropertyAll(
+            TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white)),
+        iconTheme: const IconThemeData(color: Colors.white),
         selectedIndex: _tab,
         onDestinationSelected: (v) => setState(() => _tab = v),
         destinations: const [
@@ -1462,74 +1465,69 @@ class _Bubble extends StatelessWidget {
             style: const TextStyle(color: kMuted, fontSize: 12)),
       );
     }
-    final color = mine ? kBubbleMine : kBubbleOther;
-    final bubble = Container(
-      margin: const EdgeInsets.symmetric(vertical: 4),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      constraints: const BoxConstraints(maxWidth: 280),
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(
-                child: Text(
-                  s(m['name']).isEmpty ? 'عضو' : s(m['name']),
-                  style: TextStyle(
-                      color: mine ? Colors.white : roleColor(s(m['role'])),
-                      fontWeight: FontWeight.bold,
-                      fontSize: 12),
-                ),
+    // His site's own rule (v87/v90): every message is plain text with the
+    // sender's name inline, on the surface, his own included. No filled bubble.
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(
+                s(m['name']).isEmpty ? 'عضو' : s(m['name']),
+                style: TextStyle(
+                    color: roleColor(s(m['role'])),
+                    fontWeight: FontWeight.w800,
+                    fontSize: 12.5),
               ),
-              const SizedBox(width: 6),
-              Text(hhmm(m['ts']),
-                  style: TextStyle(
-                      color: mine ? Colors.white70 : kMuted, fontSize: 10)),
-            ],
+            ),
+            const SizedBox(width: 6),
+            Text(hhmm(m['ts']),
+                style: const TextStyle(color: kMuted, fontSize: 9.5)),
+          ],
+        ),
+        if (s(m['vid']).isNotEmpty && decodeDataUrl(s(m['vid'])) != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 3),
+            child: VideoThumb(data: s(m['vid'])),
           ),
-          const SizedBox(height: 3),
-          if (s(m['vid']).isNotEmpty && decodeDataUrl(s(m['vid'])) != null)
-            VideoThumb(data: s(m['vid'])),
-          if (s(m['img']).isNotEmpty && decodeDataUrl(s(m['img'])) != null) ...[
-            ClipRRect(
+        if (s(m['img']).isNotEmpty && decodeDataUrl(s(m['img'])) != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 3),
+            child: ClipRRect(
               borderRadius: BorderRadius.circular(10),
               child: Image.memory(
                 decodeDataUrl(s(m['img']))!,
                 width: 210,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const Text('[صورة]',
-                    style: TextStyle(color: kMuted)),
+                errorBuilder: (_, __, ___) =>
+                    const Text('[صورة]', style: TextStyle(color: kMuted)),
               ),
             ),
-            if (text != '[صورة]') const SizedBox(height: 4),
-          ],
-          if (text != '[صورة]' || s(m['img']).isEmpty)
-            Text(text,
-                style: TextStyle(
-                    color: mine ? Colors.white : kText,
-                    fontSize: 14,
-                    height: 1.35)),
-        ],
-      ),
+          ),
+        if (text != '[صورة]' && text != '[فيديو]')
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(text,
+                style: const TextStyle(
+                    color: kText, fontSize: 13.5, height: 1.62)),
+          ),
+      ],
     );
-    if (mine) {
-      return Align(alignment: AlignmentDirectional.centerEnd, child: bubble);
-    }
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Avatar(uid: s(m['uid']), name: s(m['name']), role: s(m['role']), size: 28),
-          const SizedBox(width: 6),
-          Flexible(child: bubble),
+          Avatar(
+              uid: s(m['uid']),
+              name: s(m['name']),
+              role: s(m['role']),
+              size: 30),
+          const SizedBox(width: 8),
+          Expanded(child: content),
         ],
       ),
     );
@@ -2268,7 +2266,7 @@ class _DmScreenState extends State<DmScreen> {
                           const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                       constraints: const BoxConstraints(maxWidth: 280),
                       decoration: BoxDecoration(
-                        color: mine ? kBubbleMine : kBubbleOther,
+                        color: kCard,
                         borderRadius: BorderRadius.circular(14),
                       ),
                       child: Column(
