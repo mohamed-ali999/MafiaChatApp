@@ -56,6 +56,7 @@ const Color kAccent2 = Color(0xFF8B5CF6);
 const Color kText = Color(0xFF1A1430);
 const Color kMuted = Color(0xFF4B4560);
 const Color kBar = Color(0xFF4C1D95);
+const Color kAuthBg = Color(0xFFF7F5FF);
 const Color kLine = Color(0xFFE6DCFB);
 
 const Map<String, String> kRoleAr = {
@@ -80,10 +81,12 @@ Color roleColor(String? role) {
       return const Color(0xFF3B82F6);
     case 'premium':
       return const Color(0xFFA78BFA);
+    case 'member':
+      return const Color(0xFF8B5CF6);
     case 'guest':
-      return const Color(0xFF9CA3AF);
+      return const Color(0xFF64748B);
     default:
-      return const Color(0xFF22D3EE);
+      return const Color(0xFF8B5CF6);
   }
 }
 
@@ -660,6 +663,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: kAuthBg,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -1473,7 +1477,7 @@ class _Bubble extends StatelessWidget {
     }
     // His site's own rule (v87/v90): every message is plain text with the
     // sender's name inline, on the surface, his own included. No filled bubble.
-    final nameColor = mine ? kAccent : roleColor(s(m['role']));
+    final nameColor = roleColor(s(m['role']));
     final content = Column(
       crossAxisAlignment:
           mine ? CrossAxisAlignment.end : CrossAxisAlignment.start,
