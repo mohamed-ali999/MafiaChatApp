@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -128,6 +129,8 @@ String sinceLabel(dynamic ts) {
 Stream<Map<String, dynamic>> mapStream(Query q) =>
     q.onValue.map((e) => asMap(e.snapshot.value));
 
+String friendlyMsg(Object e) => friendlyAuth(e);
+
 String friendlyAuth(Object e) {
   if (e is FirebaseAuthException) {
     switch (e.code) {
@@ -149,12 +152,109 @@ String friendlyAuth(Object e) {
     }
   }
   if (e is FirebaseException) {
-    if (e.code == 'permission-denied' || e.code == 'PERMISSION_DENIED') {
-      return 'مش مسموح — قواعد قاعدة البيانات رافضة العملية';
+    if (e.code == 'permission-denied' ||
+        e.code == 'PERMISSION_DENIED' ||
+        e.code == 'PERMISSION_DENIED: Permission denied') {
+      return 'مش مسموح — مكتّم أو محظور أو الخاص مقفول';
     }
     return 'خطأ: ${e.code}${e.message == null ? '' : ' — ${e.message}'}';
   }
   return e.toString().replaceFirst('Exception: ', '');
+}
+
+// ---------------------------------------------------------------------------
+// صور الأعضاء (بتتحمّل مرة واحدة لكل عضو)
+// ---------------------------------------------------------------------------
+
+class AvatarCache {
+  static final Map<String, String> _photo = <String, String>{};
+  static final Set<String> _busy = <String>{};
+
+  static String? photoOf(String uid) => _photo[uid];
+
+  static Future<void> ensure(String uid) async {
+    if (uid.isEmpty || _photo.containsKey(uid) || _busy.contains(uid)) return;
+    _busy.add(uid);
+    try {
+      for (final k in const ['photo', 'avatar']) {
+        final snap = await db.ref('users/$uid/$k').get();
+        final v = s(snap.value).trim();
+        if (v.startsWith('http')) {
+          _photo[uid] = v;
+          return;
+        }
+      }
+      _photo[uid] = '';
+    } catch (_) {
+      _photo[uid] = '';
+    } finally {
+      _busy.remove(uid);
+    }
+  }
+}
+
+class Avatar extends StatefulWidget {
+  const Avatar({
+    super.key,
+    required this.uid,
+    required this.name,
+    this.role,
+    this.size = 40,
+    this.radius,
+  });
+  final String uid;
+  final String name;
+  final String? role;
+  final double size;
+  final double? radius;
+
+  @override
+  State<Avatar> createState() => _AvatarState();
+}
+
+class _AvatarState extends State<Avatar> {
+  String? _url;
+
+  @override
+  void initState() {
+    super.initState();
+    _url = AvatarCache.photoOf(widget.uid);
+    if (_url == null) {
+      AvatarCache.ensure(widget.uid).then((_) {
+        if (!mounted) return;
+        setState(() => _url = AvatarCache.photoOf(widget.uid));
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final color = roleColor(widget.role);
+    final url = _url;
+    final fallback = CircleAvatar(
+      radius: widget.radius ?? widget.size / 2,
+      backgroundColor: color.withValues(alpha: 0.25),
+      child: Text(
+        initialOf(widget.name),
+        style: TextStyle(
+          color: color,
+          fontWeight: FontWeight.bold,
+          fontSize: (widget.radius ?? widget.size / 2) * 0.8,
+        ),
+      ),
+    );
+    if (url == null || url.isEmpty) return fallback;
+    return ClipOval(
+      child: Image.network(
+        url,
+        width: widget.size,
+        height: widget.size,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => fallback,
+        loadingBuilder: (c, child, p) => p == null ? child : fallback,
+      ),
+    );
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -519,20 +619,20 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: Text(titles[_tab]),
         actions: [
+          IconButton(
+            tooltip: 'الإشعارات',
+            icon: const Icon(Icons.notifications_none),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) => NotificationsScreen(uid: uid),
+            )),
+          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Center(
               child: InkWell(
                 onTap: () => setState(() => _tab = 3),
                 borderRadius: BorderRadius.circular(20),
-                child: CircleAvatar(
-                  radius: 16,
-                  backgroundColor: roleColor(myRole).withValues(alpha: 0.25),
-                  child: Text(
-                    initialOf(myName),
-                    style: TextStyle(color: roleColor(myRole), fontWeight: FontWeight.bold),
-                  ),
-                ),
+                child: Avatar(uid: uid, name: myName, role: myRole, size: 32),
               ),
             ),
           ),
@@ -575,6 +675,8 @@ class RoomsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return LiveMap(
+      query: () => db.ref('presence'),
+      builder: (context, pres, presErr, presRetry) => LiveMap(
       query: () => db.ref('rooms'),
       builder: (context, data, err, retry) {
         if (err != null) return _ErrBox(message: err, onRetry: retry);
@@ -663,10 +765,32 @@ class RoomsTab extends StatelessWidget {
                           ],
                         ),
                       ),
-                      if (locked || hasPass)
-                        const Icon(Icons.lock_outline, color: kMuted, size: 18)
-                      else
-                        const Icon(Icons.chevron_left, color: kMuted),
+                      Builder(builder: (_) {
+                        final online = pres == null
+                            ? 0
+                            : asMap(pres[id])
+                                .values
+                                .map((v) => s(asMap(v)['uid']))
+                                .where((x) => x.isNotEmpty)
+                                .toSet()
+                                .length;
+                        return Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (online > 0) ...[
+                              const Icon(Icons.circle, size: 8, color: Color(0xFF34D399)),
+                              const SizedBox(width: 4),
+                              Text('$online',
+                                  style: const TextStyle(color: kMuted, fontSize: 11)),
+                              const SizedBox(width: 8),
+                            ],
+                            if (locked || hasPass)
+                              const Icon(Icons.lock_outline, color: kMuted, size: 18)
+                            else
+                              const Icon(Icons.chevron_left, color: kMuted),
+                          ],
+                        );
+                      }),
                     ],
                   ),
                 ),
@@ -675,6 +799,7 @@ class RoomsTab extends StatelessWidget {
           },
         );
       },
+      ),
     );
   }
 }
@@ -810,9 +935,71 @@ class _RoomScreenState extends State<RoomScreen> {
   final _input = TextEditingController();
   final _scroll = ScrollController();
   bool _sending = false;
+  String? _sid;
+  Timer? _presTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    _sid = 'a${nowMs().toRadixString(36)}${Random().nextInt(999)}';
+    _presence();
+    _presTimer = Timer.periodic(const Duration(seconds: 45), (_) => _presence());
+  }
+
+  Future<void> _presence() async {
+    final sid = _sid;
+    if (sid == null) return;
+    try {
+      final r = db.ref('presence/${widget.roomId}/$sid');
+      await r.onDisconnect().remove();
+      await r.set(<String, dynamic>{
+        'uid': widget.uid,
+        'name': s(widget.prof['name']),
+        'role': s(widget.prof['role']),
+        'color': s(widget.prof['color']),
+        'country': s(widget.prof['country']),
+        'ts': nowMs(),
+        'typing': 0,
+        'mic': 0,
+      });
+    } catch (_) {}
+  }
+
+  Future<void> _deleteMsg(String key, String name) async {
+    if (!isStaff(s(widget.prof['role']))) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        backgroundColor: kCard,
+        title: const Text('مسح الرسالة', style: TextStyle(color: kText)),
+        content: Text('تمسح رسالة $name؟', style: const TextStyle(color: kMuted)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('لأ')),
+          TextButton(
+              onPressed: () => Navigator.pop(c, true),
+              child: const Text('امسح', style: TextStyle(color: Color(0xFFF87171)))),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    try {
+      await db.ref('rooms/${widget.roomId}/messages/$key').remove();
+    } catch (e) {
+      if (mounted) _snack(context, friendlyMsg(e));
+    }
+  }
 
   @override
   void dispose() {
+    _presTimer?.cancel();
+    final sid = _sid;
+    if (sid != null) {
+      () async {
+        try {
+          await db.ref('presence/${widget.roomId}/$sid').remove();
+        } catch (_) {}
+      }();
+    }
     _input.dispose();
     _scroll.dispose();
     super.dispose();
@@ -846,7 +1033,30 @@ class _RoomScreenState extends State<RoomScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(widget.roomName)),
+      appBar: AppBar(
+        title: Text(widget.roomName),
+        actions: [
+          LiveMap(
+            query: () => db.ref('presence/${widget.roomId}'),
+            builder: (context, data, err, retry) {
+              final n = data == null
+                  ? 0
+                  : data.values
+                      .map((v) => s(asMap(v)['uid']))
+                      .where((x) => x.isNotEmpty)
+                      .toSet()
+                      .length;
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                child: Center(
+                  child: Text('$n متصل',
+                      style: const TextStyle(color: kMuted, fontSize: 12)),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Expanded(
@@ -871,7 +1081,13 @@ class _RoomScreenState extends State<RoomScreen> {
                   itemCount: keys.length,
                   itemBuilder: (context, idx) {
                     final m = asMap(data[keys[idx]]);
-                    return _Bubble(m: m, mine: s(m['uid']) == widget.uid);
+                    final bubble = _Bubble(m: m, mine: s(m['uid']) == widget.uid);
+                    if (!isStaff(s(widget.prof['role']))) return bubble;
+                    return GestureDetector(
+                      onLongPress: () => _deleteMsg(
+                          keys[idx], s(m['name']).isEmpty ? 'عضو' : s(m['name'])),
+                      child: bubble,
+                    );
                   },
                 );
               },
@@ -959,44 +1175,56 @@ class _Bubble extends StatelessWidget {
       );
     }
     final color = mine ? kAccent : kCard2;
-    return Align(
-      alignment: mine ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
-      child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 4),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        constraints: const BoxConstraints(maxWidth: 300),
-        decoration: BoxDecoration(
-          color: color,
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Flexible(
-                  child: Text(
-                    s(m['name']).isEmpty ? 'عضو' : s(m['name']),
-                    style: TextStyle(
-                        color: mine ? Colors.white : roleColor(s(m['role'])),
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12),
-                  ),
+    final bubble = Container(
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      constraints: const BoxConstraints(maxWidth: 280),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: Text(
+                  s(m['name']).isEmpty ? 'عضو' : s(m['name']),
+                  style: TextStyle(
+                      color: mine ? Colors.white : roleColor(s(m['role'])),
+                      fontWeight: FontWeight.bold,
+                      fontSize: 12),
                 ),
-                const SizedBox(width: 6),
-                Text(hhmm(m['ts']),
-                    style: TextStyle(
-                        color: mine ? Colors.white70 : kMuted, fontSize: 10)),
-              ],
-            ),
-            const SizedBox(height: 3),
-            Text(text,
-                style: TextStyle(
-                    color: mine ? Colors.white : kText, fontSize: 14, height: 1.35)),
-          ],
-        ),
+              ),
+              const SizedBox(width: 6),
+              Text(hhmm(m['ts']),
+                  style: TextStyle(
+                      color: mine ? Colors.white70 : kMuted, fontSize: 10)),
+            ],
+          ),
+          const SizedBox(height: 3),
+          Text(text,
+              style: TextStyle(
+                  color: mine ? Colors.white : kText, fontSize: 14, height: 1.35)),
+        ],
+      ),
+    );
+    if (mine) {
+      return Align(alignment: AlignmentDirectional.centerEnd, child: bubble);
+    }
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Avatar(uid: s(m['uid']), name: s(m['name']), role: s(m['role']), size: 28),
+          const SizedBox(width: 6),
+          Flexible(child: bubble),
+        ],
       ),
     );
   }
@@ -1067,11 +1295,7 @@ class _MembersTabState extends State<MembersTab> {
                   final u = rows[idx].key;
                   final name = rows[idx].value;
                   return ListTile(
-                    leading: CircleAvatar(
-                      backgroundColor: kCard2,
-                      child: Text(initialOf(name),
-                          style: const TextStyle(color: kText)),
-                    ),
+                    leading: Avatar(uid: u, name: name, size: 40),
                     title: Text(name, style: const TextStyle(color: kText)),
                     trailing: const Icon(Icons.chevron_left, color: kMuted),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(
@@ -1115,6 +1339,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
       'gold',
       'msgCount',
       'avatar',
+      'cover',
+      'verified',
+      'title',
+      'createdAt',
       'profLock'
     ];
     final out = <String, dynamic>{};
@@ -1125,6 +1353,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
       } catch (_) {}
     }));
     return out;
+  }
+
+  String? _img(dynamic v) {
+    final t = s(v).trim();
+    return t.startsWith('http') ? t : null;
   }
 
   @override
@@ -1141,67 +1374,147 @@ class _ProfileScreenState extends State<ProfileScreen> {
               : (s(u['username']).isNotEmpty ? s(u['username']) : widget.fallbackName);
           final role = s(u['role']).isEmpty ? 'member' : s(u['role']);
           final locked = u['profLock'] == true;
+          final cover = _img(u['cover']);
+          final verified = u['verified'] == true;
+          final created = i(u['createdAt']);
           return ListView(
-            padding: const EdgeInsets.all(20),
+            padding: EdgeInsets.zero,
             children: [
-              Center(
-                child: CircleAvatar(
-                  radius: 44,
-                  backgroundColor: roleColor(role).withValues(alpha: 0.25),
-                  child: Text(initialOf(name),
-                      style: TextStyle(
-                          color: roleColor(role), fontSize: 34, fontWeight: FontWeight.bold)),
+              SizedBox(
+                height: 130,
+                width: double.infinity,
+                child: cover == null
+                    ? Container(
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [kCard2, kBg],
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                          ),
+                        ),
+                      )
+                    : Image.network(cover,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => Container(color: kCard2)),
+              ),
+              Transform.translate(
+                offset: const Offset(0, -40),
+                child: Column(
+                  children: [
+                    Avatar(
+                        uid: widget.uid, name: name, role: role, size: 88, radius: 44),
+                    const SizedBox(height: 10),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Flexible(
+                          child: Text(name,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                  color: kText,
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.bold)),
+                        ),
+                        if (verified) ...[
+                          const SizedBox(width: 6),
+                          const Icon(Icons.verified, color: Color(0xFF3B82F6), size: 18),
+                        ],
+                      ],
+                    ),
+                    if (s(u['title']).isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Text(s(u['title']),
+                          style: const TextStyle(color: kMuted, fontSize: 12)),
+                    ],
+                    const SizedBox(height: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                      decoration: BoxDecoration(
+                        color: roleColor(role).withValues(alpha: 0.18),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(roleLabel(role),
+                          style: TextStyle(
+                              color: roleColor(role),
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold)),
+                    ),
+                    if (loading)
+                      const Padding(
+                        padding: EdgeInsets.all(18),
+                        child: CircularProgressIndicator(color: kAccent),
+                      ),
+                    if (locked)
+                      const Padding(
+                        padding: EdgeInsets.all(12),
+                        child: Text('الملف مقفول',
+                            style: TextStyle(color: kMuted, fontSize: 13)),
+                      ),
+                    if (s(u['bio']).isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                        child: Card(
+                          color: kCard,
+                          child: Padding(
+                            padding: const EdgeInsets.all(14),
+                            child: Text(s(u['bio']),
+                                style: const TextStyle(color: kText, height: 1.4)),
+                          ),
+                        ),
+                      ),
+                    if (u.isNotEmpty && !locked) ...[
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+                        child: Row(
+                          children: [
+                            _stat('النقاط', '${i(u['coins'])}'),
+                            _stat('الذهب', '${i(u['gold'])}'),
+                            _stat('الرسايل', '${i(u['msgCount'])}'),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Column(
+                          children: [
+                            if (s(u['username']).isNotEmpty)
+                              _kv('اسم المستخدم', s(u['username'])),
+                            if (created > 0)
+                              _kv('عضو من',
+                                  '${DateTime.fromMillisecondsSinceEpoch(created).year}'),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
-              const SizedBox(height: 12),
-              Center(
-                child: Text(name,
-                    style: const TextStyle(
-                        color: kText, fontSize: 20, fontWeight: FontWeight.bold)),
-              ),
-              const SizedBox(height: 6),
-              Center(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: roleColor(role).withValues(alpha: 0.18),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(roleLabel(role),
-                      style: TextStyle(
-                          color: roleColor(role), fontSize: 12, fontWeight: FontWeight.bold)),
-                ),
-              ),
-              const SizedBox(height: 18),
-              if (loading)
-                const Padding(
-                  padding: EdgeInsets.all(20),
-                  child: Center(child: CircularProgressIndicator(color: kAccent)),
-                ),
-              if (locked)
-                const Padding(
-                  padding: EdgeInsets.all(10),
-                  child: Text('الملف مقفول',
-                      textAlign: TextAlign.center, style: TextStyle(color: kMuted)),
-                ),
-              if (s(u['bio']).isNotEmpty)
-                Card(
-                  color: kCard,
-                  child: Padding(
-                    padding: const EdgeInsets.all(14),
-                    child: Text(s(u['bio']), style: const TextStyle(color: kText)),
-                  ),
-                ),
-              if (u.isNotEmpty && !locked) ...[
-                const SizedBox(height: 10),
-                _kv('النقاط', '${i(u['coins'])}'),
-                _kv('الذهب', '${i(u['gold'])}'),
-                _kv('الرسايل', '${i(u['msgCount'])}'),
-                if (s(u['username']).isNotEmpty) _kv('اسم المستخدم', s(u['username'])),
-              ],
             ],
           );
         },
+      ),
+    );
+  }
+
+  Widget _stat(String label, String value) {
+    return Expanded(
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 4),
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        decoration: BoxDecoration(
+          color: kCard,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Column(
+          children: [
+            Text(value,
+                style: const TextStyle(
+                    color: kText, fontSize: 17, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 3),
+            Text(label, style: const TextStyle(color: kMuted, fontSize: 11)),
+          ],
+        ),
       ),
     );
   }
@@ -1232,6 +1545,8 @@ class DmsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return LiveMap(
+      query: () => db.ref('dmSeen/$uid'),
+      builder: (context, seen, seenErr, seenRetry) => LiveMap(
       query: () => db.ref('dmIndex/$uid'),
       builder: (context, data, err, retry) {
         if (err != null) return _ErrBox(message: err, onRetry: retry);
@@ -1260,11 +1575,7 @@ class DmsTab extends StatelessWidget {
             final it = items[idx].value;
             final name = nameOf(other);
             return ListTile(
-              leading: CircleAvatar(
-                backgroundColor: kCard2,
-                child: Text(initialOf(name),
-                    style: const TextStyle(color: kText)),
-              ),
+              leading: Avatar(uid: other, name: name, size: 40),
               title: Text(name, style: const TextStyle(color: kText)),
               subtitle: Text(
                 s(it['lastText']).isEmpty ? '—' : s(it['lastText']),
@@ -1272,8 +1583,29 @@ class DmsTab extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(color: kMuted, fontSize: 12),
               ),
-              trailing: Text(sinceLabel(it['lastTs']),
-                  style: const TextStyle(color: kMuted, fontSize: 11)),
+              trailing: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(sinceLabel(it['lastTs']),
+                      style: const TextStyle(color: kMuted, fontSize: 11)),
+                  const SizedBox(height: 4),
+                  Builder(builder: (_) {
+                    final seenTs = i(seen == null ? null : seen[other]);
+                    final last = i(it['lastTs']);
+                    final unread = s(it['lastFrom']) != uid &&
+                        last > 0 &&
+                        (seenTs == 0 || last > seenTs);
+                    if (!unread) return const SizedBox.shrink();
+                    return Container(
+                      width: 9,
+                      height: 9,
+                      decoration: const BoxDecoration(
+                          color: kAccent, shape: BoxShape.circle),
+                    );
+                  }),
+                ],
+              ),
               onTap: () => Navigator.of(context).push(MaterialPageRoute(
                 builder: (_) => DmScreen(me: uid, other: other, title: name),
               )),
@@ -1281,6 +1613,7 @@ class DmsTab extends StatelessWidget {
           },
         );
       },
+      ),
     );
   }
 }
@@ -1297,6 +1630,7 @@ class DmScreen extends StatefulWidget {
 class _DmScreenState extends State<DmScreen> {
   final _input = TextEditingController();
   bool _sending = false;
+  Map<String, dynamic>? _reply;
 
   String get _key {
     final l = [widget.me, widget.other]..sort();
@@ -1315,12 +1649,20 @@ class _DmScreenState extends State<DmScreen> {
     setState(() => _sending = true);
     try {
       final ts = nowMs();
-      await db.ref('dms/$_key/messages').push().set({
+      final msg = <String, dynamic>{
         'uid': widget.me,
         'to': widget.other,
         'text': text,
         'ts': ts,
-      });
+      };
+      if (_reply != null) {
+        msg['replyTo'] = {
+          'name': s(_reply!['name']),
+          'text': s(_reply!['text']),
+        };
+      }
+      await db.ref('dms/$_key/messages').push().set(msg);
+      setState(() => _reply = null);
       try {
         await db.ref('dmIndex/${widget.me}/${widget.other}').update({
           'other': widget.other,
@@ -1368,35 +1710,117 @@ class _DmScreenState extends State<DmScreen> {
                   itemBuilder: (context, idx) {
                     final m = asMap(data[keys[idx]]);
                     final mine = s(m['uid']) == widget.me;
-                    return Align(
-                      alignment: mine
-                          ? AlignmentDirectional.centerEnd
-                          : AlignmentDirectional.centerStart,
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(vertical: 4),
-                        padding:
-                            const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                        constraints: const BoxConstraints(maxWidth: 300),
-                        decoration: BoxDecoration(
-                          color: mine ? kAccent : kCard2,
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              s(m['text']).isEmpty ? '[مرفق]' : s(m['text']),
+                    final type = s(m['type']).isEmpty ? 'text' : s(m['type']);
+                    final meta = asMap(m['meta']);
+                    final src = s(meta['src']);
+                    final replyTo = asMap(m['replyTo']);
+                    Widget inner;
+                    if (type == 'image' && src.isNotEmpty) {
+                      inner = ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: Image.network(src,
+                            width: 200,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) => const Text('[صورة]',
+                                style: TextStyle(color: kMuted))),
+                      );
+                    } else if (type == 'voice') {
+                      inner = Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.mic, size: 16, color: mine ? Colors.white : kAccent),
+                          const SizedBox(width: 6),
+                          Text('ريكورد',
                               style: TextStyle(
-                                  color: mine ? Colors.white : kText, fontSize: 14),
+                                  color: mine ? Colors.white : kText, fontSize: 13)),
+                        ],
+                      );
+                    } else {
+                      inner = Text(
+                        s(m['text']).isEmpty ? '[مرفق]' : s(m['text']),
+                        style: TextStyle(
+                            color: mine ? Colors.white : kText, fontSize: 14),
+                      );
+                    }
+                    final bubble = Container(
+                      margin: const EdgeInsets.symmetric(vertical: 4),
+                      padding:
+                          const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      constraints: const BoxConstraints(maxWidth: 280),
+                      decoration: BoxDecoration(
+                        color: mine ? kAccent : kCard2,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (replyTo.isNotEmpty)
+                            Container(
+                              margin: const EdgeInsets.only(bottom: 6),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 5),
+                              decoration: BoxDecoration(
+                                color: Colors.black.withValues(alpha: 0.18),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(s(replyTo['name']),
+                                      style: TextStyle(
+                                          color: mine ? Colors.white : kAccent,
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.bold)),
+                                  Text(s(replyTo['text']),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                          color: mine ? Colors.white70 : kMuted,
+                                          fontSize: 11)),
+                                ],
+                              ),
                             ),
-                            const SizedBox(height: 3),
-                            Text(hhmm(m['ts']),
-                                style: TextStyle(
-                                    color: mine ? Colors.white70 : kMuted,
-                                    fontSize: 10)),
-                          ],
-                        ),
+                          inner,
+                          const SizedBox(height: 3),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(hhmm(m['ts']),
+                                  style: TextStyle(
+                                      color: mine ? Colors.white70 : kMuted,
+                                      fontSize: 10)),
+                              if (mine) ...[
+                                const SizedBox(width: 4),
+                                const Icon(Icons.done_all,
+                                    size: 12, color: Colors.white70),
+                              ],
+                            ],
+                          ),
+                        ],
+                      ),
+                    );
+                    final swipe = GestureDetector(
+                      onHorizontalDragEnd: (_) => setState(() => _reply = {
+                            'name': mine ? 'أنا' : widget.title,
+                            'text': s(m['text']).isEmpty ? '[مرفق]' : s(m['text']),
+                          }),
+                      child: bubble,
+                    );
+                    if (mine) {
+                      return Align(
+                          alignment: AlignmentDirectional.centerEnd, child: swipe);
+                    }
+                    return Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Avatar(uid: widget.other, name: widget.title, size: 26),
+                          const SizedBox(width: 6),
+                          Flexible(child: swipe),
+                        ],
                       ),
                     );
                   },
@@ -1404,6 +1828,37 @@ class _DmScreenState extends State<DmScreen> {
               },
             ),
           ),
+          if (_reply != null)
+            Container(
+              color: kCard2,
+              padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+              child: Row(
+                children: [
+                  Container(width: 3, height: 30, color: kAccent),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('رد على ${s(_reply!['name'])}',
+                            style: const TextStyle(
+                                color: kAccent,
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold)),
+                        Text(s(_reply!['text']),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(color: kMuted, fontSize: 12)),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.close, size: 18, color: kMuted),
+                    onPressed: () => setState(() => _reply = null),
+                  ),
+                ],
+              ),
+            ),
           SafeArea(
             top: false,
             child: Container(
@@ -1451,6 +1906,72 @@ class _DmScreenState extends State<DmScreen> {
 }
 
 // ---------------------------------------------------------------------------
+// الإشعارات
+// ---------------------------------------------------------------------------
+
+class NotificationsScreen extends StatelessWidget {
+  const NotificationsScreen({super.key, required this.uid});
+  final String uid;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('الإشعارات')),
+      body: LiveMap(
+        query: () => db.ref('notifs/$uid'),
+        builder: (context, data, err, retry) {
+          if (err != null) return _ErrBox(message: err, onRetry: retry);
+          if (data == null) {
+            return const Center(child: CircularProgressIndicator(color: kAccent));
+          }
+          final rows = data.entries.map((e) => asMap(e.value)).toList();
+          rows.sort((a, b) => i(b['ts']).compareTo(i(a['ts'])));
+          if (rows.isEmpty) {
+            return const Center(
+                child: Text('مفيش إشعارات', style: TextStyle(color: kMuted)));
+          }
+          return ListView.separated(
+            padding: const EdgeInsets.all(12),
+            itemCount: rows.length,
+            separatorBuilder: (_, __) => const SizedBox(height: 8),
+            itemBuilder: (context, idx) {
+              final n = rows[idx];
+              return Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: kCard,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(s(n['icon']).isEmpty ? '🔔' : s(n['icon']),
+                        style: const TextStyle(fontSize: 18)),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(s(n['text']),
+                              style: const TextStyle(color: kText, fontSize: 14)),
+                          const SizedBox(height: 4),
+                          Text(sinceLabel(n['ts']),
+                              style: const TextStyle(color: kMuted, fontSize: 11)),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
 // ملفي
 // ---------------------------------------------------------------------------
 
@@ -1467,13 +1988,7 @@ class MeTab extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       children: [
         Center(
-          child: CircleAvatar(
-            radius: 40,
-            backgroundColor: roleColor(role).withValues(alpha: 0.25),
-            child: Text(initialOf(name),
-                style: TextStyle(
-                    color: roleColor(role), fontSize: 30, fontWeight: FontWeight.bold)),
-          ),
+          child: Avatar(uid: uid, name: name, role: role, size: 80, radius: 40),
         ),
         const SizedBox(height: 10),
         Center(
