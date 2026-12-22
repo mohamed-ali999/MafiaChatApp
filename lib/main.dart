@@ -7,6 +7,7 @@ import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import 'games.dart';
 import 'gifts.dart';
 
 // ---------------------------------------------------------------------------
@@ -616,7 +617,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final titles = ['الغرف', 'الأعضاء', 'الخاص', 'ملفي'];
+    final titles = ['الغرف', 'الأعضاء', 'الخاص', 'الألعاب', 'ملفي'];
     return Scaffold(
       appBar: AppBar(
         title: Text(titles[_tab]),
@@ -632,7 +633,7 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Center(
               child: InkWell(
-                onTap: () => setState(() => _tab = 3),
+                onTap: () => setState(() => _tab = 4),
                 borderRadius: BorderRadius.circular(20),
                 child: Avatar(uid: uid, name: myName, role: myRole, size: 32),
               ),
@@ -646,6 +647,7 @@ class _HomeScreenState extends State<HomeScreen> {
           RoomsTab(prof: _prof, uid: uid),
           MembersTab(uid: uid, nameOf: nameOf, me: uid, myName: myName),
           DmsTab(uid: uid, nameOf: nameOf),
+          const GamesScreen(),
           MeTab(prof: _prof, uid: uid),
         ],
       ),
@@ -658,6 +660,7 @@ class _HomeScreenState extends State<HomeScreen> {
           NavigationDestination(icon: Icon(Icons.forum_outlined), label: 'الغرف'),
           NavigationDestination(icon: Icon(Icons.people_outline), label: 'الأعضاء'),
           NavigationDestination(icon: Icon(Icons.chat_bubble_outline), label: 'الخاص'),
+          NavigationDestination(icon: Icon(Icons.extension_outlined), label: 'الألعاب'),
           NavigationDestination(icon: Icon(Icons.person_outline), label: 'ملفي'),
         ],
       ),
