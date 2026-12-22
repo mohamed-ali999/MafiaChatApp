@@ -105,9 +105,10 @@ jobs:
             adb shell settings put global animator_duration_scale 0
             adb shell dumpsys package com.mafiachat.mafiachat_app | grep -m1 versionName || true
             adb shell am start -n com.mafiachat.mafiachat_app/.MainActivity
-            sleep 30
-            adb exec-out screencap -p > shot-01-login.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard; true
+            sleep 20
+            i=0; while [ $i -lt 20 ]; do L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "wait $i | $L" >> state.log; echo "$L" | grep -q com.mafiachat && break; i=$((i+1)); sleep 3; done; true
+            adb exec-out screencap -p > shot-01-login.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-01-login.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-01-login.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-01-login.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-01-login.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 540 1191
             sleep 2
             adb shell input text "$(cat .ci_user)"
@@ -116,57 +117,45 @@ jobs:
             sleep 1
             adb shell input text "$(cat .ci_pass)"
             sleep 1
-            adb exec-out screencap -p > shot-02-login-typed.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-02-login-typed.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-02-login-typed.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-02-login-typed.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-02-login-typed.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-02-login-typed.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input keyevent 66
             sleep 20
-            adb exec-out screencap -p > shot-03-room-list.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-03-room-list.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-03-room-list.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-03-room-list.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-03-room-list.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-03-room-list.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 540 430
             sleep 8
-            adb exec-out screencap -p > shot-04-room.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-04-room.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-04-room.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-04-room.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-04-room.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-04-room.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 950 280
             sleep 7
-            adb exec-out screencap -p > shot-04b-mic-joined.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-04b-mic-joined.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-04b-mic-joined.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-04b-mic-joined.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-04b-mic-joined.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-04b-mic-joined.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 950 280
             sleep 4
-            adb exec-out screencap -p > shot-04c-mic-left.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-04c-mic-left.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-04c-mic-left.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-04c-mic-left.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-04c-mic-left.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-04c-mic-left.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 540 2180
             sleep 2
             adb shell input text "hello from the app"
             sleep 1
-            adb exec-out screencap -p > shot-05-composing.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-05-composing.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-05-composing.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-05-composing.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-05-composing.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-05-composing.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input keyevent 66
             sleep 6
-            adb exec-out screencap -p > shot-06-sent.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-06-sent.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-06-sent.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-06-sent.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-06-sent.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-06-sent.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 1000 2180
             sleep 4
-            adb exec-out screencap -p > shot-06b-image-picker.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-06b-image-picker.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-06b-image-picker.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-06b-image-picker.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-06b-image-picker.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-06b-image-picker.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 180 620
             sleep 8
-            adb exec-out screencap -p > shot-06c-image-sent.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-06c-image-sent.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-06c-image-sent.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-06c-image-sent.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-06c-image-sent.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-06c-image-sent.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 1006 215
             sleep 3
             if adb shell dumpsys input_method | grep -q 'mInputShown=true'; then adb shell input keyevent 4; sleep 2; fi
             adb shell input tap 756 2150
             sleep 5
-            adb exec-out screencap -p > shot-07-members-tab.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-07-members-tab.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-07-members-tab.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-07-members-tab.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-07-members-tab.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-07-members-tab.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 540 560
             sleep 7
-            adb exec-out screencap -p > shot-08-member-card.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-08-member-card.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-08-member-card.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-08-member-card.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-08-member-card.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-08-member-card.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 540 1080
             sleep 5
-            adb exec-out screencap -p > shot-09-gifts.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-09-gifts.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-09-gifts.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-09-gifts.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-09-gifts.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-09-gifts.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input keyevent 4
             sleep 2
             adb shell input tap 1006 215
@@ -180,56 +169,46 @@ jobs:
             sleep 3
             adb shell input tap 540 567
             sleep 8
-            adb exec-out screencap -p > shot-10-member-with-photo.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-10-member-with-photo.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-10-member-with-photo.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-10-member-with-photo.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-10-member-with-photo.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-10-member-with-photo.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 540 1215
             sleep 3
-            adb exec-out screencap -p > shot-10b-sarih-dialog.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-10b-sarih-dialog.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-10b-sarih-dialog.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-10b-sarih-dialog.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-10b-sarih-dialog.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-10b-sarih-dialog.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 540 1100
             sleep 2
             adb shell input text "sarih%sprobe%sfrom%sthe%sapp"
             sleep 2
-            adb exec-out screencap -p > shot-10c-sarih-typed.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-10c-sarih-typed.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-10c-sarih-typed.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-10c-sarih-typed.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-10c-sarih-typed.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-10c-sarih-typed.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input keyevent 4
             sleep 2
             adb shell input tap 900 1500
             sleep 5
-            adb exec-out screencap -p > shot-10d-sarih-sent.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-10d-sarih-sent.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-10d-sarih-sent.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-10d-sarih-sent.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-10d-sarih-sent.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-10d-sarih-sent.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 1006 215
             sleep 3
             if adb shell dumpsys input_method | grep -q 'mInputShown=true'; then adb shell input keyevent 4; sleep 2; fi
             adb shell input tap 540 2150
             sleep 5
-            adb exec-out screencap -p > shot-11-dms-tab.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-11-dms-tab.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-11-dms-tab.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-11-dms-tab.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-11-dms-tab.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-11-dms-tab.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 540 450
             sleep 6
-            adb exec-out screencap -p > shot-12-dm.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-12-dm.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-12-dm.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-12-dm.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-12-dm.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-12-dm.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 1006 215
             sleep 3
             adb shell input tap 215 215
             sleep 5
-            adb exec-out screencap -p > shot-13-notifications.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-13-notifications.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-13-notifications.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-13-notifications.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-13-notifications.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-13-notifications.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 1006 215
             sleep 3
             if adb shell dumpsys input_method | grep -q 'mInputShown=true'; then adb shell input keyevent 4; sleep 2; fi
             adb shell input tap 324 2150
             sleep 5
-            adb exec-out screencap -p > shot-14-games-tab.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-14-games-tab.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-14-games-tab.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-14-games-tab.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-14-games-tab.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-14-games-tab.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 540 433
             sleep 5
-            adb exec-out screencap -p > shot-15-game-rps.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-15-game-rps.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-15-game-rps.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-15-game-rps.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-15-game-rps.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-15-game-rps.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 540 1913
             sleep 3
-            adb exec-out screencap -p > shot-16-game-rps-played.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-16-game-rps-played.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-16-game-rps-played.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-16-game-rps-played.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-16-game-rps-played.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-16-game-rps-played.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 1006 215
             sleep 3
             if adb shell dumpsys input_method | grep -q 'mInputShown=true'; then adb shell input keyevent 4; sleep 2; fi
@@ -237,8 +216,7 @@ jobs:
             sleep 3
             adb shell input tap 540 687
             sleep 5
-            adb exec-out screencap -p > shot-17-game-sudoku.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-17-game-sudoku.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-17-game-sudoku.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-17-game-sudoku.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-17-game-sudoku.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-17-game-sudoku.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 1006 215
             sleep 3
             if adb shell dumpsys input_method | grep -q 'mInputShown=true'; then adb shell input keyevent 4; sleep 2; fi
@@ -246,8 +224,7 @@ jobs:
             sleep 3
             adb shell input tap 540 941
             sleep 5
-            adb exec-out screencap -p > shot-18-game-snakes.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-18-game-snakes.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-18-game-snakes.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-18-game-snakes.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-18-game-snakes.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-18-game-snakes.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 1006 215
             sleep 3
             if adb shell dumpsys input_method | grep -q 'mInputShown=true'; then adb shell input keyevent 4; sleep 2; fi
@@ -255,20 +232,16 @@ jobs:
             sleep 3
             adb shell input tap 540 1195
             sleep 5
-            adb exec-out screencap -p > shot-19-game-domino.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-19-game-domino.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-19-game-domino.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-19-game-domino.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-19-game-domino.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-19-game-domino.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 1006 215
             sleep 3
             if adb shell dumpsys input_method | grep -q 'mInputShown=true'; then adb shell input keyevent 4; sleep 2; fi
             adb shell input tap 111 2150
             sleep 5
-            adb exec-out screencap -p > shot-20-my-profile.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-20-my-profile.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-20-my-profile.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-20-my-profile.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-20-my-profile.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-20-my-profile.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 540 1375
             sleep 4
-            adb exec-out screencap -p > shot-21-sarih-inbox.png
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
-            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb exec-out screencap -p > shot-21-sarih-inbox.png; L=$(adb shell dumpsys activity activities | grep -m1 mResumedActivity); echo "shot-21-sarih-inbox.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-21-sarih-inbox.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-21-sarih-inbox.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-21-sarih-inbox.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb logcat -d > logcat.txt
             [ -s logcat.txt ] || echo "logcat produced no output" > logcat.txt
             echo "--- crash markers ---"
