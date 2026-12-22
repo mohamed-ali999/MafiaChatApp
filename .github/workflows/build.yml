@@ -55,9 +55,9 @@ jobs:
       - name: Attach APK to a release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.6
-          name: "شات قروب العواطلية 1.2.6"
-          body: "نسخة الأندرويد 1.2.6: دخول، الغرف، الكتابة، إرسال الصور، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، والألعاب."
+          tag_name: v1.2.7
+          name: "شات قروب العواطلية 1.2.7"
+          body: "نسخة الأندرويد 1.2.7: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، والألعاب."
           files: build/app/outputs/flutter-apk/app-release.apk
 
   screenshot:
@@ -95,6 +95,7 @@ jobs:
             rm -f state.log logcat.txt
             echo "run=${GITHUB_RUN_ID} sha=${GITHUB_SHA}" > state.log
             adb install -r app-release.apk
+            adb shell pm grant com.mafiachat.mafiachat_app android.permission.RECORD_AUDIO || true
             printf '/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwcJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPDs0NDP/wAALCAABAAEBAREA/8QAFAABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AmAA/9k=' | base64 -d > /tmp/test.jpg
             adb push /tmp/test.jpg /sdcard/Pictures/test.jpg
             adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/test.jpg > /dev/null 2>&1 || true
@@ -125,6 +126,14 @@ jobs:
             adb shell input tap 540 430
             sleep 8
             adb exec-out screencap -p > shot-04-room.png
+            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb shell input tap 950 280
+            sleep 7
+            adb exec-out screencap -p > shot-04b-mic-joined.png
+            { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
+            adb shell input tap 950 280
+            sleep 4
+            adb exec-out screencap -p > shot-04c-mic-left.png
             { adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1; adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1; } >> state.log 2>&1 || true
             adb shell input tap 540 2180
             sleep 2
@@ -272,7 +281,7 @@ jobs:
       - name: Check capture files
         run: |
           echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA" > RUN.txt
-          echo "version=1.2.6" >> RUN.txt
+          echo "version=1.2.7" >> RUN.txt
           echo "shots:" >> RUN.txt
           for f in shot-*.png; do
             sz=$(wc -c < "$f")
@@ -300,7 +309,7 @@ jobs:
       - name: Attach screenshots and logs to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.6
+          tag_name: v1.2.7
           files: |
             shot-*.png
             state.log
