@@ -51,8 +51,8 @@ jobs:
       - name: Attach APK to a release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.0
-          name: "شات قروب العواطلية 1.2"
+          tag_name: v1.2.1
+          name: "شات قروب العواطلية 1.2.1"
           body: "أول نسخة من تطبيق الأندرويد: دخول، الغرف، الكتابة، الأعضاء، الخاص، ملفي."
           files: build/app/outputs/flutter-apk/app-release.apk
 
@@ -103,5 +103,5 @@ jobs:
       - name: Attach screenshot to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.0
+          tag_name: v1.2.1
           files: shot-*.png
