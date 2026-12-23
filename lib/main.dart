@@ -22,6 +22,8 @@ import 'online_games.dart';
 import 'stories.dart';
 import 'voice.dart';
 import 'voice_notes.dart';
+import 'sounds.dart';
+import 'profile_edit.dart';
 
 // ---------------------------------------------------------------------------
 // Firebase — نفس مشروع الشات (mafiachat99)
@@ -1401,6 +1403,7 @@ class RoomScreen extends StatefulWidget {
 
 class _RoomScreenState extends State<RoomScreen> {
   final _input = TextEditingController();
+  final _inputFocus = FocusNode();
   final _scroll = ScrollController();
   bool _sending = false;
   String? _sid;
@@ -1408,9 +1411,14 @@ class _RoomScreenState extends State<RoomScreen> {
   final GlobalKey _atBtnKey = GlobalKey();
   Timer? _rectTimer;
   final Set<String> _mentioned = <String>{};
+  final Map<String, GlobalKey> _nameKeys = <String, GlobalKey>{};
+  final Map<String, bool> _mineByKey = <String, bool>{};
+  List<String> _visibleKeys = <String>[];
   int _lastCount = 0;
   final GlobalKey _mentionRowKey = GlobalKey();
   final GlobalKey _sendBtnKey = GlobalKey();
+final GlobalKey _fieldKey = GlobalKey();
+  final GlobalKey _attachBtnKey = GlobalKey();
   final GlobalKey _wallBtnKey = GlobalKey();
   final GlobalKey _pollBtnKey = GlobalKey();
 
@@ -1424,9 +1432,20 @@ class _RoomScreenState extends State<RoomScreen> {
     _rectTimer = Timer.periodic(const Duration(seconds: 3), (_) {
       if (!mounted) return;
       final dpr = MediaQuery.of(context).devicePixelRatio;
+      for (final k in _visibleKeys.reversed.take(5)) {
+        if (_mineByKey[k] == true) continue;
+        final gk = _nameKeys[k];
+        final b = gk?.currentContext?.findRenderObject() as RenderBox?;
+        if (b == null || !b.hasSize || b.size.width < 5) continue;
+        final o = b.localToGlobal(Offset.zero);
+        debugPrint('MSG_NAME $k x=${(o.dx * dpr).round()} y=${(o.dy * dpr).round()} '
+            'w=${(b.size.width * dpr).round()} h=${(b.size.height * dpr).round()}');
+      }
       for (final e in {
         'ROOM_AT': _atBtnKey,
-        'ROOM_SEND': _sendBtnKey
+        'ROOM_SEND': _sendBtnKey,
+        'ROOM_FIELD': _fieldKey,
+        'ROOM_ATTACH': _attachBtnKey
       }.entries) {
         final b = e.value.currentContext?.findRenderObject() as RenderBox?;
         if (b == null || !b.hasSize || b.size.width < 5) continue;
@@ -1522,6 +1541,18 @@ class _RoomScreenState extends State<RoomScreen> {
     }
   }
 
+  void _insertMention(String handle) {
+    final h = handle.trim().replaceAll('@', '');
+    if (h.isEmpty) return;
+    final cur = _input.text;
+    final sep = (cur.isEmpty || cur.endsWith(' ')) ? '' : ' ';
+    _input.text = '$cur$sep@$h ';
+    _input.selection = TextSelection.collapsed(offset: _input.text.length);
+    _inputFocus.requestFocus();
+    debugPrint('MENTION_INSERT handle=$h text=${_input.text}');
+    setState(() {});
+  }
+
   Future<void> _pickMention() async {
     Map<String, dynamic> users = <String, dynamic>{};
     try {
@@ -1599,11 +1630,30 @@ class _RoomScreenState extends State<RoomScreen> {
     );
   }
 
+  String _lastSoundKey = '';
+
+  void _newMessageSound(Map<dynamic, dynamic> data) {
+    final keys = data.keys.map((e) => s(e)).toList()..sort();
+    if (keys.isEmpty) return;
+    final k = keys.last;
+    if (_lastSoundKey.isEmpty) {
+      _lastSoundKey = k;
+      return;
+    }
+    if (k == _lastSoundKey) return;
+    _lastSoundKey = k;
+    final m = asMap(data[k]);
+    if (s(m['uid']) == widget.uid) return;
+    if (s(m['type']) == 'sys' || s(m['bot']) == '1' || m['bot'] == 1) return;
+    if (_mentioned.contains(k)) return;
+    AppSounds.msg();
+    debugPrint('MSG_SOUND key=$k');
+  }
+
   void _checkMentions(Map<dynamic, dynamic> data) {
-    final me = s(widget.prof['username']).isEmpty
-        ? s(widget.prof['name'])
-        : s(widget.prof['username']);
-    if (me.isEmpty) return;
+    final meUser = s(widget.prof['username']);
+    final meName = s(widget.prof['name']);
+    if (meUser.isEmpty && meName.isEmpty) return;
     final keys = data.keys.map((e) => s(e)).toList()..sort();
     for (final k in keys.reversed.take(6)) {
       if (_mentioned.contains(k)) continue;
@@ -1611,9 +1661,11 @@ class _RoomScreenState extends State<RoomScreen> {
       if (s(m['uid']) == widget.uid) continue;
       final txt = s(m['text']);
       if (txt.isEmpty) continue;
-      if (txt.contains('@$me')) {
+      if ((meUser.isNotEmpty && txt.contains('@$meUser')) ||
+          (meName.isNotEmpty && txt.contains('@$meName'))) {
         _mentioned.add(k);
         debugPrint('MENTION_HIT key=$k from=${s(m['name'])}');
+        AppSounds.mention();
         if (mounted) {
           _snack(context, '${s(m['name']).isEmpty ? 'حد' : s(m['name'])} منشنك');
         }
@@ -1786,6 +1838,7 @@ class _RoomScreenState extends State<RoomScreen> {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   if (!mounted) return;
                   _checkMentions(data);
+                  _newMessageSound(data);
                   if (_scroll.hasClients && keys.length != _lastCount) {
                     _lastCount = keys.length;
                     _scroll.jumpTo(_scroll.position.maxScrollExtent);
@@ -1797,11 +1850,16 @@ class _RoomScreenState extends State<RoomScreen> {
                   itemCount: keys.length,
                   itemBuilder: (context, idx) {
                     final m = asMap(data[keys[idx]]);
+                    final mk = keys[idx];
+                    _visibleKeys = keys;
+                    _mineByKey[mk] = s(m['uid']) == widget.uid;
                     final bubble = _Bubble(
+                        nameKey: _nameKeys.putIfAbsent(mk, () => GlobalKey()),
                         m: m,
                         mine: s(m['uid']) == widget.uid,
                         roomId: widget.roomId,
                         uid: widget.uid,
+                        onNameTap: _insertMention,
                         mentioned: _mentioned.contains(keys[idx]));
                     if (!isStaff(s(widget.prof['role']))) return bubble;
                     return GestureDetector(
@@ -1822,6 +1880,7 @@ class _RoomScreenState extends State<RoomScreen> {
               child: Row(
                 children: [
                   IconButton(
+                    key: _attachBtnKey,
                     onPressed: _sending ? null : _showAttach,
                     icon: const Icon(Icons.attach_file, color: kMuted),
                     tooltip: 'ابعت مرفق',
@@ -1834,7 +1893,9 @@ class _RoomScreenState extends State<RoomScreen> {
                   ),
                   Expanded(
                     child: TextField(
+                      key: _fieldKey,
                       controller: _input,
+                      focusNode: _inputFocus,
                       style: const TextStyle(color: kText),
                       textInputAction: TextInputAction.send,
                       onSubmitted: (_) => _send(),
@@ -1879,11 +1940,15 @@ class _Bubble extends StatelessWidget {
       required this.mine,
       required this.roomId,
       required this.uid,
+      this.onNameTap,
+      this.nameKey,
       this.mentioned = false});
   final Map<String, dynamic> m;
   final bool mine;
   final String roomId;
   final String uid;
+  final void Function(String handle)? onNameTap;
+  final Key? nameKey;
   final bool mentioned;
 
   @override
@@ -1922,7 +1987,7 @@ class _Bubble extends StatelessWidget {
     }
     // His site's own rule (v87/v90): every message is plain text with the
     // sender's name inline, on the surface, his own included. No filled bubble.
-    final nameColor = roleColor(s(m['role']));
+    final nameColor = mentioned ? const Color(0xFFF59E0B) : roleColor(s(m['role']));
     final content = Column(
       crossAxisAlignment:
           mine ? CrossAxisAlignment.start : CrossAxisAlignment.end,
@@ -1932,12 +1997,22 @@ class _Bubble extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Flexible(
-              child: Text(
-                s(m['name']).isEmpty ? 'عضو' : s(m['name']),
-                style: TextStyle(
-                    color: nameColor,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 12.5),
+              child: GestureDetector(
+                key: nameKey,
+                onTap: onNameTap == null
+                    ? null
+                    : () => onNameTap!(s(m['username']).isEmpty
+                        ? (s(m['name']).isEmpty ? 'عضو' : s(m['name']))
+                        : s(m['username'])),
+                child: Text(
+                  s(m['name']).isEmpty ? 'عضو' : s(m['name']),
+                  style: TextStyle(
+                      color: nameColor,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 12.5,
+                      decoration: TextDecoration.underline,
+                      decorationStyle: TextDecorationStyle.dotted),
+                ),
               ),
             ),
             const SizedBox(width: 6),
@@ -2983,13 +3058,44 @@ class NotificationsScreen extends StatelessWidget {
 // ملفي
 // ---------------------------------------------------------------------------
 
-class MeTab extends StatelessWidget {
+final GlobalKey _editProfKey = GlobalKey();
+
+class MeTab extends StatefulWidget {
   const MeTab({super.key, required this.prof, required this.uid});
   final Map<String, dynamic> prof;
   final String uid;
 
   @override
+  State<MeTab> createState() => _MeTabState();
+}
+
+class _MeTabState extends State<MeTab> {
+  Timer? _t;
+
+  @override
+  void initState() {
+    super.initState();
+    _t = Timer.periodic(const Duration(seconds: 3), (_) {
+      if (!mounted) return;
+      final b = _editProfKey.currentContext?.findRenderObject() as RenderBox?;
+      if (b == null || !b.hasSize || b.size.width < 5) return;
+      final o = b.localToGlobal(Offset.zero);
+      final dpr = MediaQuery.of(context).devicePixelRatio;
+      debugPrint('PROF_EDIT_BTN x=${(o.dx * dpr).round()} y=${(o.dy * dpr).round()} '
+          'w=${(b.size.width * dpr).round()} h=${(b.size.height * dpr).round()}');
+    });
+  }
+
+  @override
+  void dispose() {
+    _t?.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final prof = widget.prof;
+    final uid = widget.uid;
     final name = s(prof['name']).isNotEmpty ? s(prof['name']) : s(prof['username']);
     final role = s(prof['role']).isEmpty ? 'member' : s(prof['role']);
     return ListView(
@@ -3010,7 +3116,26 @@ class MeTab extends StatelessWidget {
               style: TextStyle(
                   color: roleColor(role), fontSize: 13, fontWeight: FontWeight.bold)),
         ),
-        const SizedBox(height: 22),
+        if (s(prof['status']).isNotEmpty) ...[
+          const SizedBox(height: 6),
+          Center(
+            child: Text(s(prof['status']),
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: kMuted, fontSize: 12.5)),
+          ),
+        ],
+        const SizedBox(height: 14),
+        Center(
+          child: FilledButton.icon(
+            key: _editProfKey,
+            style: FilledButton.styleFrom(backgroundColor: kCard2),
+            onPressed: () => showEditProfile(context, uid: uid, prof: prof),
+            icon: const Icon(Icons.edit_outlined, size: 16, color: kText),
+            label: const Text('تعديل الملف',
+                style: TextStyle(color: kText, fontSize: 13)),
+          ),
+        ),
+        const SizedBox(height: 18),
         Card(
           color: kCard,
           child: Column(
