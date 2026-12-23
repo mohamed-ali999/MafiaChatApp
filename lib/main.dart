@@ -25,6 +25,8 @@ import 'voice_notes.dart';
 import 'sounds.dart';
 import 'profile_edit.dart';
 import 'room_admin.dart';
+import 'wall.dart';
+import 'polls.dart';
 
 // ---------------------------------------------------------------------------
 // Firebase — نفس مشروع الشات (mafiachat99)
@@ -1767,6 +1769,22 @@ final GlobalKey _fieldKey = GlobalKey();
                 _sendVideo();
               },
             ),
+            ListTile(
+              key: const ValueKey('ROOM_POLL'),
+              leading: const Icon(Icons.bar_chart, color: kAccent),
+              title: const Text('استفتاءات الغرفة', style: TextStyle(color: kText)),
+              onTap: () {
+                Navigator.pop(c);
+                Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => PollsScreen(
+                    roomId: widget.roomId,
+                    roomName: widget.roomName,
+                    uid: widget.uid,
+                    prof: widget.prof,
+                  ),
+                ));
+              },
+            ),
           ],
         ),
       ),
@@ -1823,6 +1841,19 @@ final GlobalKey _fieldKey = GlobalKey();
                 return RoomSettingsButton(roomId: widget.roomId, room: room);
               },
             ),
+          IconButton(
+            key: const ValueKey('ROOM_WALL_BTN'),
+            tooltip: 'حيطة الغرفة',
+            icon: const Icon(Icons.forum_outlined, color: Colors.white),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) => WallScreen(
+                roomId: widget.roomId,
+                roomName: widget.roomName,
+                uid: widget.uid,
+                prof: widget.prof,
+              ),
+            )),
+          ),
           IconButton(
             tooltip: 'ألعاب الغرفة',
             icon: const Icon(Icons.sports_esports, color: Colors.white),
@@ -3368,6 +3399,65 @@ class _VideoScreenState extends State<VideoScreen> {
               },
               child: Icon(_c!.value.isPlaying ? Icons.pause : Icons.play_arrow),
             ),
+    );
+  }
+}
+
+class PollsScreen extends StatelessWidget {
+  const PollsScreen({
+    super.key,
+    required this.roomId,
+    required this.roomName,
+    required this.uid,
+    required this.prof,
+  });
+  final String roomId;
+  final String roomName;
+  final String uid;
+  final Map<String, dynamic> prof;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: kCard,
+      appBar: AppBar(
+        title: Text('استفتاءات $roomName'),
+        actions: [
+          IconButton(
+            key: const ValueKey('POLL_NEW'),
+            tooltip: 'استفتاء جديد',
+            icon: const Icon(Icons.add),
+            onPressed: () async {
+              await showCreatePoll(context,
+                  roomId: roomId,
+                  roomName: roomName,
+                  uid: uid,
+                  prof: prof);
+            },
+          ),
+        ],
+      ),
+      body: LiveMap(
+        query: () => db.ref('polls/$roomId'),
+        builder: (context, data, err, retry) {
+          final m = asMap(data);
+          if (m.isEmpty) {
+            return const Center(
+              child: Text('مفيش استفتاءات لسه — اعمل واحد من +',
+                  style: TextStyle(color: kMuted)),
+            );
+          }
+          final ids = m.keys.map((k) => s(k)).toList()
+            ..sort((a, b) =>
+                (i(asMap(m[b])['ts'])).compareTo(i(asMap(m[a])['ts'])));
+          return ListView.builder(
+            padding: const EdgeInsets.all(12),
+            itemCount: ids.length,
+            itemBuilder: (context, idx) =>
+                PollCard(roomId: roomId, pid: ids[idx], uid: uid),
+          );
+        },
+      ),
     );
   }
 }
