@@ -21,6 +21,7 @@ import 'sarih.dart';
 import 'online_games.dart';
 import 'stories.dart';
 import 'voice.dart';
+import 'voice_notes.dart';
 
 // ---------------------------------------------------------------------------
 // Firebase — نفس مشروع الشات (mafiachat99)
@@ -1404,13 +1405,41 @@ class _RoomScreenState extends State<RoomScreen> {
   bool _sending = false;
   String? _sid;
   Timer? _presTimer;
+  final VoiceNoteRecorder _rec = VoiceNoteRecorder();
+  final GlobalKey _recBtnKey = GlobalKey();
+  final GlobalKey _atBtnKey = GlobalKey();
+  Timer? _rectTimer;
+  bool _recording = false;
+  int _recSecs = 0;
+  Timer? _recTimer;
+  final Set<String> _mentioned = <String>{};
+  final GlobalKey _mentionRowKey = GlobalKey();
+  final GlobalKey _sendBtnKey = GlobalKey();
+  final GlobalKey _wallBtnKey = GlobalKey();
+  final GlobalKey _pollBtnKey = GlobalKey();
 
   @override
   void initState() {
     super.initState();
+    debugPrint('ROOM_ID ${widget.roomId}');
     _sid = 'a${nowMs().toRadixString(36)}${Random().nextInt(999)}';
     _presence();
     _presTimer = Timer.periodic(const Duration(seconds: 45), (_) => _presence());
+    _rectTimer = Timer.periodic(const Duration(seconds: 3), (_) {
+      if (!mounted) return;
+      final dpr = MediaQuery.of(context).devicePixelRatio;
+      for (final e in {
+        'ROOM_REC': _recBtnKey,
+        'ROOM_AT': _atBtnKey,
+        'ROOM_SEND': _sendBtnKey
+      }.entries) {
+        final b = e.value.currentContext?.findRenderObject() as RenderBox?;
+        if (b == null || !b.hasSize || b.size.width < 5) continue;
+        final o = b.localToGlobal(Offset.zero);
+        debugPrint('${e.key} x=${(o.dx * dpr).round()} y=${(o.dy * dpr).round()} '
+            'w=${(b.size.width * dpr).round()} h=${(b.size.height * dpr).round()}');
+      }
+    });
   }
 
   Future<void> _presence() async {
@@ -1459,6 +1488,9 @@ class _RoomScreenState extends State<RoomScreen> {
   @override
   void dispose() {
     _presTimer?.cancel();
+    _recTimer?.cancel();
+    _rectTimer?.cancel();
+    _rec.dispose();
     final sid = _sid;
     if (sid != null) {
       () async {
@@ -1494,6 +1526,174 @@ class _RoomScreenState extends State<RoomScreen> {
       if (mounted) _snack(context, 'الرسالة مبعتتش: ${friendlyAuth(e)}');
     } finally {
       if (mounted) setState(() => _sending = false);
+    }
+  }
+
+  Future<void> _startRec() async {
+    if (_recording || _sending) return;
+    final ok = await _rec.start();
+    if (!ok) {
+      if (mounted) _snack(context, 'مش عارف أفتح المايك — اتأكد من إذن المايك');
+      return;
+    }
+    setState(() {
+      _recording = true;
+      _recSecs = 0;
+    });
+    _recTimer?.cancel();
+    _recTimer = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (!mounted) {
+        t.cancel();
+        return;
+      }
+      setState(() => _recSecs++);
+      if (_recSecs >= 45) _stopRec(send: true);
+    });
+  }
+
+  Future<void> _stopRec({required bool send}) async {
+    _recTimer?.cancel();
+    _recTimer = null;
+    if (!send) {
+      await _rec.cancel();
+      if (mounted) {
+        setState(() {
+          _recording = false;
+          _recSecs = 0;
+        });
+      }
+      return;
+    }
+    setState(() {
+      _recording = false;
+      _sending = true;
+    });
+    final meta = await _rec.stop();
+    if (mounted) setState(() => _recSecs = 0);
+    try {
+      if (meta == null) {
+        if (mounted) _snack(context, 'الريكورد مبعتش — جرّب تاني');
+        return;
+      }
+      if (meta['tooBig'] == true) {
+        if (mounted) _snack(context, 'الريكورد طويل — خليه أقصر من ٤٥ ثانية');
+        return;
+      }
+      final m = <String, dynamic>{
+        'uid': widget.uid,
+        'name': s(widget.prof['name']).isEmpty ? 'عضو' : s(widget.prof['name']),
+        'role': s(widget.prof['role']).isEmpty ? 'member' : s(widget.prof['role']),
+        'color': s(widget.prof['color']).isEmpty ? '#22d3ee' : s(widget.prof['color']),
+        'type': 'voice',
+        'text': '',
+        'meta': meta,
+        'ts': nowMs(),
+      };
+      await db.ref('rooms/${widget.roomId}/messages').push().set(m);
+      debugPrint('VOICE_SENT b64=${s(meta['src']).length} dur=${meta['dur']}');
+    } catch (e) {
+      if (mounted) _snack(context, 'الريكورد مبعتش: ${friendlyAuth(e)}');
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
+  }
+
+  Future<void> _pickMention() async {
+    Map<String, dynamic> users = <String, dynamic>{};
+    try {
+      final snap = await db.ref('users').get();
+      users = asMap(snap.value);
+    } catch (_) {}
+    if (!mounted) return;
+    final rows = users.entries
+        .map((e) => MapEntry(e.key, asMap(e.value)))
+        .where((e) => s(e.value['name']).isNotEmpty || s(e.value['username']).isNotEmpty)
+        .toList();
+    rows.sort((a, b) => s(a.value['name']).compareTo(s(b.value['name'])));
+    Timer.periodic(const Duration(seconds: 2), (t) {
+      if (!mounted || _mentionRowKey.currentContext == null) {
+        if (!mounted) t.cancel();
+        return;
+      }
+      final b = _mentionRowKey.currentContext?.findRenderObject() as RenderBox?;
+      if (b != null && b.hasSize && b.size.width > 5) {
+        final o = b.localToGlobal(Offset.zero);
+        final dpr = MediaQuery.of(context).devicePixelRatio;
+        debugPrint('MENTION_ROW0 x=${(o.dx * dpr).round()} y=${(o.dy * dpr).round()} '
+            'w=${(b.size.width * dpr).round()} h=${(b.size.height * dpr).round()}');
+      }
+    });
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: kCard,
+      builder: (c) => SafeArea(
+        child: SizedBox(
+          height: 420,
+          child: Column(
+            children: [
+              const Padding(
+                padding: EdgeInsets.all(12),
+                child: Text('منشن مين؟',
+                    style: TextStyle(color: kText, fontWeight: FontWeight.bold)),
+              ),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: rows.length,
+                  itemBuilder: (c2, i) {
+                    final u = rows[i].value;
+                    final handle = s(u['username']).isEmpty
+                        ? s(u['name'])
+                        : s(u['username']);
+                    return ListTile(
+                      key: i == 0 ? _mentionRowKey : null,
+                      leading: Avatar(
+                          uid: rows[i].key,
+                          name: s(u['name']),
+                          role: s(u['role']),
+                          size: 30),
+                      title: Text(s(u['name']).isEmpty ? handle : s(u['name']),
+                          style: const TextStyle(color: kText, fontSize: 13.5)),
+                      subtitle: Text('@$handle',
+                          style: const TextStyle(color: kMuted, fontSize: 11)),
+                      onTap: () {
+                        Navigator.pop(c2);
+                        final cur = _input.text;
+                        _input.text = cur.isEmpty || cur.endsWith(' ')
+                            ? '$cur@$handle '
+                            : '$cur @$handle ';
+                        debugPrint('MENTION_PICK handle=$handle');
+                        setState(() {});
+                      },
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _checkMentions(Map<dynamic, dynamic> data) {
+    final me = s(widget.prof['username']).isEmpty
+        ? s(widget.prof['name'])
+        : s(widget.prof['username']);
+    if (me.isEmpty) return;
+    final keys = data.keys.map((e) => s(e)).toList()..sort();
+    for (final k in keys.reversed.take(6)) {
+      if (_mentioned.contains(k)) continue;
+      final m = asMap(data[k]);
+      if (s(m['uid']) == widget.uid) continue;
+      final txt = s(m['text']);
+      if (txt.isEmpty) continue;
+      if (txt.contains('@$me')) {
+        _mentioned.add(k);
+        debugPrint('MENTION_HIT key=$k from=${s(m['name'])}');
+        if (mounted) {
+          _snack(context, '${s(m['name']).isEmpty ? 'حد' : s(m['name'])} منشنك');
+        }
+      }
     }
   }
 
@@ -1659,13 +1859,21 @@ class _RoomScreenState extends State<RoomScreen> {
                       child: Text('مفيش رسايل لسه — ابدأ الكلام',
                           style: TextStyle(color: kMuted)));
                 }
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted) _checkMentions(data);
+                });
                 return ListView.builder(
                   controller: _scroll,
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
                   itemCount: keys.length,
                   itemBuilder: (context, idx) {
                     final m = asMap(data[keys[idx]]);
-                    final bubble = _Bubble(m: m, mine: s(m['uid']) == widget.uid);
+                    final bubble = _Bubble(
+                        m: m,
+                        mine: s(m['uid']) == widget.uid,
+                        roomId: widget.roomId,
+                        uid: widget.uid,
+                        mentioned: _mentioned.contains(keys[idx]));
                     if (!isStaff(s(widget.prof['role']))) return bubble;
                     return GestureDetector(
                       onLongPress: () => _deleteMsg(
@@ -1677,6 +1885,12 @@ class _RoomScreenState extends State<RoomScreen> {
               },
             ),
           ),
+          if (_recording)
+            RecordingBar(
+              seconds: _recSecs,
+              onCancel: () => _stopRec(send: false),
+              onStop: () => _stopRec(send: true),
+            ),
           SafeArea(
             top: false,
             child: Container(
@@ -1688,6 +1902,19 @@ class _RoomScreenState extends State<RoomScreen> {
                     onPressed: _sending ? null : _showAttach,
                     icon: const Icon(Icons.attach_file, color: kMuted),
                     tooltip: 'ابعت مرفق',
+                  ),
+                  IconButton(
+                    key: _recBtnKey,
+                    onPressed: _recording || _sending ? null : _startRec,
+                    icon: Icon(_recording ? Icons.stop_circle : Icons.mic_none,
+                        color: _recording ? const Color(0xFFF87171) : kMuted),
+                    tooltip: _recording ? 'وقف وسيب الريكورد' : 'ريكورد صوتي',
+                  ),
+                  IconButton(
+                    key: _atBtnKey,
+                    onPressed: _sending ? null : _pickMention,
+                    icon: const Icon(Icons.alternate_email, color: kMuted),
+                    tooltip: 'منشن',
                   ),
                   Expanded(
                     child: TextField(
@@ -1715,6 +1942,7 @@ class _RoomScreenState extends State<RoomScreen> {
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: IconButton(
+                      key: _sendBtnKey,
                       onPressed: _sending ? null : _send,
                       icon: const Icon(Icons.send, size: 20, color: Colors.white),
                     ),
@@ -1730,9 +1958,17 @@ class _RoomScreenState extends State<RoomScreen> {
 }
 
 class _Bubble extends StatelessWidget {
-  const _Bubble({required this.m, required this.mine});
+  const _Bubble(
+      {required this.m,
+      required this.mine,
+      required this.roomId,
+      required this.uid,
+      this.mentioned = false});
   final Map<String, dynamic> m;
   final bool mine;
+  final String roomId;
+  final String uid;
+  final bool mentioned;
 
   @override
   Widget build(BuildContext context) {
@@ -1746,6 +1982,9 @@ class _Bubble extends StatelessWidget {
           break;
         case 'audio':
           text = '[ريكورد]';
+          break;
+        case 'voice':
+          text = '';
           break;
         case 'sticker':
           text = '[ستيكر]';
@@ -1795,6 +2034,15 @@ class _Bubble extends StatelessWidget {
             padding: const EdgeInsets.only(top: 3),
             child: VideoThumb(data: s(m['vid'])),
           ),
+        if (type == 'voice' && s(asMap(m['meta'])['src']).isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: VoiceNoteBubble(
+              src: s(asMap(m['meta'])['src']),
+              dur: i(asMap(m['meta'])['dur']),
+              mine: mine,
+            ),
+          ),
         if (s(m['img']).isNotEmpty && decodeDataUrl(s(m['img'])) != null)
           Padding(
             padding: const EdgeInsets.only(top: 3),
@@ -1809,7 +2057,7 @@ class _Bubble extends StatelessWidget {
               ),
             ),
           ),
-        if (text != '[صورة]' && text != '[فيديو]')
+        if (text.isNotEmpty && text != '[صورة]' && text != '[فيديو]')
           Padding(
             padding: const EdgeInsets.only(top: 2),
             child: Text(text,
@@ -1820,7 +2068,14 @@ class _Bubble extends StatelessWidget {
     );
     final av = Avatar(
         uid: s(m['uid']), name: s(m['name']), role: s(m['role']), size: 30);
-    return Padding(
+    return Container(
+      decoration: mentioned
+          ? BoxDecoration(
+              color: kAccent.withValues(alpha: 0.10),
+              border: Border(
+                  right: BorderSide(color: kAccent, width: 2)),
+            )
+          : null,
       padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -3033,5 +3288,4 @@ class _VideoScreenState extends State<VideoScreen> {
               child: Icon(_c!.value.isPlaying ? Icons.pause : Icons.play_arrow),
             ),
     );
-  }
-}
+ 
