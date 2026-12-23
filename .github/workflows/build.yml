@@ -125,6 +125,8 @@ jobs:
             adb shell dumpsys package com.mafiachat.mafiachat_app | grep -m1 versionName || true
             adb shell svc power stayon true || true
             adb shell settings put global hide_error_dialogs 1 || true
+            adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher || true
+            adb shell am force-stop com.google.android.apps.nexuslauncher || true
             adb shell settings put secure anr_show_background 0 || true
             adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard; true
             sleep 5
