@@ -461,12 +461,12 @@ class _VoiceBarState extends State<VoiceBar> {
     // 54 والصورة الرمزية جواها والاسم تحتها ورقم الكرسي تحته، وتحتها شريط أزرار صغير.
     return Container(
       color: kCard,
-      padding: const EdgeInsets.only(top: 6, bottom: 4),
+      padding: const EdgeInsets.only(top: 4, bottom: 2),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           SizedBox(
-            height: 94,
+            height: 84,
             child: seats.length <= 4
                 ? Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -522,7 +522,7 @@ class _VoiceBarState extends State<VoiceBar> {
     final empty = uid.isEmpty;
     final label = empty ? '' : (mine ? 'إنت' : '');
     return Padding(
-      padding: const EdgeInsetsDirectional.only(end: 10),
+      padding: const EdgeInsetsDirectional.only(end: 6),
       child: InkWell(
         key: _seatKeys.putIfAbsent(seat, () => GlobalKey()),
         borderRadius: BorderRadius.circular(10),
@@ -540,16 +540,17 @@ class _VoiceBarState extends State<VoiceBar> {
               },
         onLongPress: () => _seatMenu(seat, uid),
         child: SizedBox(
-          width: 62,
+          width: 60,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              // نفس نسبة الموقع: الدايرة حوالي ٤٥٪ من ارتفاع الشريط
               Container(
-                width: 54,
-                height: 54,
+                width: 38,
+                height: 38,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: empty ? const Color(0xFF241B3D) : null,
+                  color: empty ? const Color(0x14FFFFFF) : null,
                   gradient: empty
                       ? null
                       : const LinearGradient(
@@ -558,35 +559,28 @@ class _VoiceBarState extends State<VoiceBar> {
                           colors: [Color(0xFF8B5CF6), Color(0xFF6D28D9)],
                         ),
                   border: Border.all(
-                    color: empty ? const Color(0xFF3A2F52) : const Color(0xFF7C3AED),
-                    width: 2,
+                    color: empty
+                        ? const Color(0x33FFFFFF)
+                        : const Color(0xFF7C3AED),
+                    width: 1,
                   ),
-                  boxShadow: empty
-                      ? null
-                      : const [
-                          BoxShadow(
-                              color: Color(0x476D28D9),
-                              blurRadius: 16,
-                              offset: Offset(0, 6)),
-                        ],
                 ),
                 child: empty
-                    ? const Icon(Icons.mic, size: 24, color: Color(0xFFC4B5FD))
-                    : ClipOval(
-                        child: Avatar(uid: uid, name: uid, size: 50),
-                      ),
+                    ? const Icon(Icons.mic_none,
+                        size: 19, color: Color(0xFFC4B5FD))
+                    : ClipOval(child: Avatar(uid: uid, name: uid, size: 36)),
               ),
-              const SizedBox(height: 3),
+              const SizedBox(height: 2),
               if (!empty)
                 SizedBox(
-                  height: 13,
+                  height: 12,
                   child: label.isNotEmpty
                       ? Text(label,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                               color: kText,
-                              fontSize: 10.5,
+                              fontSize: 10,
                               fontWeight: FontWeight.w700))
                       : DisplayName(
                           uid: uid,
@@ -594,14 +588,13 @@ class _VoiceBarState extends State<VoiceBar> {
                           maxLines: 1,
                           style: const TextStyle(
                               color: kText,
-                              fontSize: 10.5,
+                              fontSize: 10,
                               fontWeight: FontWeight.w700),
                         ),
                 ),
-              const SizedBox(height: 1),
               Text('$seat',
                   style: const TextStyle(
-                      color: kMuted, fontSize: 9.5, fontWeight: FontWeight.w800)),
+                      color: kMuted, fontSize: 9, fontWeight: FontWeight.w600)),
             ],
           ),
         ),
