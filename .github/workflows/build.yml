@@ -66,9 +66,9 @@ jobs:
       - name: Attach APK to a release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.5
-          name: "شات قروب العواطلية 1.4.5"
-          body: "نسخة الأندرويد 1.4.5: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، والألعاب."
+          tag_name: v1.4.6
+          name: "شات قروب العواطلية 1.4.6"
+          body: "نسخة الأندرويد 1.4.6: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، والألعاب."
           files: build/app/outputs/flutter-apk/app-release.apk
 
   screenshot:
@@ -188,7 +188,7 @@ jobs:
         if: always()
         run: |
           echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA" > RUN.txt
-          echo "version=1.4.5" >> RUN.txt
+          echo "version=1.4.6" >> RUN.txt
           echo "shots:" >> RUN.txt
           for f in shot-*.png; do
             sz=$(wc -c < "$f")
@@ -215,9 +215,10 @@ jobs:
             RUN.txt
 
       - name: Attach screenshots and logs to the release
+        if: always()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.5
+          tag_name: v1.4.6
           files: |
             shot-*.png
             state.log
