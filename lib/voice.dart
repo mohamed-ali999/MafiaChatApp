@@ -235,8 +235,12 @@ class _VoiceBarState extends State<VoiceBar> {
 
   void _syncPeers() {
     if (_local == null) return;
+    // كراسي المايك في الموقع أوبجكت {uid,name,ts} مش نص، فبنقرا uid جواه
     final uids = _mics.values
-        .map((v) => s(v))
+        .map((v) {
+          final m = asMap(v);
+          return m.isEmpty ? s(v) : s(m['uid']);
+        })
         .where((u) => u.isNotEmpty && u != widget.me)
         .toSet();
     for (final u in uids) {
