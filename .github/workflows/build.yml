@@ -66,9 +66,9 @@ jobs:
       - name: Attach APK to a release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.2
-          name: "شات قروب العواطلية 1.4.2"
-          body: "نسخة الأندرويد 1.4.2: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، والألعاب."
+          tag_name: v1.4.3
+          name: "شات قروب العواطلية 1.4.3"
+          body: "نسخة الأندرويد 1.4.3: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، والألعاب."
           files: build/app/outputs/flutter-apk/app-release.apk
 
   screenshot:
@@ -145,36 +145,35 @@ jobs:
             adb shell input keyevent 66
             sleep 6
             adb exec-out screencap -p > shot-06-sent.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-06-sent.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-06-sent.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; }; H=$(md5sum shot-06-sent.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-06-sent.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
-            adb shell input tap 95 140
-            sleep 1
-            adb shell input tap 160 140
-            sleep 1
-            adb shell input tap 250 140
+            adb shell input tap 323 2197
             sleep 3
-            adb exec-out screencap -p > shot-07-games-panel.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-07-games-panel.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-07-games-panel.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; }; H=$(md5sum shot-07-games-panel.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-07-games-panel.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
+            adb exec-out screencap -p > shot-07-games-tab.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-07-games-tab.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-07-games-tab.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; }; H=$(md5sum shot-07-games-tab.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-07-games-tab.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
+            adb shell input tap 540 340
+            sleep 3
+            adb exec-out screencap -p > shot-08-games-panel.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-08-games-panel.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-08-games-panel.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; }; H=$(md5sum shot-08-games-panel.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-08-games-panel.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 540 300
-            sleep 4
-            adb exec-out screencap -p > shot-08-xo-board.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-08-xo-board.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-08-xo-board.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; }; H=$(md5sum shot-08-xo-board.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-08-xo-board.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
+            sleep 5
+            adb exec-out screencap -p > shot-09-xo-board.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-09-xo-board.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-09-xo-board.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; }; H=$(md5sum shot-09-xo-board.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-09-xo-board.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input keyevent 4
             sleep 2
             adb shell input keyevent 4
             sleep 2
-            adb shell input keyevent 4
+            adb shell input tap 947 2197
             sleep 3
             adb shell input tap 947 400
             sleep 3
-            adb exec-out screencap -p > shot-07-story-sheet.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-07-story-sheet.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-07-story-sheet.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; }; H=$(md5sum shot-07-story-sheet.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-07-story-sheet.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
+            adb exec-out screencap -p > shot-10-story-sheet.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-10-story-sheet.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-10-story-sheet.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; }; H=$(md5sum shot-10-story-sheet.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-10-story-sheet.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 540 2136
             sleep 3
             adb shell input text "test%sstory"
             sleep 2
-            adb exec-out screencap -p > shot-08-story-text.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-08-story-text.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-08-story-text.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; }; H=$(md5sum shot-08-story-text.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-08-story-text.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
+            adb exec-out screencap -p > shot-11-story-text.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-11-story-text.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-11-story-text.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; }; H=$(md5sum shot-11-story-text.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-11-story-text.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 317 1421
             sleep 5
-            adb exec-out screencap -p > shot-09-after-publish.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-09-after-publish.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-09-after-publish.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; }; H=$(md5sum shot-09-after-publish.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-09-after-publish.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
+            adb exec-out screencap -p > shot-12-after-publish.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-12-after-publish.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-12-after-publish.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; }; H=$(md5sum shot-12-after-publish.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-12-after-publish.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 947 400
             sleep 4
-            adb exec-out screencap -p > shot-10-story-viewer.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-10-story-viewer.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-10-story-viewer.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; }; H=$(md5sum shot-10-story-viewer.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-10-story-viewer.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
+            adb exec-out screencap -p > shot-13-story-viewer.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-13-story-viewer.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-13-story-viewer.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; }; H=$(md5sum shot-13-story-viewer.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-13-story-viewer.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb logcat -d > logcat.txt
             [ -s logcat.txt ] || echo "logcat produced no output" > logcat.txt
             echo "--- crash markers ---"
@@ -187,7 +186,7 @@ jobs:
         if: always()
         run: |
           echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA" > RUN.txt
-          echo "version=1.4.2" >> RUN.txt
+          echo "version=1.4.3" >> RUN.txt
           echo "shots:" >> RUN.txt
           for f in shot-*.png; do
             sz=$(wc -c < "$f")
@@ -216,7 +215,7 @@ jobs:
       - name: Attach screenshots and logs to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.2
+          tag_name: v1.4.3
           files: |
             shot-*.png
             state.log
