@@ -127,11 +127,9 @@ jobs:
             rm -f state.log logcat.txt
             echo "run=${GITHUB_RUN_ID} sha=${GITHUB_SHA}" > state.log
             adb start-server >/dev/null 2>&1
-            n=0; while [ -z "$(adb devices | grep -w device | grep -v List)" ] && [ $n -lt 60 ]; do sleep 5; n=$((n+1)); done
-            echo "adb_device_wait=$n" >> state.log
+            n=0; while [ -z "$(adb devices | grep -w device | grep -v List)" ] && [ $n -lt 60 ]; do sleep 5; n=$((n+1)); done; echo "adb_device_wait=$n" >> state.log
             adb wait-for-device
-            j=0; while [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != "1" ] && [ $j -lt 80 ]; do sleep 3; j=$((j+1)); done
-            echo "boot_completed after $j waits" >> state.log
+            j=0; while [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != "1" ] && [ $j -lt 80 ]; do sleep 3; j=$((j+1)); done; echo "boot_completed after $j waits" >> state.log
             sleep 20
             adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard; true
             adb install -r app-release.apk
@@ -154,17 +152,7 @@ jobs:
             adb shell am start -n com.mafiachat.mafiachat_app/.MainActivity
             sleep 25
             # الفوكس ساعات بيفضل null بعد البوت — بنستنى لحد ما التطبيق يبقى هو الفوكس فعلاً
-            f=0
-            while [ $f -lt 12 ]; do
-              W=$(adb shell dumpsys window | grep -E -m2 'mCurrentFocus|mFocusedApp')
-              echo "$W" | grep -q com.mafiachat && break
-              adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
-              adb shell wm dismiss-keyguard >/dev/null 2>&1
-              adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n com.mafiachat.mafiachat_app/.MainActivity >/dev/null 2>&1
-              sleep 6
-              f=$((f+1))
-            done
-            echo "focus_waits=$f $(adb shell dumpsys window | grep -m1 mCurrentFocus)" >> state.log
+            f=0; while [ $f -lt 12 ]; do W=$(adb shell dumpsys window | grep -E -m2 'mCurrentFocus|mFocusedApp'); echo "$W" | grep -q com.mafiachat && break; adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1; adb shell wm dismiss-keyguard >/dev/null 2>&1; adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n com.mafiachat.mafiachat_app/.MainActivity >/dev/null 2>&1; sleep 6; f=$((f+1)); done; echo "focus_waits=$f $(adb shell dumpsys window | grep -m1 mCurrentFocus)" >> state.log
             i=0; while [ $i -lt 20 ]; do L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "wait $i | $L" >> state.log; echo "$L" | grep -q com.mafiachat && break; adb shell input keyevent KEYCODE_WAKEUP > /dev/null 2>&1; adb shell wm dismiss-keyguard > /dev/null 2>&1; adb shell am start -W -n com.mafiachat.mafiachat_app/.MainActivity > /dev/null 2>&1; i=$((i+1)); sleep 10; done; true
             adb exec-out screencap -p > shot-01-login.png; ok=0; n=0; while [ $n -lt 4 ]; do L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); R=$(adb shell dumpsys activity activities | grep -m1 ResumedActivity); echo "try$n focus=$L resumed=$R" >> state.log; adb shell dumpsys window | grep mCurrentFocus | head -3 >> state.log 2>&1; echo "$L" | grep -q com.mafiachat && ok=1; true; [ $ok -eq 1 ] && break; adb shell input keyevent KEYCODE_WAKEUP > /dev/null 2>&1; adb shell wm dismiss-keyguard > /dev/null 2>&1; adb shell am start -W -n com.mafiachat.mafiachat_app/.MainActivity > /dev/null 2>&1; sleep 14; adb exec-out screencap -p > shot-01-login.png; n=$((n+1)); done; echo "shot-01-login.png | $L | $R" >> state.log; if [ $ok -eq 0 ]; then echo "LEFT_APP at shot-01-login.png: $L | $R" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; H=$(md5sum shot-01-login.png | cut -d" " -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-01-login.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 534 1271
@@ -327,9 +315,10 @@ jobs:
         if: always()
         run: |
           echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA" > RUN.txt
-          echo "version=1.6.16" >> RUN.txt
+          echo "version=$(awk '/^version:/{print $2}' pubspec.yaml)" >> RUN.txt
           echo "shots:" >> RUN.txt
           for f in shot-*.png; do
+            [ -e "$f" ] || continue
             sz=$(wc -c < "$f")
             echo "  $f $sz" >> RUN.txt
             if [ "$sz" -lt 1000 ]; then
@@ -340,7 +329,7 @@ jobs:
           [ -s state.log ] || echo "state log empty" > state.log
           [ -s logcat.txt ] || echo "logcat empty" > logcat.txt
           cat RUN.txt
-          ls -l shot-*.png state.log logcat.txt
+          ls -l shot-*.png state.log logcat.txt 2>/dev/null || echo "no shots captured this run"
 
       - name: Upload screenshots and logs
         if: always()
