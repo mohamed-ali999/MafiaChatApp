@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 
 import 'main.dart'
-    show db, s, i, asMap, nowMs, kAccent, kCard, kCard2, kText, kMuted, DisplayName;
+    show db, s, i, asMap, nowMs, kAccent, kCard, kCard2, kText, kMuted,
+        DisplayName, Avatar, isStaff;
 
 /// Same ICE servers the site uses.
 const Map<String, dynamic> _rtcConfig = {
@@ -50,7 +51,14 @@ class _VoiceBarState extends State<VoiceBar> {
   int _seats = 3;
   int? _mySeat;
   bool _muted = false;
+  bool _staffMuted = false;
   bool _busy = false;
+  String _myRole = '';
+  final Map<int, GlobalKey> _seatKeys = <int, GlobalKey>{};
+  final GlobalKey _micBtnKey = GlobalKey();
+  StreamSubscription<DatabaseEvent>? _muteSub;
+  Timer? _statsTimer;
+  String _lastStats = '';
   MediaStream? _local;
   final Map<String, RTCPeerConnection> _peers = <String, RTCPeerConnection>{};
   final Map<String, StreamSubscription<DatabaseEvent>> _sig =
@@ -60,6 +68,25 @@ class _VoiceBarState extends State<VoiceBar> {
   void initState() {
     super.initState();
     _loadSeatCount();
+    db.ref('users/${widget.me}/role').get().then((v) {
+      if (mounted) setState(() => _myRole = s(v.value));
+    }).catchError((_) {});
+    _muteSub = db.ref('voiceMute/${widget.roomId}/${widget.me}').onValue.listen((e) {
+      final v = e.snapshot.value;
+      final on = v == true || s(v) == 'true' || s(v) == '1';
+      if (!mounted) return;
+      setState(() => _staffMuted = on);
+      if (on) {
+        for (final t in _local?.getAudioTracks() ?? const []) {
+          t.enabled = false;
+        }
+        setState(() => _muted = true);
+      }
+    }, onError: (_) {});
+    _statsTimer = Timer.periodic(const Duration(seconds: 3), (_) {
+      _logStats();
+      _logRects();
+    });
     _micSub = db.ref('mics/${widget.roomId}').onValue.listen((e) {
       final v = asMap(e.snapshot.value);
       if (!mounted) return;
@@ -76,6 +103,24 @@ class _VoiceBarState extends State<VoiceBar> {
     }, onError: (_) {});
   }
 
+  void _logRects() {
+    if (!mounted) return;
+    final dpr = MediaQuery.of(context).devicePixelRatio;
+    void one(GlobalKey? k, String tag) {
+      if (k == null) return;
+      final b = k.currentContext?.findRenderObject() as RenderBox?;
+      if (b == null || !b.hasSize || b.size.width < 5) return;
+      final o = b.localToGlobal(Offset.zero);
+      debugPrint('$tag x=${(o.dx * dpr).round()} y=${(o.dy * dpr).round()} '
+          'w=${(b.size.width * dpr).round()} h=${(b.size.height * dpr).round()}');
+    }
+
+    for (var n = 1; n <= _seats; n++) {
+      one(_seatKeys[n], 'MIC_SEAT$n');
+    }
+    one(_micBtnKey, 'MIC_BTN');
+  }
+
   Future<void> _loadSeatCount() async {
     try {
       final snap = await db.ref('rooms/${widget.roomId}/maxMics').get();
@@ -85,8 +130,89 @@ class _VoiceBarState extends State<VoiceBar> {
     } catch (_) {}
   }
 
+  void _logStats() {
+    for (final e in _peers.entries) {
+      final pc = e.value;
+      final st = pc.connectionState;
+      pc.getStats().then((stats) {
+        var inBytes = 0;
+        var level = 0.0;
+        for (final r in stats) {
+          if (r.type == 'inbound-rtp' && (r.values['kind'] == 'audio' || r.values['mediaType'] == 'audio')) {
+            final b = r.values['bytesReceived'];
+            if (b is int && b > inBytes) inBytes = b;
+            final l = r.values['audioLevel'];
+            if (l is num) level = l.toDouble();
+          }
+        }
+        final line = 'MIC_STATS peer=${e.key} state=$st in_bytes=$inBytes level=${level.toStringAsFixed(3)}';
+        if (line != _lastStats) {
+          _lastStats = line;
+          debugPrint(line);
+        }
+      }).catchError((_) {});
+    }
+  }
+
+  Future<void> _staffAction(String uid, String action) async {
+    if (!isStaff(_myRole)) return;
+    try {
+      if (action == 'mute') {
+        await db.ref('voiceMute/${widget.roomId}/$uid').set(true);
+      } else if (action == 'unmute') {
+        await db.ref('voiceMute/${widget.roomId}/$uid').remove();
+      } else if (action == 'drop') {
+        final seat = _mics.entries.where((x) => s(x.value) == uid).map((x) => x.key).toList();
+        for (final k in seat) {
+          await db.ref('mics/${widget.roomId}/$k').remove();
+        }
+      }
+    } catch (_) {}
+  }
+
+  void _seatMenu(int seat, String uid) {
+    if (uid.isEmpty || uid == widget.me || !isStaff(_myRole)) return;
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: kCard,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.mic_off, color: kAccent),
+              title: const Text('اكتم صوته'),
+              onTap: () {
+                Navigator.pop(ctx);
+                _staffAction(uid, 'mute');
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.mic, color: kAccent),
+              title: const Text('شغّل صوته'),
+              onTap: () {
+                Navigator.pop(ctx);
+                _staffAction(uid, 'unmute');
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.logout, color: Color(0xFFF87171)),
+              title: const Text('شيله من المايك'),
+              onTap: () {
+                Navigator.pop(ctx);
+                _staffAction(uid, 'drop');
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   void dispose() {
+    _statsTimer?.cancel();
+    _muteSub?.cancel();
     _micSub?.cancel();
     for (final x in _sig.values) {
       x.cancel();
@@ -233,6 +359,7 @@ class _VoiceBarState extends State<VoiceBar> {
         _mySeat = seat;
         _muted = false;
       });
+      debugPrint('MIC_JOIN seat=$seat uid=${widget.me}');
       _syncPeers();
     } catch (e) {
       if (mounted) {
@@ -268,6 +395,7 @@ class _VoiceBarState extends State<VoiceBar> {
         _mySeat = null;
         _muted = false;
       });
+      debugPrint('MIC_LEAVE seat=$seat uid=${widget.me}');
     }
   }
 
@@ -279,6 +407,7 @@ class _VoiceBarState extends State<VoiceBar> {
       t.enabled = !on;
     }
     setState(() => _muted = on);
+    debugPrint('MIC_MUTE on=${on ? 1 : 0} seat=${_mySeat ?? 0}');
   }
 
   @override
@@ -303,8 +432,15 @@ class _VoiceBarState extends State<VoiceBar> {
               ),
             ),
           ),
+          if (_staffMuted)
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 4),
+              child: Text('مكتّم من الإدارة',
+                  style: TextStyle(color: Color(0xFFF87171), fontSize: 10.5)),
+            ),
           if (_mySeat != null)
             IconButton(
+              key: _micBtnKey,
               onPressed: _toggleMute,
               icon: Icon(_muted ? Icons.mic_off : Icons.mic,
                   color: _muted ? const Color(0xFFF87171) : kAccent),
@@ -319,9 +455,10 @@ class _VoiceBarState extends State<VoiceBar> {
     final mine = uid == widget.me;
     final empty = uid.isEmpty;
     return Padding(
+      key: _seatKeys.putIfAbsent(seat, () => GlobalKey()),
       padding: const EdgeInsetsDirectional.only(end: 6),
       child: InkWell(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(20),
         onTap: _busy
             ? null
             : () {
@@ -329,31 +466,45 @@ class _VoiceBarState extends State<VoiceBar> {
                   _leave();
                 } else if (empty && _mySeat == null) {
                   _join(seat);
+                } else if (!empty) {
+                  _seatMenu(seat, uid);
                 }
               },
+        onLongPress: () => _seatMenu(seat, uid),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
           decoration: BoxDecoration(
             color: empty ? kCard2 : (mine ? kAccent : kCard2),
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(20),
             border: mine ? Border.all(color: Colors.white24) : null,
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(empty ? Icons.add : Icons.mic,
-                  size: 14, color: empty ? kMuted : Colors.white),
-              const SizedBox(width: 4),
+              if (empty)
+                const Padding(
+                  padding: EdgeInsets.all(4),
+                  child: Icon(Icons.add, size: 16, color: kMuted),
+                )
+              else
+                Avatar(uid: uid, name: uid, size: 26),
+              const SizedBox(width: 5),
               if (!empty)
                 ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 90),
+                  constraints: const BoxConstraints(maxWidth: 78),
                   child: DisplayName(
                     uid: uid,
                     fallback: uid,
                     maxLines: 1,
-                    style: const TextStyle(color: Colors.white, fontSize: 12),
+                    style: TextStyle(
+                        color: mine ? Colors.white : kText, fontSize: 11.5),
                   ),
                 ),
+              if (mine)
+                Icon(_muted ? Icons.mic_off : Icons.mic,
+                    size: 14,
+                    color: _muted ? const Color(0xFFFFD1D1) : Colors.white),
+              const SizedBox(width: 2),
             ],
           ),
         ),
