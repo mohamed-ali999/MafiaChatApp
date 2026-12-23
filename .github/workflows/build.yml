@@ -66,9 +66,9 @@ jobs:
       - name: Attach APK to a release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.6
-          name: "شات قروب العواطلية 1.4.6"
-          body: "نسخة الأندرويد 1.4.6: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، والألعاب."
+          tag_name: v1.4.7
+          name: "شات قروب العواطلية 1.4.7"
+          body: "نسخة الأندرويد 1.4.7: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، والألعاب."
           files: build/app/outputs/flutter-apk/app-release.apk
 
   screenshot:
@@ -159,7 +159,7 @@ jobs:
             adb shell input text "test%sstory"
             sleep 2
             adb exec-out screencap -p > shot-08-story-text.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-08-story-text.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-08-story-text.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; adb logcat -d | grep -A6 "FATAL EXCEPTION" | tail -25 | tee -a state.log; exit 1; }; H=$(md5sum shot-08-story-text.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-08-story-text.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
-            adb shell input tap 317 1421
+            adb shell input keyevent 66
             sleep 5
             adb exec-out screencap -p > shot-09-after-publish.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-09-after-publish.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-09-after-publish.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; adb logcat -d | grep -A6 "FATAL EXCEPTION" | tail -25 | tee -a state.log; exit 1; }; H=$(md5sum shot-09-after-publish.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-09-after-publish.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 947 400
@@ -188,7 +188,7 @@ jobs:
         if: always()
         run: |
           echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA" > RUN.txt
-          echo "version=1.4.6" >> RUN.txt
+          echo "version=1.4.7" >> RUN.txt
           echo "shots:" >> RUN.txt
           for f in shot-*.png; do
             sz=$(wc -c < "$f")
@@ -214,11 +214,24 @@ jobs:
             logcat.txt
             RUN.txt
 
+      - name: Publish shots to the shots branch
+        if: always()
+        run: |
+          mkdir -p shots
+          cp shot-*.png RUN.txt state.log logcat.txt shots/ 2>/dev/null || true
+          ls shots | head -20
+          git config user.email "ci@users.noreply.github.com"
+          git config user.name "ci"
+          git checkout -b shots-ci 2>/dev/null || git checkout shots-ci
+          git add -f shots
+          git commit -m "shots ${GITHUB_RUN_ID}" || true
+          git push -f origin HEAD:shots || true
+
       - name: Attach screenshots and logs to the release
         if: always()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.6
+          tag_name: v1.4.7
           files: |
             shot-*.png
             state.log
