@@ -4,7 +4,6 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:record/record.dart';
 import 'package:video_player/video_player.dart';
 
 import 'main.dart' show kAccent, kCard2, kMuted, kText;
@@ -13,90 +12,6 @@ import 'main.dart' show kAccent, kCard2, kMuted, kText;
 /// type = voice، والـ meta فيه src (data URL base64) و dur و mime.
 /// الموقع بيسجل audio/webm من المتصفح؛ التطبيق بيسجل m4a (aacLc) والطرفين
 /// بيشغّلوا بعض لأن المشغّل أندرويد بيفك الاتنين.
-class VoiceNoteRecorder {
-  final AudioRecorder _rec = AudioRecorder();
-  String? _path;
-  DateTime? _started;
-
-  bool get isRecording => _started != null;
-
-  Future<bool> start() async {
-    try {
-      if (!await _rec.hasPermission()) return false;
-      final dir = await getTemporaryDirectory();
-      _path = '${dir.path}/vn_${DateTime.now().millisecondsSinceEpoch}.m4a';
-      await _rec.start(
-        const RecordConfig(
-          encoder: AudioEncoder.aacLc,
-          bitRate: 32000,
-          sampleRate: 44100,
-          numChannels: 1,
-        ),
-        path: _path!,
-      );
-      _started = DateTime.now();
-      return true;
-    } catch (e) {
-      debugPrint('VOICE_REC_ERR $e');
-      return false;
-    }
-  }
-
-  Future<Map<String, dynamic>?> stop() async {
-    final started = _started;
-    final path = _path;
-    _started = null;
-    _path = null;
-    try {
-      final out = await _rec.stop();
-      final p = (out == null || out.isEmpty) ? path : out;
-      if (p == null) return null;
-      final f = File(p);
-      if (!await f.exists()) return null;
-      final bytes = await f.readAsBytes();
-      if (bytes.isEmpty) return null;
-      if (bytes.length > 200000) {
-        debugPrint('VOICE_REC_TOO_BIG bytes=${bytes.length}');
-        try {
-          await f.delete();
-        } catch (_) {}
-        return {'tooBig': true};
-      }
-      final dur = started == null
-          ? 1
-          : DateTime.now().difference(started).inSeconds.clamp(1, 600);
-      final b64 = base64Encode(bytes);
-      debugPrint('VOICE_REC_OK bytes=${bytes.length} dur=$dur');
-      try {
-        await f.delete();
-      } catch (_) {}
-      return {
-        'src': 'data:audio/mp4;base64,$b64',
-        'dur': dur,
-        'mime': 'audio/mp4',
-        'sticker': 1,
-      };
-    } catch (e) {
-      debugPrint('VOICE_REC_STOP_ERR $e');
-      return null;
-    }
-  }
-
-  Future<void> cancel() async {
-    _started = null;
-    try {
-      await _rec.stop();
-    } catch (_) {}
-    _path = null;
-  }
-
-  Future<void> dispose() async {
-    try {
-      await _rec.dispose();
-    } catch (_) {}
-  }
-}
-
 /// زر تشغيل ريكورد داخل رسالة.
 class VoiceNoteBubble extends StatefulWidget {
   const VoiceNoteBubble({super.key, required this.src, required this.dur, this.mine = false});
