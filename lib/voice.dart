@@ -362,6 +362,7 @@ class _VoiceBarState extends State<VoiceBar> {
       debugPrint('MIC_JOIN seat=$seat uid=${widget.me}');
       _syncPeers();
     } catch (e) {
+      debugPrint('MIC_ERR ${e.toString().substring(0, e.toString().length > 140 ? 140 : e.toString().length)}');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: const Text('مش عارف أفتح المايك — اتأكد من إذن المايك'),
@@ -462,6 +463,7 @@ class _VoiceBarState extends State<VoiceBar> {
         onTap: _busy
             ? null
             : () {
+                debugPrint('MIC_TAP seat=$seat empty=$empty mine=$mine mySeat=${_mySeat ?? 0}');
                 if (mine) {
                   _leave();
                 } else if (empty && _mySeat == null) {
