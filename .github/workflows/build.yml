@@ -40,8 +40,19 @@ jobs:
       - name: Patch Android manifest and gradle
         run: python3 tool/patch_android.py
 
+      - name: Cairo font
+        run: |
+          mkdir -p assets/fonts
+          curl -sSfL -o assets/fonts/Cairo.ttf "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf"
+          ls -l assets/fonts/Cairo.ttf
+          printf '  fonts:\n    - family: Cairo\n      fonts:\n        - asset: assets/fonts/Cairo.ttf\n' >> pubspec.yaml
+          tail -6 pubspec.yaml
+
       - name: Dependencies
         run: flutter pub get
+
+      - name: Analyse
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
       - name: Build release APK
         run: flutter build apk --release
