@@ -15,7 +15,9 @@ import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:video_player/video_player.dart';
 
+import 'admin_panel.dart';
 import 'bots.dart';
+import 'commands.dart';
 import 'games.dart';
 import 'gifts.dart';
 import 'levels.dart';
@@ -1481,6 +1483,19 @@ class _RoomScreenState extends State<RoomScreen> {
   Timer? _presTimer;
     Timer? _rectTimer;
   RoomBots? _bots;
+  late final RoomCommands _commands = RoomCommands(
+    roomId: widget.roomId,
+    me: widget.uid,
+    myName: s(widget.prof['name']),
+    myRole: s(widget.prof['role']),
+    onMic: () => _cmdMic(),
+    onLeave: () => Navigator.of(context).maybePop(),
+    onGift: (u) => _cmdGift(u),
+    onClear: () => _cmdClear(),
+    snack: (m) {
+      if (mounted) _snack(context, m);
+    },
+  );
   final Set<String> _mentioned = <String>{};
   final Map<String, GlobalKey> _nameKeys = <String, GlobalKey>{};
   final Map<String, bool> _mineByKey = <String, bool>{};
@@ -1598,6 +1613,14 @@ final GlobalKey _fieldKey = GlobalKey();
   Future<void> _send() async {
     final text = _input.text.trim();
     if (text.isEmpty || _sending) return;
+    // أوامر الشات زي الموقع: /نرد /مايك /خروج /اخفاء /هدية /clear
+    if (text.startsWith('/')) {
+      final handled = await _commands.handle(text);
+      if (handled) {
+        _input.clear();
+        return;
+      }
+    }
     setState(() => _sending = true);
     try {
       final m = <String, dynamic>{
@@ -1626,6 +1649,78 @@ final GlobalKey _fieldKey = GlobalKey();
       if (mounted) _snack(context, 'الرسالة مبعتتش: ${friendlyAuth(e)}');
     } finally {
       if (mounted) setState(() => _sending = false);
+    }
+  }
+
+  Future<void> _cmdMic() async {
+    final f = voiceJoinFirstFree;
+    if (f == null) {
+      _snack(context, 'المايك مش جاهز');
+      return;
+    }
+    try {
+      await f();
+    } catch (_) {}
+  }
+
+  Future<void> _cmdGift(String username) async {
+    final key = username.replaceFirst(RegExp(r'^@'), '').toLowerCase();
+    String uid = '';
+    String name = '';
+    try {
+      final snap = await db.ref('users').get();
+      final v = snap.value;
+      if (v is Map) {
+        for (final e in v.entries) {
+          final m = e.value is Map ? Map<String, dynamic>.from(e.value as Map) : <String, dynamic>{};
+          final un = s(m['username']).toLowerCase();
+          final nm = s(m['name']).toLowerCase();
+          if (un == key || nm == key) {
+            uid = e.key.toString();
+            name = s(m['name']).isEmpty ? e.key.toString() : s(m['name']);
+            break;
+          }
+        }
+      }
+    } catch (_) {}
+    if (uid.isEmpty) {
+      _snack(context, 'مفيش عضو بالاسم ده');
+      return;
+    }
+    var bal = 0;
+    var gld = 0;
+    try {
+      bal = i((await db.ref('users/${widget.uid}/coins').get()).value);
+      gld = i((await db.ref('users/${widget.uid}/gold').get()).value);
+    } catch (_) {}
+    if (!mounted) return;
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (_) => GiftSheet(
+        me: widget.uid,
+        myName: s(widget.prof['name']),
+        toUid: uid,
+        toName: name,
+        roomId: widget.roomId,
+        balance: bal,
+        gold: gld,
+      ),
+    );
+    debugPrint('CMD_GIFT uid=$uid');
+  }
+
+  Future<void> _cmdClear() async {
+    try {
+      await db.ref('rooms/${widget.roomId}/messages').remove();
+      try {
+        await db.ref('likes/${widget.roomId}').remove();
+      } catch (_) {}
+      debugPrint('CMD_CLEAR room=${widget.roomId}');
+      _snack(context, 'اتمسحت كل رسايل الغرفة');
+    } catch (e) {
+      _snack(context, 'المسح مشتغلش');
     }
   }
 

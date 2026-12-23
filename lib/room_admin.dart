@@ -2,8 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
+
+import 'admin_panel.dart';
 
 const Color _kCard = Color(0xFF1B1030);
 const Color _kCard2 = Color(0xFF2A1A47);
@@ -22,6 +25,7 @@ final GlobalKey _crSaveK = GlobalKey();
 final GlobalKey _rsNameK = GlobalKey();
 final GlobalKey _rsPassK = GlobalKey();
 final GlobalKey _rsSaveK = GlobalKey();
+final GlobalKey _rsAdminK = GlobalKey();
 final GlobalKey _lkFieldK = GlobalKey();
 final GlobalKey _lkOkK = GlobalKey();
 Timer? _rectTimer;
@@ -322,6 +326,16 @@ Future<void> showRoomSettingsSheet(
   required String roomId,
   required Map<String, dynamic> room,
 }) async {
+  String myRole = _s(room['__myRole']);
+  if (myRole.isEmpty) {
+    try {
+      final uid = FirebaseAuth.instance.currentUser?.uid;
+      if (uid != null) {
+        final snap = await FirebaseDatabase.instance.ref('users/$uid/role').get();
+        myRole = _s(snap.value);
+      }
+    } catch (_) {}
+  }
   final name = TextEditingController(text: _s(room['name']));
   final topic = TextEditingController(text: _s(room['topic']));
   final pass = TextEditingController();
@@ -332,6 +346,7 @@ Future<void> showRoomSettingsSheet(
         'RSET_NAME': _rsNameK,
         'RSET_PASS': _rsPassK,
         'RSET_SAVE': _rsSaveK,
+        'ADMIN_PANEL_BTN': _rsAdminK,
       }));
   await showModalBottomSheet<void>(
     context: context,
@@ -493,6 +508,25 @@ Future<void> showRoomSettingsSheet(
                   style: TextStyle(color: Color(0xFFFF6B6B))),
             ),
             const SizedBox(height: 10),
+            if (_isStaffRole(myRole))
+              ListTile(
+                key: _rsAdminK,
+                tileColor: _kCard2,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14)),
+                leading: const Icon(Icons.admin_panel_settings, color: _kAccent),
+                title: const Text('لوحة الإدارة',
+                    style: TextStyle(color: _kText, fontSize: 14)),
+                subtitle: const Text('أعضاء، رتب، كتم، حظر، بوتات',
+                    style: TextStyle(color: _kMuted, fontSize: 11)),
+                trailing: const Icon(Icons.chevron_left, color: _kMuted),
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  showAdminPanel(context,
+                      roomId: roomId, room: room, myRole: myRole);
+                },
+              ),
+            const SizedBox(height: 10),
           ],
         ),
       ),
@@ -537,3 +571,7 @@ class RoomLockBadge extends StatelessWidget {
 
 const Color kAccentColor = _kAccent;
 const Color kCard2Color = _kCard2;
+
+
+bool _isStaffRole(String r) =>
+    r == 'owner' || r == 'owneress' || r == 'admin' || r == 'moderator';

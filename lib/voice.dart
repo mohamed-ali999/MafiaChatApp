@@ -47,6 +47,9 @@ Map<String, dynamic> micSeatsMap(dynamic v) {
   return out;
 }
 
+/// خطاف عام عشان أمر /مايك يقدر يقعدك على أول كرسي فاضي (زي الموقع).
+Future<void> Function()? voiceJoinFirstFree;
+
 class VoiceBar extends StatefulWidget {
   const VoiceBar({
     super.key,
@@ -83,6 +86,7 @@ class _VoiceBarState extends State<VoiceBar> {
 
   @override
   void initState() {
+    voiceJoinFirstFree = _joinFirstFree;
     super.initState();
     _loadSeatCount();
     db.ref('users/${widget.me}/role').get().then((v) {
@@ -241,8 +245,23 @@ class _VoiceBarState extends State<VoiceBar> {
     );
   }
 
+  Future<void> _joinFirstFree() async {
+    for (var n = 1; n <= _seats; n++) {
+      final row = _mics['$n'];
+      final m = asMap(row);
+      if (m.isEmpty && s(row).isEmpty) {
+        await _join(n);
+        return;
+      }
+    }
+    debugPrint('CMD_MIC_FULL');
+  }
+
   @override
   void dispose() {
+    if (identical(voiceJoinFirstFree, _joinFirstFree)) {
+      voiceJoinFirstFree = null;
+    }
     _statsTimer?.cancel();
     _muteSub?.cancel();
     _micSub?.cancel();
