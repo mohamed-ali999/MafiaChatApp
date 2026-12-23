@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -221,6 +222,31 @@ class SudokuScreen extends StatefulWidget {
 }
 
 class _SudokuScreenState extends State<SudokuScreen> {
+  final GlobalKey _gKey = GlobalKey();
+  final GlobalKey _padKey = GlobalKey();
+  final GlobalKey _checkKey = GlobalKey();
+
+  void _logRects() {
+    Timer.periodic(const Duration(seconds: 2), (t) {
+      if (!mounted) {
+        t.cancel();
+        return;
+      }
+      void one(GlobalKey k, String tag) {
+        final b = k.currentContext?.findRenderObject() as RenderBox?;
+        if (b == null || !b.hasSize || b.size.width < 10) return;
+        final o = b.localToGlobal(Offset.zero);
+        final dpr = MediaQuery.of(context).devicePixelRatio;
+        debugPrint('$tag x=${(o.dx * dpr).round()} y=${(o.dy * dpr).round()} '
+            'w=${(b.size.width * dpr).round()} h=${(b.size.height * dpr).round()}');
+      }
+
+      one(_gKey, 'SUDOKU_GRID');
+      one(_padKey, 'SUDOKU_PAD');
+      one(_checkKey, 'SUDOKU_CHECK');
+    });
+  }
+
   static const List<String> _puzzles = [
     '530070000600195000098000060800060003400803001700020006060000280000419005000080079',
     '000260701680070090190004500820100040004602900050003028009300074040050036703018000',
@@ -237,6 +263,7 @@ class _SudokuScreenState extends State<SudokuScreen> {
   void initState() {
     super.initState();
     _load(Random().nextInt(_puzzles.length));
+    _logRects();
   }
 
   void _load(int idx) {
@@ -309,6 +336,7 @@ class _SudokuScreenState extends State<SudokuScreen> {
                 child: AspectRatio(
                   aspectRatio: 1,
                   child: Container(
+                    key: _gKey,
                     decoration: BoxDecoration(
                       color: kCard,
                       borderRadius: BorderRadius.circular(12),
@@ -369,6 +397,7 @@ class _SudokuScreenState extends State<SudokuScreen> {
               ),
             const SizedBox(height: 10),
             Row(
+              key: _padKey,
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 ...List.generate(5, (i) => _num(i + 1)),
@@ -384,6 +413,7 @@ class _SudokuScreenState extends State<SudokuScreen> {
             ),
             const SizedBox(height: 10),
             SizedBox(
+              key: _checkKey,
               width: double.infinity,
               height: 46,
               child: FilledButton(
