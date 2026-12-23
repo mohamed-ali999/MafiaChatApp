@@ -490,7 +490,10 @@ class _DominoGameScreenState extends State<DominoGameScreen> {
                     ),
                   ));
                 }
-                return Row(children: tiles);
+                return Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Row(children: tiles),
+                );
               }),
             ),
           ),
