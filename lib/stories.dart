@@ -340,6 +340,8 @@ Future<void> _addText(BuildContext context, String uid, String name) async {
               autofocus: true,
               maxLength: 140,
               maxLines: 3,
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => Navigator.of(ctx).pop(true),
               style: const TextStyle(color: kText, fontSize: 14),
               decoration: const InputDecoration(
                 hintText: 'اكتب حاجة…',
