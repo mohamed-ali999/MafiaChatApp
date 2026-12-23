@@ -18,13 +18,14 @@ import 'package:video_player/video_player.dart';
 import 'games.dart';
 import 'gifts.dart';
 import 'sarih.dart';
+import 'stories.dart';
 import 'voice.dart';
 
 // ---------------------------------------------------------------------------
 // Firebase — نفس مشروع الشات (mafiachat99)
 // ---------------------------------------------------------------------------
 
-const String kAppVersion = '1.3.2';
+const String kAppVersion = '1.3.3';
 
 const String kDbUrl = 'https://mafiachat99-default-rtdb.firebaseio.com';
 
@@ -857,12 +858,15 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _field(TextEditingController c, String hint,
-      {bool pass = false, bool eye = false}) {
+      {bool pass = false, bool eye = false, VoidCallback? onSubmit}) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: TextField(
         controller: c,
         obscureText: pass ? !_show : false,
+        textInputAction:
+            onSubmit == null ? TextInputAction.next : TextInputAction.done,
+        onSubmitted: onSubmit == null ? null : (_) => onSubmit(),
         style: const TextStyle(color: kText, fontSize: 14),
         decoration: InputDecoration(
           hintText: hint,
@@ -952,18 +956,21 @@ class _LoginScreenState extends State<LoginScreen> {
                         const SizedBox(height: 14),
                         if (_tab == 0) ...[
                           _field(_user, 'اسم المستخدم'),
-                          _field(_pass, 'كلمة السر', pass: true, eye: true),
+                          _field(_pass, 'كلمة السر',
+                              pass: true, eye: true, onSubmit: _login),
                           const SizedBox(height: 4),
                           _go('دخول', _login),
                         ] else if (_tab == 1) ...[
                           _field(_regUser, 'اسم المستخدم (إنجليزي)'),
                           _field(_regName, 'الاسم الظاهر'),
                           _field(_regPass, 'كلمة السر', pass: true, eye: true),
-                          _field(_regPass2, 'كلمة السر تاني', pass: true),
+                          _field(_regPass2, 'كلمة السر تاني',
+                              pass: true, onSubmit: _register),
                           const SizedBox(height: 4),
                           _go('اعمل حساب', _register),
                         ] else ...[
-                          _field(_guestName, 'اسمك في الشات (اختياري)'),
+                          _field(_guestName, 'اسمك في الشات (اختياري)',
+                              onSubmit: _guest),
                           const SizedBox(height: 4),
                           _go('ادخل كزائر', _guest),
                         ],
@@ -1147,7 +1154,11 @@ class RoomsTab extends StatelessWidget {
           return const Center(
               child: Text('مفيش غرف لسه', style: TextStyle(color: kMuted)));
         }
-        return ListView.separated(
+        return Column(
+          children: [
+            StoryTray(uid: uid, myName: s(prof['name'])),
+            Expanded(
+              child: ListView.separated(
           padding: const EdgeInsets.all(12),
           itemCount: rooms.length,
           separatorBuilder: (_, __) => const SizedBox(height: 10),
@@ -1249,6 +1260,9 @@ class RoomsTab extends StatelessWidget {
               ),
             );
           },
+              ),
+            ),
+          ],
         );
       },
       ),
