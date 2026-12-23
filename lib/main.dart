@@ -3288,4 +3288,5 @@ class _VideoScreenState extends State<VideoScreen> {
               child: Icon(_c!.value.isPlaying ? Icons.pause : Icons.play_arrow),
             ),
     );
- 
+  }
+}
