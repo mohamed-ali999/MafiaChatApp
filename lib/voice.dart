@@ -88,6 +88,11 @@ class _VoiceBarState extends State<VoiceBar> {
       _logRects();
     });
     _micSub = db.ref('mics/${widget.roomId}').onValue.listen((e) {
+      try {
+        debugPrint('MIC_MICS_RAW ${e.snapshot.value}');
+      } catch (err) {
+        debugPrint('MIC_MICS_THROW $err');
+      }
       final v = asMap(e.snapshot.value);
       debugPrint('MIC_MICS n=${v.length} keys=${v.keys.join(",")}');
       if (!mounted) return;
@@ -380,6 +385,16 @@ class _VoiceBarState extends State<VoiceBar> {
         _muted = false;
       });
       debugPrint('MIC_JOIN seat=$seat uid=${widget.me}');
+      // قراءة مباشرة لكراسي المايك بعد القعدة، عشان الاتصال بالناس
+      // مايعتمدش على المستمع لوحده
+      try {
+        final snap = await db.ref('mics/${widget.roomId}').get();
+        final v = asMap(snap.value);
+        debugPrint('MIC_MICS_GET n=${v.length} keys=${v.keys.join(",")}');
+        if (mounted) setState(() => _mics = v);
+      } catch (err) {
+        debugPrint('MIC_MICS_GET_ERR $err');
+      }
       _syncPeers();
     } catch (e) {
       debugPrint('MIC_ERR ${e.toString().substring(0, e.toString().length > 140 ? 140 : e.toString().length)}');
@@ -550,7 +565,7 @@ class _VoiceBarState extends State<VoiceBar> {
                 height: 38,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: empty ? const Color(0x14FFFFFF) : null,
+                  color: empty ? const Color(0xFFF1ECFF) : null,
                   gradient: empty
                       ? null
                       : const LinearGradient(
@@ -560,14 +575,14 @@ class _VoiceBarState extends State<VoiceBar> {
                         ),
                   border: Border.all(
                     color: empty
-                        ? const Color(0x33FFFFFF)
+                        ? const Color(0xFFE3DCF3)
                         : const Color(0xFF7C3AED),
-                    width: 1,
+                    width: 1.5,
                   ),
                 ),
                 child: empty
                     ? const Icon(Icons.mic_none,
-                        size: 19, color: Color(0xFFC4B5FD))
+                        size: 19, color: Color(0xFF7C3AED))
                     : ClipOval(child: Avatar(uid: uid, name: uid, size: 36)),
               ),
               const SizedBox(height: 2),
