@@ -18,6 +18,7 @@ import 'package:video_player/video_player.dart';
 import 'games.dart';
 import 'gifts.dart';
 import 'sarih.dart';
+import 'online_games.dart';
 import 'stories.dart';
 import 'voice.dart';
 
@@ -25,7 +26,7 @@ import 'voice.dart';
 // Firebase — نفس مشروع الشات (mafiachat99)
 // ---------------------------------------------------------------------------
 
-const String kAppVersion = '1.3.9';
+const String kAppVersion = '1.4.0';
 
 const String kDbUrl = 'https://mafiachat99-default-rtdb.firebaseio.com';
 
@@ -1599,6 +1600,18 @@ class _RoomScreenState extends State<RoomScreen> {
       appBar: AppBar(
         title: Text(widget.roomName),
         actions: [
+          IconButton(
+            tooltip: 'ألعاب الغرفة',
+            icon: const Icon(Icons.sports_esports, color: Colors.white),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) => OnlineGamesPanel(
+                roomId: widget.roomId,
+                roomName: widget.roomName,
+                uid: widget.uid,
+                myName: s(widget.prof['name']),
+              ),
+            )),
+          ),
           LiveMap(
             query: () => db.ref('presence/${widget.roomId}'),
             builder: (context, data, err, retry) {
