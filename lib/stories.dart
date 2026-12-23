@@ -337,6 +337,7 @@ Future<void> _addText(BuildContext context, String uid, String name) async {
           children: [
             TextField(
               controller: ctrl,
+              autofocus: true,
               maxLength: 140,
               maxLines: 3,
               style: const TextStyle(color: kText, fontSize: 14),
