@@ -480,7 +480,7 @@ class _ChessGameScreenState extends State<ChessGameScreen> {
                                 height: 1.0,
                                 color: piece == piece.toUpperCase()
                                     ? const Color(0xFF241D3D)
-                                    : const Color(0xFF0E7490),
+                                    : const Color(0xFF1B1B1B),
                               ),
                             ),
                           ],
