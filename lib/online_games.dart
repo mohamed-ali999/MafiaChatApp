@@ -4,6 +4,8 @@ import 'dart:convert';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 
+import 'chess.dart';
+
 import 'main.dart'
     show asMap, db, kAccent, kCard, kCard2, kLine, kMuted, kText, nowMs, s;
 
@@ -70,7 +72,7 @@ class _OnlineGamesPanelState extends State<OnlineGamesPanel> {
     super.dispose();
   }
 
-  Future<void> _create() async {
+  Future<void> _create(String type) async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
@@ -93,8 +95,8 @@ class _OnlineGamesPanelState extends State<OnlineGamesPanel> {
       final gid = db.ref('games').push().key;
       if (gid == null) throw 'مش قادر أعمل لعبة';
       await db.ref('games/$gid').set({
-        'type': 'xo',
-        'k': 'xo',
+        'type': type,
+        'k': type,
         'room': room,
         'host': widget.uid,
         'ts': nowMs(),
@@ -107,11 +109,17 @@ class _OnlineGamesPanelState extends State<OnlineGamesPanel> {
       });
       if (!mounted) return;
       await Navigator.of(context).push(MaterialPageRoute(
-        builder: (_) => XoGameScreen(
-          gid: gid,
-          uid: widget.uid,
-          myName: widget.myName,
-        ),
+        builder: (_) => type == 'chess'
+            ? ChessGameScreen(
+                gid: gid,
+                uid: widget.uid,
+                myName: widget.myName,
+              )
+            : XoGameScreen(
+                gid: gid,
+                uid: widget.uid,
+                myName: widget.myName,
+              ),
       ));
     } catch (e) {
       if (mounted) {
@@ -176,16 +184,38 @@ class _OnlineGamesPanelState extends State<OnlineGamesPanel> {
             child: SizedBox(
               width: double.infinity,
               height: 46,
-              child: FilledButton.icon(
-                onPressed: _busy ? null : _create,
-                style: FilledButton.styleFrom(
-                  backgroundColor: kAccent,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)),
-                ),
-                icon: const Icon(Icons.add, size: 20),
-                label: const Text('لعبة إكس أو جديدة',
-                    style: TextStyle(fontWeight: FontWeight.bold)),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: FilledButton.icon(
+                      onPressed: _busy ? null : () => _create('xo'),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: kAccent,
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12)),
+                      ),
+                      icon: const Icon(Icons.add, size: 18),
+                      label: const Text('إكس أو جديدة',
+                          style: TextStyle(
+                              fontSize: 13, fontWeight: FontWeight.bold)),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: FilledButton.icon(
+                      onPressed: _busy ? null : () => _create('chess'),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: kAccent,
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12)),
+                      ),
+                      icon: const Icon(Icons.add, size: 18),
+                      label: const Text('شطرنج جديدة',
+                          style: TextStyle(
+                              fontSize: 13, fontWeight: FontWeight.bold)),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -227,7 +257,13 @@ class _OnlineGamesPanelState extends State<OnlineGamesPanel> {
                                           uid: widget.uid,
                                           myName: widget.myName,
                                         )
-                                      : _OtherGame(type: _typeAr(type)),
+                                      : type == 'chess'
+                                          ? ChessGameScreen(
+                                              gid: gid,
+                                              uid: widget.uid,
+                                              myName: widget.myName,
+                                            )
+                                          : _OtherGame(type: _typeAr(type)),
                                 ),
                               ),
                               child: Padding(
