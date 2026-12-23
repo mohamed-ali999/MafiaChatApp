@@ -339,7 +339,7 @@ Future<void> _addText(BuildContext context, String uid, String name) async {
               controller: ctrl,
               autofocus: true,
               maxLength: 140,
-              maxLines: 3,
+              maxLines: 1,
               textInputAction: TextInputAction.done,
               onSubmitted: (_) => Navigator.of(ctx).pop(true),
               style: const TextStyle(color: kText, fontSize: 14),
