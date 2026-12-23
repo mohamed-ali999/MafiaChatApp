@@ -25,7 +25,7 @@ import 'voice.dart';
 // Firebase — نفس مشروع الشات (mafiachat99)
 // ---------------------------------------------------------------------------
 
-const String kAppVersion = '1.3.3';
+const String kAppVersion = '1.3.4';
 
 const String kDbUrl = 'https://mafiachat99-default-rtdb.firebaseio.com';
 
