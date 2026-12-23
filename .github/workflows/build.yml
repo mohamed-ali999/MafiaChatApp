@@ -66,9 +66,9 @@ jobs:
       - name: Attach APK to a release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.3.5
-          name: "شات قروب العواطلية 1.3.5"
-          body: "نسخة الأندرويد 1.3.5: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، والألعاب."
+          tag_name: v1.3.6
+          name: "شات قروب العواطلية 1.3.6"
+          body: "نسخة الأندرويد 1.3.6: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، والألعاب."
           files: build/app/outputs/flutter-apk/app-release.apk
 
   screenshot:
@@ -148,6 +148,17 @@ jobs:
             adb shell input tap 947 400
             sleep 3
             adb exec-out screencap -p > shot-07-story-sheet.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-07-story-sheet.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-07-story-sheet.png: $L" | tee -a state.log; exit 1; }; H=$(md5sum shot-07-story-sheet.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-07-story-sheet.png" | tee -a state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
+            adb shell input tap 540 2136
+            sleep 3
+            adb shell input text "test%sstory"
+            sleep 2
+            adb exec-out screencap -p > shot-08-story-text.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-08-story-text.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-08-story-text.png: $L" | tee -a state.log; exit 1; }; H=$(md5sum shot-08-story-text.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-08-story-text.png" | tee -a state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
+            adb shell input keyevent 66
+            sleep 4
+            adb exec-out screencap -p > shot-09-after-publish.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-09-after-publish.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-09-after-publish.png: $L" | tee -a state.log; exit 1; }; H=$(md5sum shot-09-after-publish.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-09-after-publish.png" | tee -a state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
+            adb shell input tap 947 400
+            sleep 4
+            adb exec-out screencap -p > shot-10-story-viewer.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-10-story-viewer.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-10-story-viewer.png: $L" | tee -a state.log; exit 1; }; H=$(md5sum shot-10-story-viewer.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-10-story-viewer.png" | tee -a state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb logcat -d > logcat.txt
             [ -s logcat.txt ] || echo "logcat produced no output" > logcat.txt
             echo "--- crash markers ---"
@@ -159,7 +170,7 @@ jobs:
       - name: Check capture files
         run: |
           echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA" > RUN.txt
-          echo "version=1.3.5" >> RUN.txt
+          echo "version=1.3.6" >> RUN.txt
           echo "shots:" >> RUN.txt
           for f in shot-*.png; do
             sz=$(wc -c < "$f")
@@ -187,7 +198,7 @@ jobs:
       - name: Attach screenshots and logs to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.3.5
+          tag_name: v1.3.6
           files: |
             shot-*.png
             state.log
