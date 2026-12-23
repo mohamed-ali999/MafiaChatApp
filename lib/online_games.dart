@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import 'chess.dart';
 import 'domino.dart';
+import 'snake.dart';
 
 import 'main.dart'
     show asMap, db, kAccent, kCard, kCard2, kLine, kMuted, kText, nowMs, s;
@@ -122,7 +123,13 @@ class _OnlineGamesPanelState extends State<OnlineGamesPanel> {
                     uid: widget.uid,
                     myName: widget.myName,
                   )
-                : XoGameScreen(
+                : type == 'snake'
+                    ? SnakeGameScreen(
+                        gid: gid,
+                        uid: widget.uid,
+                        myName: widget.myName,
+                      )
+                    : XoGameScreen(
                 gid: gid,
                 uid: widget.uid,
                 myName: widget.myName,
@@ -136,6 +143,22 @@ class _OnlineGamesPanelState extends State<OnlineGamesPanel> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  Widget _mkBtn(String type, String label) {
+    return SizedBox(
+      height: 44,
+      child: FilledButton.icon(
+        onPressed: _busy ? null : () => _create(type),
+        style: FilledButton.styleFrom(
+          backgroundColor: kAccent,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        ),
+        icon: const Icon(Icons.add, size: 16),
+        label: Text(label,
+            style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.bold)),
+      ),
+    );
   }
 
   String _typeAr(String t) {
@@ -190,53 +213,19 @@ class _OnlineGamesPanelState extends State<OnlineGamesPanel> {
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
             child: SizedBox(
               width: double.infinity,
-              height: 46,
-              child: Row(
+              child: Column(
                 children: [
-                  Expanded(
-                    child: FilledButton.icon(
-                      onPressed: _busy ? null : () => _create('xo'),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: kAccent,
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12)),
-                      ),
-                      icon: const Icon(Icons.add, size: 16),
-                      label: const Text('إكس أو',
-                          style: TextStyle(
-                              fontSize: 12.5, fontWeight: FontWeight.bold)),
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: FilledButton.icon(
-                      onPressed: _busy ? null : () => _create('chess'),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: kAccent,
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12)),
-                      ),
-                      icon: const Icon(Icons.add, size: 16),
-                      label: const Text('شطرنج',
-                          style: TextStyle(
-                              fontSize: 12.5, fontWeight: FontWeight.bold)),
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: FilledButton.icon(
-                      onPressed: _busy ? null : () => _create('domino'),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: kAccent,
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12)),
-                      ),
-                      icon: const Icon(Icons.add, size: 16),
-                      label: const Text('دومينو',
-                          style: TextStyle(
-                              fontSize: 12.5, fontWeight: FontWeight.bold)),
-                    ),
-                  ),
+                  Row(children: [
+                    Expanded(child: _mkBtn('xo', 'إكس أو')),
+                    const SizedBox(width: 6),
+                    Expanded(child: _mkBtn('chess', 'شطرنج')),
+                  ]),
+                  const SizedBox(height: 6),
+                  Row(children: [
+                    Expanded(child: _mkBtn('domino', 'دومينو')),
+                    const SizedBox(width: 6),
+                    Expanded(child: _mkBtn('snake', 'سلم وتعبان')),
+                  ]),
                 ],
               ),
             ),
@@ -291,7 +280,14 @@ class _OnlineGamesPanelState extends State<OnlineGamesPanel> {
                                                   uid: widget.uid,
                                                   myName: widget.myName,
                                                 )
-                                              : _OtherGame(type: _typeAr(type)),
+                                              : type == 'snake'
+                                                  ? SnakeGameScreen(
+                                                      gid: gid,
+                                                      uid: widget.uid,
+                                                      myName: widget.myName,
+                                                    )
+                                                  : _OtherGame(
+                                                      type: _typeAr(type)),
                                 ),
                               ),
                               child: Padding(
