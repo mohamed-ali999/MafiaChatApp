@@ -26,7 +26,7 @@ import 'voice.dart';
 // Firebase — نفس مشروع الشات (mafiachat99)
 // ---------------------------------------------------------------------------
 
-const String kAppVersion = '1.4.2';
+const String kAppVersion = '1.4.3';
 
 const String kDbUrl = 'https://mafiachat99-default-rtdb.firebaseio.com';
 
@@ -1089,7 +1089,7 @@ class _HomeScreenState extends State<HomeScreen> {
           RoomsTab(prof: _prof, uid: uid),
           MembersTab(uid: uid, nameOf: nameOf, me: uid, myName: myName),
           DmsTab(uid: uid, nameOf: nameOf),
-          const GamesScreen(),
+          GamesScreen(uid: uid, myName: myName),
           MeTab(prof: _prof, uid: uid),
         ],
       ),
@@ -1595,6 +1595,7 @@ class _RoomScreenState extends State<RoomScreen> {
 
   @override
   Widget build(BuildContext context) {
+    onlineGamesRoom = widget.roomId;
     return Scaffold(
       backgroundColor: kCard,
       appBar: AppBar(
