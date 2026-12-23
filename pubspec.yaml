@@ -18,7 +18,6 @@ dependencies:
   video_player: any
   path_provider: any
   flutter_webrtc: any
-  google_fonts: any
 
 dev_dependencies:
   flutter_test:
