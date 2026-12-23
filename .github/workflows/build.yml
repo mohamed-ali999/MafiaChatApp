@@ -66,9 +66,9 @@ jobs:
       - name: Attach APK to a release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.6.3
-          name: "شات قروب العواطلية 1.6.3"
-          body: "نسخة الأندرويد 1.6.3: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، الستوري، وألعاب أونلاين: إكس أو، شطرنج، دومينو، وسلم وتعبان."
+          tag_name: v1.6.4
+          name: "شات قروب العواطلية 1.6.4"
+          body: "نسخة الأندرويد 1.6.4: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، الستوري، وألعاب أونلاين: إكس أو، شطرنج، دومينو، وسلم وتعبان."
           files: build/app/outputs/flutter-apk/app-release.apk
 
   screenshot:
@@ -258,6 +258,23 @@ jobs:
             sleep 2
             adb exec-out screencap -p > shot-27-snake-win.png; ok=0; n=0; while [ $n -lt 4 ]; do P=$(convert shot-27-snake-win.png -crop 1x1+540+120 -format "%[pixel:p{0,0}]" info: 2>/dev/null); L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "try$n pix=$P focus=$L" >> state.log; echo "$P" | grep -qiE "76,29,149|4c1d95" && ok=1; echo "$L" | grep -q com.mafiachat && ok=1; [ $ok -eq 1 ] && break; adb shell am force-stop com.mafiachat.mafiachat_app > /dev/null 2>&1; adb shell am start -n com.mafiachat.mafiachat_app/.MainActivity > /dev/null 2>&1; sleep 6; adb exec-out screencap -p > shot-27-snake-win.png; n=$((n+1)); done; echo "shot-27-snake-win.png | $L" >> state.log; if [ $ok -eq 0 ]; then echo "LEFT_APP at shot-27-snake-win.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; H=$(md5sum shot-27-snake-win.png | cut -d" " -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-27-snake-win.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             sh /tmp/snake.sh final
+            adb shell input tap 540 2166
+            sleep 3
+            adb shell input tap 96 249
+            sleep 3
+            adb shell input tap 540 770
+            sleep 6
+            adb exec-out screencap -p > shot-28-sudoku-board.png; ok=0; n=0; while [ $n -lt 4 ]; do P=$(convert shot-28-sudoku-board.png -crop 1x1+540+120 -format "%[pixel:p{0,0}]" info: 2>/dev/null); L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "try$n pix=$P focus=$L" >> state.log; echo "$P" | grep -qiE "76,29,149|4c1d95" && ok=1; echo "$L" | grep -q com.mafiachat && ok=1; [ $ok -eq 1 ] && break; adb shell am force-stop com.mafiachat.mafiachat_app > /dev/null 2>&1; adb shell am start -n com.mafiachat.mafiachat_app/.MainActivity > /dev/null 2>&1; sleep 6; adb exec-out screencap -p > shot-28-sudoku-board.png; n=$((n+1)); done; echo "shot-28-sudoku-board.png | $L" >> state.log; if [ $ok -eq 0 ]; then echo "LEFT_APP at shot-28-sudoku-board.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; H=$(md5sum shot-28-sudoku-board.png | cut -d" " -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-28-sudoku-board.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
+            SG=$(adb logcat -d | grep SUDOKU_GRID | tail -1); SP=$(adb logcat -d | grep SUDOKU_PAD | tail -1); SK=$(adb logcat -d | grep SUDOKU_CHECK | tail -1); GX=$(echo "$SG" | sed -n 's/.*x=\([0-9-]*\).*/\1/p'); GY=$(echo "$SG" | sed -n 's/.*y=\([0-9-]*\).*/\1/p'); GW=$(echo "$SG" | sed -n 's/.*w=\([0-9]*\).*/\1/p'); GH=$(echo "$SG" | sed -n 's/.*h=\([0-9]*\).*/\1/p'); PX=$(echo "$SP" | sed -n 's/.*x=\([0-9-]*\).*/\1/p'); PY=$(echo "$SP" | sed -n 's/.*y=\([0-9-]*\).*/\1/p'); PW=$(echo "$SP" | sed -n 's/.*w=\([0-9]*\).*/\1/p'); PH=$(echo "$SP" | sed -n 's/.*h=\([0-9]*\).*/\1/p'); CX=$(echo "$SK" | sed -n 's/.*x=\([0-9-]*\).*/\1/p'); CY=$(echo "$SK" | sed -n 's/.*y=\([0-9-]*\).*/\1/p'); CW=$(echo "$SK" | sed -n 's/.*w=\([0-9]*\).*/\1/p'); CH=$(echo "$SK" | sed -n 's/.*h=\([0-9]*\).*/\1/p'); printf "GX=%s\nGY=%s\nGW=%s\nGH=%s\nPX=%s\nPY=%s\nPW=%s\nPH=%s\nCX=%s\nCY=%s\nCW=%s\nCH=%s\n" "$GX" "$GY" "$GW" "$GH" "$PX" "$PY" "$PW" "$PH" "$CX" "$CY" "$CW" "$CH" > /tmp/sud.env; echo "sudoku_grid $SG" >> state.log; echo "sudoku_pad $SP" >> state.log; if [ -z "$GW" ] || [ -z "$PW" ]; then echo "SUDOKU_NO_RECTS" | tee -a state.log; exit 1; fi
+            . /tmp/sud.env; adb shell input tap $(awk -v x=$GX -v w=$GW 'BEGIN{c=w/9; printf "%d", x+2.5*c}') $(awk -v y=$GY -v h=$GH 'BEGIN{c=h/9; printf "%d", y+0.5*c}')
+            sleep 2
+            adb exec-out screencap -p > shot-29-sudoku-cell.png; ok=0; n=0; while [ $n -lt 4 ]; do P=$(convert shot-29-sudoku-cell.png -crop 1x1+540+120 -format "%[pixel:p{0,0}]" info: 2>/dev/null); L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "try$n pix=$P focus=$L" >> state.log; echo "$P" | grep -qiE "76,29,149|4c1d95" && ok=1; echo "$L" | grep -q com.mafiachat && ok=1; [ $ok -eq 1 ] && break; adb shell am force-stop com.mafiachat.mafiachat_app > /dev/null 2>&1; adb shell am start -n com.mafiachat.mafiachat_app/.MainActivity > /dev/null 2>&1; sleep 6; adb exec-out screencap -p > shot-29-sudoku-cell.png; n=$((n+1)); done; echo "shot-29-sudoku-cell.png | $L" >> state.log; if [ $ok -eq 0 ]; then echo "LEFT_APP at shot-29-sudoku-cell.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; H=$(md5sum shot-29-sudoku-cell.png | cut -d" " -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-29-sudoku-cell.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
+            . /tmp/sud.env; adb shell input tap $(awk -v x=$PX -v w=$PW 'BEGIN{c=w/5; printf "%d", x+0.5*c}') $(awk -v y=$PY -v h=$PH 'BEGIN{printf "%d", y+h/2}')
+            sleep 2
+            adb exec-out screencap -p > shot-30-sudoku-filled.png; ok=0; n=0; while [ $n -lt 4 ]; do P=$(convert shot-30-sudoku-filled.png -crop 1x1+540+120 -format "%[pixel:p{0,0}]" info: 2>/dev/null); L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "try$n pix=$P focus=$L" >> state.log; echo "$P" | grep -qiE "76,29,149|4c1d95" && ok=1; echo "$L" | grep -q com.mafiachat && ok=1; [ $ok -eq 1 ] && break; adb shell am force-stop com.mafiachat.mafiachat_app > /dev/null 2>&1; adb shell am start -n com.mafiachat.mafiachat_app/.MainActivity > /dev/null 2>&1; sleep 6; adb exec-out screencap -p > shot-30-sudoku-filled.png; n=$((n+1)); done; echo "shot-30-sudoku-filled.png | $L" >> state.log; if [ $ok -eq 0 ]; then echo "LEFT_APP at shot-30-sudoku-filled.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; H=$(md5sum shot-30-sudoku-filled.png | cut -d" " -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-30-sudoku-filled.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
+            . /tmp/sud.env; adb shell input tap $((CX+CW/2)) $((CY+CH/2))
+            sleep 2
+            adb exec-out screencap -p > shot-31-sudoku-check.png; ok=0; n=0; while [ $n -lt 4 ]; do P=$(convert shot-31-sudoku-check.png -crop 1x1+540+120 -format "%[pixel:p{0,0}]" info: 2>/dev/null); L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "try$n pix=$P focus=$L" >> state.log; echo "$P" | grep -qiE "76,29,149|4c1d95" && ok=1; echo "$L" | grep -q com.mafiachat && ok=1; [ $ok -eq 1 ] && break; adb shell am force-stop com.mafiachat.mafiachat_app > /dev/null 2>&1; adb shell am start -n com.mafiachat.mafiachat_app/.MainActivity > /dev/null 2>&1; sleep 6; adb exec-out screencap -p > shot-31-sudoku-check.png; n=$((n+1)); done; echo "shot-31-sudoku-check.png | $L" >> state.log; if [ $ok -eq 0 ]; then echo "LEFT_APP at shot-31-sudoku-check.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; H=$(md5sum shot-31-sudoku-check.png | cut -d" " -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-31-sudoku-check.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb logcat -d > logcat.txt
             [ -s logcat.txt ] || echo "logcat produced no output" > logcat.txt
             echo "--- crash markers ---"
@@ -270,7 +287,7 @@ jobs:
         if: always()
         run: |
           echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA" > RUN.txt
-          echo "version=1.6.3" >> RUN.txt
+          echo "version=1.6.4" >> RUN.txt
           echo "shots:" >> RUN.txt
           for f in shot-*.png; do
             sz=$(wc -c < "$f")
@@ -313,7 +330,7 @@ jobs:
         if: always()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.6.3
+          tag_name: v1.6.4
           files: |
             shot-*.png
             state.log
