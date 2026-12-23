@@ -30,6 +30,23 @@ const Map<String, dynamic> _rtcConfig = {
 /// Mic seats for a room, with real WebRTC audio between everyone on mic.
 /// Node shapes match the site: mics/{room}/{seat} = uid and
 /// signal/{room}/{uidA__uidB}/{offer|answer|ice/{uid}}.
+
+/// فايربيز بيرجّع عقدة الكراسي أحياناً List (مفاتيح رقمية) مش Map،
+/// فبنطبّعها لماب بمفاتيح نصية زي "1" و"2" و"3".
+Map<String, dynamic> micSeatsMap(dynamic v) {
+  final out = <String, dynamic>{};
+  if (v is Map) {
+    v.forEach((k, x) {
+      if (x != null) out['$k'] = x;
+    });
+  } else if (v is List) {
+    for (var i = 0; i < v.length; i++) {
+      if (v[i] != null) out['$i'] = v[i];
+    }
+  }
+  return out;
+}
+
 class VoiceBar extends StatefulWidget {
   const VoiceBar({
     super.key,
@@ -95,7 +112,7 @@ class _VoiceBarState extends State<VoiceBar> {
         // ignore: avoid_print
         print('MIC_MICS_THROW $err');
       }
-      final v = asMap(e.snapshot.value);
+      final v = micSeatsMap(e.snapshot.value);
       // ignore: avoid_print
       print('MIC_MICS n=${v.length} keys=${v.keys.join(",")}');
       if (!mounted) return;
@@ -398,7 +415,7 @@ class _VoiceBarState extends State<VoiceBar> {
             .ref('mics/${widget.roomId}')
             .get()
             .timeout(const Duration(seconds: 8));
-        final v = asMap(snap.value);
+        final v = micSeatsMap(snap.value);
         // ignore: avoid_print
         print('MIC_MICS_GET n=${v.length} keys=${v.keys.join(",")}');
         if (mounted) setState(() => _mics = v);
