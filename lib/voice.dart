@@ -456,9 +456,9 @@ class _VoiceBarState extends State<VoiceBar> {
     final mine = uid == widget.me;
     final empty = uid.isEmpty;
     return Padding(
-      key: _seatKeys.putIfAbsent(seat, () => GlobalKey()),
       padding: const EdgeInsetsDirectional.only(end: 6),
       child: InkWell(
+        key: _seatKeys.putIfAbsent(seat, () => GlobalKey()),
         borderRadius: BorderRadius.circular(20),
         onTap: _busy
             ? null
