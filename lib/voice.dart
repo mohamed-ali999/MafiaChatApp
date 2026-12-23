@@ -345,9 +345,15 @@ class _VoiceBarState extends State<VoiceBar> {
     if (_busy) return;
     setState(() => _busy = true);
     try {
-      _local = await navigator.mediaDevices.getUserMedia({
-        'audio': true,
-        'video': false,
+      debugPrint('MIC_GUM_START');
+      _local = await navigator.mediaDevices
+          .getUserMedia({
+            'audio': true,
+            'video': false,
+          })
+          .timeout(const Duration(seconds: 12), onTimeout: () {
+        debugPrint('MIC_GUM_TIMEOUT');
+        throw 'timeout';
       });
       final ref = db.ref('mics/${widget.roomId}/$seat');
       await ref.set(widget.me);
