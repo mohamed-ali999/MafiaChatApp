@@ -58,7 +58,7 @@ class GamesScreen extends StatelessWidget {
           ),
           const SizedBox(height: 18),
           const Text(
-            'الألعاب الأونلاين (شطرنج، دومينو، لودو، سلم وتعبان) محتاجة اللاعبين يكونوا في نفس الغرفة — دي في النسخة اللي بعدها.',
+            'إكس أو أونلاين شغال دلوقتي جوه الغرفة. شطرنج ودومينو ولودو وسلم وتعبان لسه بتتفتح من الموقع، وهننقلهم للتطبيق واحد ورا التاني.',
             textAlign: TextAlign.center,
             style: TextStyle(color: kMuted, fontSize: 12, height: 1.5),
           ),
