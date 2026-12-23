@@ -66,9 +66,9 @@ jobs:
       - name: Attach APK to a release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.0
-          name: "شات قروب العواطلية 1.4.0"
-          body: "نسخة الأندرويد 1.4.0: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، والألعاب."
+          tag_name: v1.4.1
+          name: "شات قروب العواطلية 1.4.1"
+          body: "نسخة الأندرويد 1.4.1: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، والألعاب."
           files: build/app/outputs/flutter-apk/app-release.apk
 
   screenshot:
@@ -146,6 +146,10 @@ jobs:
             sleep 6
             adb exec-out screencap -p > shot-06-sent.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-06-sent.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-06-sent.png: $L" | tee -a state.log; exit 1; }; H=$(md5sum shot-06-sent.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-06-sent.png" | tee -a state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 95 140
+            sleep 1
+            adb shell input tap 160 140
+            sleep 1
+            adb shell input tap 250 140
             sleep 3
             adb exec-out screencap -p > shot-07-games-panel.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-07-games-panel.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-07-games-panel.png: $L" | tee -a state.log; exit 1; }; H=$(md5sum shot-07-games-panel.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-07-games-panel.png" | tee -a state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 540 300
@@ -182,7 +186,7 @@ jobs:
       - name: Check capture files
         run: |
           echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA" > RUN.txt
-          echo "version=1.4.0" >> RUN.txt
+          echo "version=1.4.1" >> RUN.txt
           echo "shots:" >> RUN.txt
           for f in shot-*.png; do
             sz=$(wc -c < "$f")
@@ -210,7 +214,7 @@ jobs:
       - name: Attach screenshots and logs to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.0
+          tag_name: v1.4.1
           files: |
             shot-*.png
             state.log
