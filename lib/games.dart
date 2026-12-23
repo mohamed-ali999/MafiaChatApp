@@ -7,10 +7,43 @@ import 'main.dart' show kCard, kCard2, kAccent, kText, kMuted;
 import 'online_games.dart';
 
 /// ألعاب بتشتغل من غير سيرفر — نفس ألعاب الموقع اللي مش محتاجة خصم رصيد.
-class GamesScreen extends StatelessWidget {
+class GamesScreen extends StatefulWidget {
   const GamesScreen({super.key, required this.uid, required this.myName});
   final String uid;
   final String myName;
+
+  @override
+  State<GamesScreen> createState() => _GamesScreenState();
+}
+
+class _GamesScreenState extends State<GamesScreen> {
+  final Map<String, GlobalKey> _keys = <String, GlobalKey>{};
+  Timer? _rectTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    _rectTimer = Timer.periodic(const Duration(seconds: 2), (_) => _logRects());
+  }
+
+  @override
+  void dispose() {
+    _rectTimer?.cancel();
+    super.dispose();
+  }
+
+  void _logRects() {
+    if (!mounted) return;
+    final dpr = MediaQuery.of(context).devicePixelRatio;
+    for (final e in _keys.entries) {
+      final b = e.value.currentContext?.findRenderObject() as RenderBox?;
+      if (b == null || !b.hasSize || b.size.width < 5) continue;
+      final o = b.localToGlobal(Offset.zero);
+      debugPrint('GAMES_TILE ${e.key} x=${(o.dx * dpr).round()} '
+          'y=${(o.dy * dpr).round()} w=${(b.size.width * dpr).round()} '
+          'h=${(b.size.height * dpr).round()}');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,18 +52,20 @@ class GamesScreen extends StatelessWidget {
       children: [
           _tile(
             context,
+            keyId: 'online',
             emoji: '🎮',
             name: 'ألعاب أونلاين',
             sub: 'إكس أو مع عضو تاني في الغرفة',
             builder: (_) => OnlineGamesPanel(
               roomId: onlineGamesRoom,
               roomName: '',
-              uid: uid,
-              myName: myName,
+              uid: widget.uid,
+              myName: widget.myName,
             ),
           ),
           _tile(
             context,
+            keyId: 'rps',
             emoji: '✊',
             name: 'حجر ورقة مقص',
             sub: 'ضد البوت — جولات متتالية',
@@ -38,6 +73,7 @@ class GamesScreen extends StatelessWidget {
           ),
           _tile(
             context,
+            keyId: 'sudoku',
             emoji: '🔢',
             name: 'سودوكو',
             sub: 'شبكة 9×9 — تحقق من الحل',
@@ -45,6 +81,7 @@ class GamesScreen extends StatelessWidget {
           ),
           _tile(
             context,
+            keyId: 'snake',
             emoji: '🐍',
             name: 'سلم وتعبان',
             sub: '100 خانة — ضد البوت',
@@ -52,6 +89,7 @@ class GamesScreen extends StatelessWidget {
           ),
           _tile(
             context,
+            keyId: 'domino',
             emoji: '🎲',
             name: 'دومينو',
             sub: 'ضد البوت — 7 قطع لكل واحد',
@@ -59,7 +97,7 @@ class GamesScreen extends StatelessWidget {
           ),
           const SizedBox(height: 18),
           const Text(
-            'إكس أو أونلاين شغال دلوقتي جوه الغرفة. شطرنج ودومينو ولودو وسلم وتعبان لسه بتتفتح من الموقع، وهننقلهم للتطبيق واحد ورا التاني.',
+            'ألعاب أونلاين شغالة جوه الغرفة: إكس أو، شطرنج، دومينو، سلم وتعبان. لودو لسه من الموقع.',
             textAlign: TextAlign.center,
             style: TextStyle(color: kMuted, fontSize: 12, height: 1.5),
           ),
@@ -68,11 +106,13 @@ class GamesScreen extends StatelessWidget {
   }
 
   Widget _tile(BuildContext context,
-      {required String emoji,
+      {required String keyId,
+      required String emoji,
       required String name,
       required String sub,
       required WidgetBuilder builder}) {
     return Padding(
+      key: _keys.putIfAbsent(keyId, () => GlobalKey()),
       padding: const EdgeInsets.only(bottom: 10),
       child: Material(
         color: kCard,
