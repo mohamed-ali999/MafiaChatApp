@@ -28,6 +28,7 @@ import 'stories.dart';
 import 'voice.dart';
 import 'voice_notes.dart';
 import 'sounds.dart';
+import 'youtube.dart';
 import 'profile_edit.dart';
 import 'room_admin.dart';
 import 'wall.dart';
@@ -1922,7 +1923,23 @@ final GlobalKey _fieldKey = GlobalKey();
                 _sendVideo();
               },
             ),
-            ListTile(
+            RectLogger(
+              tag: 'ROOM_YOUTUBE_BTN',
+              child: ListTile(
+              key: const ValueKey('ROOM_YOUTUBE'),
+              leading: const Icon(Icons.play_circle_outline, color: kAccent),
+              title: const Text('يوتيوب', style: TextStyle(color: kText)),
+              subtitle: const Text('دوّر وشغّل جوه التطبيق',
+                  style: TextStyle(color: kMuted, fontSize: 11)),
+              onTap: () {
+                Navigator.pop(c);
+                showYoutubeSheet(context, roomName: widget.roomName);
+              },
+              ),
+            ),
+            RectLogger(
+              tag: 'ROOM_POLL_BTN',
+              child: ListTile(
               key: const ValueKey('ROOM_POLL'),
               leading: const Icon(Icons.bar_chart, color: kAccent),
               title: const Text('استفتاءات الغرفة', style: TextStyle(color: kText)),
@@ -1937,6 +1954,7 @@ final GlobalKey _fieldKey = GlobalKey();
                   ),
                 ));
               },
+              ),
             ),
           ],
         ),

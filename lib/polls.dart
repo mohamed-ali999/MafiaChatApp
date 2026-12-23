@@ -4,7 +4,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'main.dart'
-    show db, s, i, asMap, nowMs, kAccent, kCard, kCard2, kText, kMuted;
+    show db, s, i, asMap, nowMs, kAccent, kCard, kCard2, kText, kMuted, RectLogger;
 
 /// استطلاعات الغرفة — نفس شكل الموقع:
 /// polls/{room}/{pid} = {q, o:[...], ts, by, closed}
@@ -89,7 +89,9 @@ class PollCard extends StatelessWidget {
               for (var idx = 0; idx < opts.length; idx++)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 6),
-                  child: InkWell(
+                  child: RectLogger(
+                    tag: 'POLL_OPT$idx',
+                    child: InkWell(
                     onTap: closed ? null : () => _vote(idx, poll),
                     borderRadius: BorderRadius.circular(10),
                     child: Container(
@@ -122,6 +124,7 @@ class PollCard extends StatelessWidget {
                             ),
                         ],
                       ),
+                    ),
                     ),
                   ),
                 ),
