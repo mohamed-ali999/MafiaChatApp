@@ -270,12 +270,12 @@ Future<void> _postStory({
     'ts': ts,
     'expiresAt': ts + kStoryTtl,
     'type': type,
-    'text': text,
-    'bg': bg,
     'name': name,
   });
   if (img != null && img.isNotEmpty) {
     await db.ref('storyBody/$uid/$key').set({'img': img});
+  } else {
+    await db.ref('storyBody/$uid/$key').set({'text': text, 'bg': bg});
   }
 }
 
@@ -456,6 +456,8 @@ class StoryViewer extends StatefulWidget {
 class _StoryViewerState extends State<StoryViewer> {
   int _i = 0;
   String? _img;
+  String _bodyText = '';
+  int _bodyBg = 0;
   bool _loading = false;
   Timer? _timer;
   double _progress = 0;
@@ -499,7 +501,7 @@ class _StoryViewerState extends State<StoryViewer> {
     });
     if (!_mine) {
       try {
-        await db.ref('storyViews/${widget.uid}/${st.id}/${widget.myUid}').set(true);
+        await db.ref('storyViews/${widget.uid}/${st.id}/${widget.myUid}').set(1);
       } catch (_) {}
       widget.onSeen?.call('${widget.uid}/${st.id}');
     }
@@ -514,6 +516,17 @@ class _StoryViewerState extends State<StoryViewer> {
       } catch (_) {
         if (mounted) setState(() => _loading = false);
       }
+    } else {
+      try {
+        final snap = await db.ref('storyBody/${widget.uid}/${st.id}').get();
+        final body = asMap(snap.value);
+        if (!mounted) return;
+        setState(() {
+          _bodyText = s(body['text']);
+          final b = body['bg'];
+          _bodyBg = b is int ? b : int.tryParse(s(b)) ?? 0;
+        });
+      } catch (_) {}
     }
     if (mounted) _startTimer();
   }
@@ -546,7 +559,9 @@ class _StoryViewerState extends State<StoryViewer> {
   @override
   Widget build(BuildContext context) {
     final st = widget.stories[_i];
-    final bg = kStoryBgs[st.bg];
+    final int bgIndex = (_bodyBg >= 0 && _bodyBg < kStoryBgs.length) ? _bodyBg : st.bg;
+    final bg = kStoryBgs[bgIndex];
+    final String storyText = _bodyText.isNotEmpty ? _bodyText : st.text;
     final Uint8List? bytes = _img == null ? null : decodeDataUrl(_img!);
     return Scaffold(
       backgroundColor: Colors.black,
@@ -591,7 +606,7 @@ class _StoryViewerState extends State<StoryViewer> {
                 alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(horizontal: 28),
                 child: Text(
-                  st.text,
+                  storyText,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                       color: Colors.white,
