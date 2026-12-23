@@ -93,7 +93,7 @@ class _VoiceBarState extends State<VoiceBar> {
       setState(() {
         _mics = v;
         final mine = v.entries
-            .where((x) => s(x.value) == widget.me)
+            .where((x) => s(asMap(x.value)['uid']) == widget.me)
             .map((x) => int.tryParse(x.key))
             .whereType<int>()
             .toList();
@@ -162,7 +162,10 @@ class _VoiceBarState extends State<VoiceBar> {
       } else if (action == 'unmute') {
         await db.ref('voiceMute/${widget.roomId}/$uid').remove();
       } else if (action == 'drop') {
-        final seat = _mics.entries.where((x) => s(x.value) == uid).map((x) => x.key).toList();
+        final seat = _mics.entries
+          .where((x) => s(asMap(x.value)['uid']) == uid)
+          .map((x) => x.key)
+          .toList();
         for (final k in seat) {
           await db.ref('mics/${widget.roomId}/$k').remove();
         }
@@ -356,7 +359,11 @@ class _VoiceBarState extends State<VoiceBar> {
         throw 'timeout';
       });
       final ref = db.ref('mics/${widget.roomId}/$seat');
-      await ref.set(widget.me);
+      await ref.set(<String, dynamic>{
+        'uid': widget.me,
+        'name': widget.myName.isEmpty ? 'عضو' : widget.myName,
+        'ts': nowMs(),
+      });
       try {
         await ref.onDisconnect().remove();
       } catch (_) {}
@@ -434,7 +441,7 @@ class _VoiceBarState extends State<VoiceBar> {
                 scrollDirection: Axis.horizontal,
                 children: [
                   for (final n in seats)
-                    _seatChip(n, s(_mics['$n'])),
+                    _seatChip(n, s(asMap(_mics['$n'])['uid'])),
                 ],
               ),
             ),
