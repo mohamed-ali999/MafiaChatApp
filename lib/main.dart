@@ -9,7 +9,6 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
@@ -476,7 +475,7 @@ class _MafiaChatAppState extends State<MafiaChatApp> {
       ],
       theme: ThemeData(
         brightness: Brightness.light,
-        textTheme: GoogleFonts.cairoTextTheme(ThemeData.light().textTheme),
+        fontFamily: 'Cairo',
         scaffoldBackgroundColor: kBg,
         colorScheme: const ColorScheme.light(
           primary: kAccent,
@@ -839,15 +838,24 @@ class _HomeScreenState extends State<HomeScreen> {
         indicatorColor: Colors.white.withValues(alpha: 0.18),
         labelTextStyle: const WidgetStatePropertyAll(
             TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white)),
-        iconTheme: const IconThemeData(color: Colors.white),
         selectedIndex: _tab,
         onDestinationSelected: (v) => setState(() => _tab = v),
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.forum_outlined), label: 'الغرف'),
-          NavigationDestination(icon: Icon(Icons.people_outline), label: 'الأعضاء'),
-          NavigationDestination(icon: Icon(Icons.chat_bubble_outline), label: 'الخاص'),
-          NavigationDestination(icon: Icon(Icons.extension_outlined), label: 'الألعاب'),
-          NavigationDestination(icon: Icon(Icons.person_outline), label: 'ملفي'),
+          NavigationDestination(
+              icon: Icon(Icons.forum_outlined, color: Colors.white),
+              label: 'الغرف'),
+          NavigationDestination(
+              icon: Icon(Icons.people_outline, color: Colors.white),
+              label: 'الأعضاء'),
+          NavigationDestination(
+              icon: Icon(Icons.chat_bubble_outline, color: Colors.white),
+              label: 'الخاص'),
+          NavigationDestination(
+              icon: Icon(Icons.extension_outlined, color: Colors.white),
+              label: 'الألعاب'),
+          NavigationDestination(
+              icon: Icon(Icons.person_outline, color: Colors.white),
+              label: 'ملفي'),
         ],
       ),
       ),
