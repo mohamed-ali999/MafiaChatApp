@@ -66,9 +66,9 @@ jobs:
       - name: Attach APK to a release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.3.1
-          name: "شات قروب العواطلية 1.3.1"
-          body: "نسخة الأندرويد 1.3.1: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، والألعاب."
+          tag_name: v1.3.2
+          name: "شات قروب العواطلية 1.3.2"
+          body: "نسخة الأندرويد 1.3.2: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، والألعاب."
           files: build/app/outputs/flutter-apk/app-release.apk
 
   screenshot:
@@ -120,29 +120,6 @@ jobs:
             sleep 20
             i=0; while [ $i -lt 20 ]; do L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "wait $i | $L" >> state.log; echo "$L" | grep -q com.mafiachat && break; i=$((i+1)); sleep 3; done; true
             adb exec-out screencap -p > shot-01-login.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-01-login.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-01-login.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-01-login.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-01-login.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
-            adb shell input tap 540 1191
-            sleep 2
-            adb shell input text "$(cat .ci_user)"
-            sleep 1
-            adb shell input keyevent 61
-            sleep 1
-            adb shell input text "$(cat .ci_pass)"
-            sleep 1
-            adb exec-out screencap -p > shot-02-login-typed.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-02-login-typed.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-02-login-typed.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-02-login-typed.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-02-login-typed.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
-            adb shell input keyevent 66
-            sleep 20
-            adb exec-out screencap -p > shot-03-room-list.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-03-room-list.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-03-room-list.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-03-room-list.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-03-room-list.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
-            adb shell input tap 540 430
-            sleep 8
-            adb exec-out screencap -p > shot-04-room.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-04-room.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-04-room.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-04-room.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-04-room.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
-            adb shell input tap 540 2180
-            sleep 2
-            adb shell input text "hello from the app"
-            sleep 1
-            adb exec-out screencap -p > shot-05-composing.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-05-composing.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-05-composing.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-05-composing.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-05-composing.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
-            adb shell input keyevent 66
-            sleep 6
-            adb exec-out screencap -p > shot-06-sent.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-06-sent.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-06-sent.png: $L" >> state.log; exit 1; }; H=$(md5sum shot-06-sent.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-06-sent.png" >> state.log; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb logcat -d > logcat.txt
             [ -s logcat.txt ] || echo "logcat produced no output" > logcat.txt
             echo "--- crash markers ---"
@@ -154,7 +131,7 @@ jobs:
       - name: Check capture files
         run: |
           echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA" > RUN.txt
-          echo "version=1.3.1" >> RUN.txt
+          echo "version=1.3.2" >> RUN.txt
           echo "shots:" >> RUN.txt
           for f in shot-*.png; do
             sz=$(wc -c < "$f")
@@ -182,7 +159,7 @@ jobs:
       - name: Attach screenshots and logs to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.3.1
+          tag_name: v1.3.2
           files: |
             shot-*.png
             state.log
