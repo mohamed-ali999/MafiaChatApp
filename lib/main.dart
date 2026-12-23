@@ -24,7 +24,7 @@ import 'voice.dart';
 // Firebase — نفس مشروع الشات (mafiachat99)
 // ---------------------------------------------------------------------------
 
-const String kAppVersion = '1.3.1';
+const String kAppVersion = '1.3.2';
 
 const String kDbUrl = 'https://mafiachat99-default-rtdb.firebaseio.com';
 
@@ -91,6 +91,20 @@ Color roleColor(String? role) {
 }
 
 String roleLabel(String? role) => kRoleAr[role ?? ''] ?? 'عضو';
+
+const List<String> kAvatarColors = [
+  '#8b5cf6', '#22d3ee', '#f59e0b', '#34d399',
+  '#f472b6', '#60a5fa', '#fb7185', '#a3e635'
+];
+
+/// Same hash his site uses for a new member's avatar colour.
+String colorForSeed(String seed) {
+  var h = 0;
+  for (final c in seed.runes) {
+    h = (31 * h + c) % 997;
+  }
+  return kAvatarColors[h % kAvatarColors.length];
+}
 
 String initialOf(String name) {
   final t = name.trim();
@@ -621,15 +635,30 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final _user = TextEditingController();
   final _pass = TextEditingController();
+  final _regUser = TextEditingController();
+  final _regName = TextEditingController();
+  final _regPass = TextEditingController();
+  final _regPass2 = TextEditingController();
+  final _guestName = TextEditingController();
   bool _busy = false;
   bool _show = false;
   String _err = '';
+  int _tab = 0; // 0 دخول · 1 حساب جديد · 2 دخول سريع
 
   @override
   void dispose() {
     _user.dispose();
     _pass.dispose();
+    _regUser.dispose();
+    _regName.dispose();
+    _regPass.dispose();
+    _regPass2.dispose();
+    _guestName.dispose();
     super.dispose();
+  }
+
+  void _fail(Object e) {
+    if (mounted) setState(() => _err = friendlyAuth(e));
   }
 
   Future<void> _login() async {
@@ -661,20 +690,224 @@ class _LoginScreenState extends State<LoginScreen> {
       Object? lastErr;
       for (final u in cands) {
         try {
-          await FirebaseAuth.instance
-              .signInWithEmailAndPassword(email: usernameToEmail(u), password: pwd);
+          await FirebaseAuth.instance.signInWithEmailAndPassword(
+              email: usernameToEmail(u), password: pwd);
           return;
         } on FirebaseAuthException catch (e) {
           lastErr = e;
-          if (e.code == 'too-many-requests' || e.code == 'network-request-failed') break;
+          if (e.code == 'too-many-requests' ||
+              e.code == 'network-request-failed') {
+            break;
+          }
         }
       }
       throw lastErr ?? 'مش قادر أدخل';
     } catch (e) {
-      if (mounted) setState(() => _err = friendlyAuth(e));
+      _fail(e);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  /// Same steps his site takes on «حساب جديد»: check the username, create the
+  /// auth user, write the profile, then reserve the username.
+  Future<void> _register() async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _err = '';
+    });
+    var created = false;
+    try {
+      final u = _regUser.text.trim().toLowerCase();
+      final nm = _regName.text.trim().isEmpty ? u : _regName.text.trim();
+      final p1 = _regPass.text;
+      final p2 = _regPass2.text;
+      if (!RegExp(r'^[a-z0-9_]{3,20}$').hasMatch(u)) {
+        throw 'اسم المستخدم لازم حروف إنجليزي صغيرة/أرقام/_ من 3 لـ 20 حرف';
+      }
+      if (p1.length < 6) throw 'الباسورد 6 حروف على الأقل';
+      if (p1 != p2) throw 'الباسوردين مش زي بعض';
+      final taken = await db.ref('usernames/$u').get();
+      if (taken.exists) throw 'اسم المستخدم ده محجوز، جرّب اسم تاني';
+      final cred = await FirebaseAuth.instance
+          .createUserWithEmailAndPassword(email: usernameToEmail(u), password: p1);
+      created = true;
+      final uid = cred.user!.uid;
+      final prof = <String, dynamic>{
+        'uid': uid,
+        'username': u,
+        'name': nm,
+        'role': 'member',
+        'color': colorForSeed(u),
+        'country': '',
+        'createdAt': nowMs(),
+        'lastSeen': nowMs(),
+        'coins': 500,
+        'gold': 0,
+        'msgCount': 0,
+        'bio': '',
+        'avatar': '',
+      };
+      try {
+        await db.ref('users/$uid').set(prof);
+      } catch (_) {
+        await db.ref('users/$uid').update(
+            {'username': u, 'name': nm, 'role': 'member'});
+      }
+      try {
+        await db.ref('usernames/$u').set(uid);
+      } catch (_) {}
+      created = false;
+    } catch (e) {
+      if (created) {
+        try {
+          await FirebaseAuth.instance.signOut();
+        } catch (_) {}
+      }
+      _fail(e);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// «دخول سريع» — anonymous account with a display name, like his site.
+  Future<void> _guest() async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _err = '';
+    });
+    try {
+      var nm = _guestName.text.trim();
+      if (nm.isEmpty) nm = 'زائر';
+      if (nm.length < 2) throw 'اكتب اسم من حرفين على الأقل';
+      final cred = await FirebaseAuth.instance.signInAnonymously();
+      final uid = cred.user!.uid;
+      final tail = uid.length > 6 ? uid.substring(uid.length - 6) : uid;
+      final uname = 'guest_${tail.toLowerCase()}';
+      final prof = <String, dynamic>{
+        'uid': uid,
+        'username': uname,
+        'name': nm,
+        'role': 'guest',
+        'color': colorForSeed(uname),
+        'country': '',
+        'createdAt': nowMs(),
+        'lastSeen': nowMs(),
+        'coins': 0,
+        'gold': 0,
+        'msgCount': 0,
+        'bio': '',
+        'avatar': '',
+      };
+      try {
+        await db.ref('users/$uid').set(prof);
+      } catch (_) {
+        await db.ref('users/$uid').update(
+            {'username': uname, 'name': nm, 'role': 'guest'});
+      }
+    } catch (e) {
+      _fail(e);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Widget _tabs() {
+    const labels = ['دخول', 'حساب جديد', 'دخول سريع'];
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: kCard2,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: List.generate(labels.length, (i) {
+          final on = _tab == i;
+          return Expanded(
+            child: GestureDetector(
+              onTap: () => setState(() {
+                _tab = i;
+                _err = '';
+              }),
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 9),
+                decoration: BoxDecoration(
+                  gradient: on
+                      ? const LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [kAccent2, kAccent])
+                      : null,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(labels[i],
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        color: on ? Colors.white : kMuted,
+                        fontSize: 12.5,
+                        fontWeight: on ? FontWeight.bold : FontWeight.w600)),
+              ),
+            ),
+          );
+        }),
+      ),
+    );
+  }
+
+  Widget _field(TextEditingController c, String hint,
+      {bool pass = false, bool eye = false}) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: TextField(
+        controller: c,
+        obscureText: pass ? !_show : false,
+        style: const TextStyle(color: kText, fontSize: 14),
+        decoration: InputDecoration(
+          hintText: hint,
+          hintStyle: const TextStyle(color: kMuted, fontSize: 13),
+          filled: true,
+          fillColor: kCard2,
+          isDense: true,
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+          border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide.none),
+          suffixIcon: eye
+              ? IconButton(
+                  icon: Icon(_show ? Icons.visibility_off : Icons.visibility,
+                      size: 20, color: kMuted),
+                  onPressed: () => setState(() => _show = !_show),
+                )
+              : null,
+        ),
+      ),
+    );
+  }
+
+  Widget _go(String label, VoidCallback onTap) {
+    return SizedBox(
+      width: double.infinity,
+      height: 50,
+      child: FilledButton(
+        onPressed: _busy ? null : onTap,
+        style: FilledButton.styleFrom(
+          backgroundColor: kAccent,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        ),
+        child: _busy
+            ? const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(
+                    strokeWidth: 2, color: Colors.white))
+            : Text(label,
+                style:
+                    const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+      ),
+    );
   }
 
   @override
@@ -682,83 +915,77 @@ class _LoginScreenState extends State<LoginScreen> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: kLightBars,
       child: Scaffold(
-      backgroundColor: kAuthBg,
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text('🦅', style: TextStyle(fontSize: 56)),
-                const SizedBox(height: 8),
-                const Text('شات قروب العواطلية',
-                    style: TextStyle(color: kText, fontSize: 22, fontWeight: FontWeight.bold)),
-                const SizedBox(height: 4),
-                const Text('ادخل بنفس حسابك اللي على الموقع',
-                    style: TextStyle(color: kMuted, fontSize: 13)),
-                const SizedBox(height: 28),
-                TextField(
-                  controller: _user,
-                  textDirection: TextDirection.ltr,
-                  textAlign: TextAlign.right,
-                  textInputAction: TextInputAction.next,
-                  onSubmitted: (_) => FocusScope.of(context).nextFocus(),
-                  style: const TextStyle(color: kText),
-                  decoration: const InputDecoration(
-                    hintText: 'اسم المستخدم',
-                    prefixIcon: Icon(Icons.person_outline, color: kMuted),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: _pass,
-                  obscureText: !_show,
-                  style: const TextStyle(color: kText),
-                  onSubmitted: (_) => _login(),
-                  decoration: InputDecoration(
-                    hintText: 'كلمة السر',
-                    prefixIcon: const Icon(Icons.lock_outline, color: kMuted),
-                    suffixIcon: IconButton(
-                      icon: Icon(_show ? Icons.visibility_off : Icons.visibility, color: kMuted),
-                      onPressed: () => setState(() => _show = !_show),
+        backgroundColor: kAuthBg,
+        body: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('🦅', style: TextStyle(fontSize: 50)),
+                  const SizedBox(height: 6),
+                  const Text('شات قروب العواطلية',
+                      style: TextStyle(
+                          color: kText,
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 4),
+                  const Text('ادخل بنفس حسابك اللي على الموقع',
+                      style: TextStyle(color: kMuted, fontSize: 13)),
+                  const SizedBox(height: 16),
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: kCard,
+                      borderRadius: BorderRadius.circular(18),
+                      boxShadow: [
+                        BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.06),
+                            blurRadius: 18,
+                            offset: const Offset(0, 6))
+                      ],
+                    ),
+                    child: Column(
+                      children: [
+                        _tabs(),
+                        const SizedBox(height: 14),
+                        if (_tab == 0) ...[
+                          _field(_user, 'اسم المستخدم'),
+                          _field(_pass, 'كلمة السر', pass: true, eye: true),
+                          const SizedBox(height: 4),
+                          _go('دخول', _login),
+                        ] else if (_tab == 1) ...[
+                          _field(_regUser, 'اسم المستخدم (إنجليزي)'),
+                          _field(_regName, 'الاسم الظاهر'),
+                          _field(_regPass, 'كلمة السر', pass: true, eye: true),
+                          _field(_regPass2, 'كلمة السر تاني', pass: true),
+                          const SizedBox(height: 4),
+                          _go('اعمل حساب', _register),
+                        ] else ...[
+                          _field(_guestName, 'اسمك في الشات (اختياري)'),
+                          const SizedBox(height: 4),
+                          _go('ادخل كزائر', _guest),
+                        ],
+                        if (_err.isNotEmpty) ...[
+                          const SizedBox(height: 10),
+                          Text(_err,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                  color: Color(0xFFDC2626), fontSize: 12.5)),
+                        ],
+                      ],
                     ),
                   ),
-                ),
-                if (_err.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  Text(_err,
+                  const SizedBox(height: 14),
+                  const Text('الحساب اللي على الموقع بيفتح هنا بنفس الاسم والباسورد.',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: Color(0xFFF87171), fontSize: 13)),
+                      style: TextStyle(color: kMuted, fontSize: 12)),
                 ],
-                const SizedBox(height: 18),
-                SizedBox(
-                  width: double.infinity,
-                  height: 52,
-                  child: FilledButton(
-                    onPressed: _busy ? null : _login,
-                    style: FilledButton.styleFrom(
-                      backgroundColor: kAccent,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14)),
-                    ),
-                    child: _busy
-                        ? const SizedBox(
-                            width: 22,
-                            height: 22,
-                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                        : const Text('دخول', style: TextStyle(fontSize: 16)),
-                  ),
-                ),
-                const SizedBox(height: 18),
-                const Text('مفيش حساب؟ سجّل من الموقع الأول بنفس اسم المستخدم.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: kMuted, fontSize: 12)),
-              ],
+              ),
             ),
           ),
         ),
-      ),
       ),
     );
   }
