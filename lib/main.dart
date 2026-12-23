@@ -17,6 +17,8 @@ import 'package:video_player/video_player.dart';
 
 import 'games.dart';
 import 'gifts.dart';
+import 'levels.dart';
+import 'shop.dart';
 import 'sarih.dart';
 import 'online_games.dart';
 import 'stories.dart';
@@ -370,6 +372,43 @@ class _DisplayNameState extends State<DisplayName> {
       style: widget.style,
     );
   }
+}
+
+/// بيسجل مكان أي ويدجت في اللوج كل ٣ ثواني عشان الـharness يضرب عليه.
+class RectLogger extends StatefulWidget {
+  const RectLogger({super.key, required this.tag, required this.child});
+  final String tag;
+  final Widget child;
+
+  @override
+  State<RectLogger> createState() => _RectLoggerState();
+}
+
+class _RectLoggerState extends State<RectLogger> {
+  Timer? _t;
+
+  @override
+  void initState() {
+    super.initState();
+    _t = Timer.periodic(const Duration(seconds: 3), (_) {
+      if (!mounted) return;
+      final b = context.findRenderObject() as RenderBox?;
+      if (b == null || !b.hasSize || b.size.width < 5) return;
+      final o = b.localToGlobal(Offset.zero);
+      final dpr = MediaQuery.of(context).devicePixelRatio;
+      debugPrint('${widget.tag} x=${(o.dx * dpr).round()} y=${(o.dy * dpr).round()} '
+          'w=${(b.size.width * dpr).round()} h=${(b.size.height * dpr).round()}');
+    });
+  }
+
+  @override
+  void dispose() {
+    _t?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 class Avatar extends StatefulWidget {
@@ -1564,6 +1603,15 @@ final GlobalKey _fieldKey = GlobalKey();
       };
       await db.ref('rooms/${widget.roomId}/messages').push().set(m);
       _input.clear();
+      // خبرة الرسالة زي الموقع (+3) وعدّاد الرسايل
+      try {
+        final xpRef = db.ref('users/${widget.uid}/xp');
+        final xpSnap = await xpRef.get();
+        await xpRef.set(i(xpSnap.value) + xpMsg);
+        final mcRef = db.ref('users/${widget.uid}/msgCount');
+        final mcSnap = await mcRef.get();
+        await mcRef.set(i(mcSnap.value) + 1);
+      } catch (_) {}
     } catch (e) {
       if (mounted) _snack(context, 'الرسالة مبعتتش: ${friendlyAuth(e)}');
     } finally {
@@ -2128,7 +2176,7 @@ class _Bubble extends StatelessWidget {
           ),
       ],
     );
-    final av = Avatar(
+    final av = FrameAvatar(
         uid: s(m['uid']), name: s(m['name']), role: s(m['role']), size: 30);
     return Container(
       decoration: mentioned
@@ -2229,8 +2277,10 @@ class _MembersTabState extends State<MembersTab> {
                 itemBuilder: (context, idx) {
                   final u = rows[idx].key;
                   final name = rows[idx].value;
-                  return ListTile(
-                    leading: Avatar(uid: u, name: name, size: 40),
+                  return RectLogger(
+                    tag: 'MEMBER_ROW$idx',
+                    child: ListTile(
+                    leading: FrameAvatar(uid: u, name: name, size: 40),
                     title: DisplayName(
                         uid: u,
                         fallback: name,
@@ -2245,6 +2295,7 @@ class _MembersTabState extends State<MembersTab> {
                           me: widget.me,
                           myName: widget.myName),
                     )),
+                    ),
                   );
                 },
               );
@@ -2297,7 +2348,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
       'verified',
       'title',
       'createdAt',
-      'profLock'
+      'profLock',
+      'xp',
+      'frame',
+      'gold'
     ];
     final out = <String, dynamic>{};
     await Future.wait(keys.map((k) async {
@@ -2331,6 +2385,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           final cover = _img(u['cover']);
           final verified = u['verified'] == true;
           final created = i(u['createdAt']);
+          debugPrint('PROF_NAME $name');
           return ListView(
             padding: EdgeInsets.zero,
             children: [
@@ -2355,7 +2410,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 offset: const Offset(0, -40),
                 child: Column(
                   children: [
-                    Avatar(
+                    FrameAvatar(
                         uid: widget.uid, name: name, role: role, size: 88, radius: 44),
                     const SizedBox(height: 10),
                     Row(
@@ -2393,18 +2448,47 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               fontSize: 12,
                               fontWeight: FontWeight.bold)),
                     ),
-                    if (widget.me.isNotEmpty && widget.uid != widget.me)
+                    const SizedBox(height: 10),
+                    _LevelChip(xp: i(u['xp'])),
+                    if (widget.me.isNotEmpty && widget.uid == widget.me)
                       Padding(
                         padding: const EdgeInsets.only(top: 12),
                         child: OutlinedButton.icon(
+                          icon: const Icon(Icons.storefront_outlined,
+                              size: 16, color: kText),
+                          label: const Text('المتجر',
+                              style: TextStyle(color: kText, fontSize: 13)),
+                          onPressed: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => ShopScreen(
+                                me: widget.me,
+                                myName: widget.myName,
+                                myRole: s(u['role']).isEmpty ? 'member' : s(u['role']),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    if (widget.me.isNotEmpty && widget.uid != widget.me)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: RectLogger(
+                          tag: 'PROF_GIFT_BTN',
+                          child: OutlinedButton.icon(
                           icon: const Text('🎁', style: TextStyle(fontSize: 16)),
                           label: const Text('ابعت هدية'),
                           onPressed: () async {
                             var bal = 0;
+                            var gld = 0;
                             try {
                               final snap =
                                   await db.ref('users/${widget.me}/coins').get();
                               bal = i(snap.value);
+                            } catch (_) {}
+                            try {
+                              final snap =
+                                  await db.ref('users/${widget.me}/gold').get();
+                              gld = i(snap.value);
                             } catch (_) {}
                             if (!context.mounted) return;
                             showModalBottomSheet(
@@ -2418,9 +2502,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 toName: name,
                                 roomId: widget.roomId,
                                 balance: bal,
+                                gold: gld,
                               ),
                             );
                           },
+                        ),
                         ),
                       ),
                     if (widget.me.isNotEmpty && widget.uid != widget.me)
@@ -2578,7 +2664,7 @@ class DmsTab extends StatelessWidget {
             final it = items[idx].value;
             final name = nameOf(other);
             return ListTile(
-              leading: Avatar(uid: other, name: name, size: 40),
+              leading: FrameAvatar(uid: other, name: name, size: 40),
               title: DisplayName(
                   uid: other,
                   fallback: name,
@@ -3142,6 +3228,7 @@ class MeTab extends StatefulWidget {
 
 class _MeTabState extends State<MeTab> {
   Timer? _t;
+  final GlobalKey _shopKey = GlobalKey();
 
   @override
   void initState() {
@@ -3154,6 +3241,12 @@ class _MeTabState extends State<MeTab> {
       final dpr = MediaQuery.of(context).devicePixelRatio;
       debugPrint('PROF_EDIT_BTN x=${(o.dx * dpr).round()} y=${(o.dy * dpr).round()} '
           'w=${(b.size.width * dpr).round()} h=${(b.size.height * dpr).round()}');
+      final sb = _shopKey.currentContext?.findRenderObject() as RenderBox?;
+      if (sb != null && sb.hasSize && sb.size.width > 5) {
+        final so = sb.localToGlobal(Offset.zero);
+        debugPrint('SHOP_ENTRY x=${(so.dx * dpr).round()} y=${(so.dy * dpr).round()} '
+            'w=${(sb.size.width * dpr).round()} h=${(sb.size.height * dpr).round()}');
+      }
     });
   }
 
@@ -3173,7 +3266,7 @@ class _MeTabState extends State<MeTab> {
       padding: const EdgeInsets.all(20),
       children: [
         Center(
-          child: Avatar(uid: uid, name: name, role: role, size: 80, radius: 40),
+          child: FrameAvatar(uid: uid, name: name, role: role, size: 80, radius: 40),
         ),
         const SizedBox(height: 10),
         Center(
@@ -3195,6 +3288,8 @@ class _MeTabState extends State<MeTab> {
                 style: const TextStyle(color: kMuted, fontSize: 12.5)),
           ),
         ],
+        const SizedBox(height: 8),
+        Center(child: _LevelChip(xp: i(prof['xp']))),
         const SizedBox(height: 14),
         Center(
           child: FilledButton.icon(
@@ -3222,6 +3317,16 @@ class _MeTabState extends State<MeTab> {
                 title: const Text('الذهب', style: TextStyle(color: kMuted, fontSize: 13)),
                 trailing: Text(compactNum('${i(prof['gold'])}'),
                     style: const TextStyle(color: kText, fontSize: 15)),
+              ),
+              ListTile(
+                key: _shopKey,
+                leading: const Icon(Icons.storefront_outlined, color: kMuted),
+                title: const Text('المتجر — إطارات',
+                    style: TextStyle(color: kMuted, fontSize: 13)),
+                trailing: const Icon(Icons.chevron_left, color: kMuted),
+                onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => ShopScreen(me: uid, myName: name, myRole: role),
+                )),
               ),
               ListTile(
                 leading: const Icon(Icons.forum_outlined, color: kMuted),
@@ -3457,6 +3562,56 @@ class PollsScreen extends StatelessWidget {
                 PollCard(roomId: roomId, pid: ids[idx], uid: uid),
           );
         },
+      ),
+    );
+  }
+}
+
+
+/// شريحة المستوى — نفس حساب الموقع (40*L*(L-1)) مع شريط تقدم.
+class _LevelChip extends StatelessWidget {
+  const _LevelChip({required this.xp});
+  final int xp;
+
+  @override
+  Widget build(BuildContext context) {
+    final li = levelInfo(xp);
+    return Container(
+      width: 230,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: kCard,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: kCard2),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text('المستوى ${li.lvl}',
+                  style: const TextStyle(
+                      color: kText, fontSize: 12.5, fontWeight: FontWeight.bold)),
+              const SizedBox(width: 6),
+              Text('· ${titleOfLevel(li.lvl)}',
+                  style: const TextStyle(color: kAccent, fontSize: 11.5)),
+            ],
+          ),
+          const SizedBox(height: 6),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(6),
+            child: LinearProgressIndicator(
+              value: li.pct / 100,
+              minHeight: 5,
+              backgroundColor: kCard2,
+              valueColor: const AlwaysStoppedAnimation<Color>(kAccent),
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text('${li.got} / ${li.need} XP · باقي ${li.remain} للمستوى ${li.lvl + 1}',
+              style: const TextStyle(color: kMuted, fontSize: 10)),
+        ],
       ),
     );
   }

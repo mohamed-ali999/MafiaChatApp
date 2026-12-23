@@ -51,4 +51,22 @@ const List<Map<String, dynamic>> kGifts = [
   {"key": "firecracker", "name": "بمبة", "emoji": "🧨", "cost": 240, "cat": "season"},
   {"key": "snowman", "name": "رجل تلج", "emoji": "⛄", "cost": 250, "cat": "season"},
   {"key": "lion", "name": "أسد", "emoji": "🦁", "cost": 300, "cat": "season"},
+  {"key": "ferrari", "name": "فيراري", "emoji": "🏎️", "cost": 100000, "cat": "lux", "goldOnly": true, "goldPrice": 1000},
+  {"key": "goldheart", "name": "قلب ذهب", "emoji": "💛", "cost": 250000, "cat": "lux", "goldOnly": true, "goldPrice": 2500},
+  {"key": "diamond", "name": "الماس", "emoji": "💎", "cost": 500000, "cat": "lux", "goldOnly": true, "goldPrice": 5000},
+  {"key": "treasure", "name": "كنز", "emoji": "🪙", "cost": 1000000, "cat": "lux", "goldOnly": true, "goldPrice": 10000},
+  {"key": "palace", "name": "قصر", "emoji": "🏰", "cost": 2500000, "cat": "lux", "goldOnly": true, "goldPrice": 25000},
+  {"key": "palestine", "name": "علم فلسطين", "emoji": "🇵🇸", "cost": 10000000, "cat": "lux", "goldOnly": true, "goldPrice": 100000},
 ];
+
+/// سعر الهدية بالذهب — نفس قاعدة الموقع: goldPrice لو موجودة، وإلا سعر النقاط ÷ 100.
+int goldOf(Map<String, dynamic> g) {
+  final gp = g['goldPrice'];
+  if (gp is num && gp > 0) return gp.floor();
+  final c = g['cost'];
+  final cost = c is num ? c.toInt() : 0;
+  final v = (cost / 100).ceil();
+  return v < 1 ? 1 : v;
+}
+
+bool goldOnly(Map<String, dynamic> g) => g['goldOnly'] == true;
