@@ -24,6 +24,7 @@ import 'voice.dart';
 import 'voice_notes.dart';
 import 'sounds.dart';
 import 'profile_edit.dart';
+import 'room_admin.dart';
 
 // ---------------------------------------------------------------------------
 // Firebase — نفس مشروع الشات (mafiachat99)
@@ -1013,8 +1014,11 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
+final GlobalKey _createRoomKey = GlobalKey();
+
 class _HomeScreenState extends State<HomeScreen> {
   int _tab = 0;
+  Timer? _rectT;
   Map<String, dynamic> _prof = <String, dynamic>{};
   Map<String, String> _uidName = <String, String>{}; // uid -> username
   final List<StreamSubscription> _subs = [];
@@ -1037,10 +1041,20 @@ class _HomeScreenState extends State<HomeScreen> {
       });
       if (mounted) setState(() => _uidName = inv);
     }, onError: (_) {}));
+    _rectT = Timer.periodic(const Duration(seconds: 3), (_) {
+      if (!mounted) return;
+      final b = _createRoomKey.currentContext?.findRenderObject() as RenderBox?;
+      if (b == null || !b.hasSize || b.size.width < 5) return;
+      final o = b.localToGlobal(Offset.zero);
+      final dpr = MediaQuery.of(context).devicePixelRatio;
+      debugPrint('HOME_CREATE x=${(o.dx * dpr).round()} y=${(o.dy * dpr).round()} '
+          'w=${(b.size.width * dpr).round()} h=${(b.size.height * dpr).round()}');
+    });
   }
 
   @override
   void dispose() {
+    _rectT?.cancel();
     for (final x in _subs) {
       x.cancel();
     }
@@ -1067,6 +1081,14 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: Text(titles[_tab]),
         actions: [
+          if (_tab == 0 && isStaff(myRole))
+            IconButton(
+              key: _createRoomKey,
+              tooltip: 'غرفة جديدة',
+              icon: const Icon(Icons.add),
+              onPressed: () =>
+                  showCreateRoomSheet(context, uid: uid, order: 0),
+            ),
           IconButton(
             tooltip: 'الإشعارات',
             icon: const Icon(Icons.notifications_none),
@@ -1177,14 +1199,21 @@ class RoomsTab extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
               child: InkWell(
                 borderRadius: BorderRadius.circular(16),
-                onTap: () {
+                onTap: () async {
                   if (locked) {
                     _snack(context, 'الغرفة دي لأعضاء VIP — من المتجر على الموقع.');
                     return;
                   }
                   if (hasPass) {
-                    _snack(context, 'الغرفة دي بباسورد — افتحها من الموقع.');
-                    return;
+                    final ok = await ensureRoomUnlocked(
+                      context,
+                      roomId: id,
+                      roomName: s(r['name']).isEmpty ? id : s(r['name']),
+                      passHash: s(r['passHash']),
+                      isStaff: isStaff(s(prof['role'])),
+                    );
+                    if (!ok) return;
+                    if (!context.mounted) return;
                   }
                   Navigator.of(context).push(MaterialPageRoute(
                     builder: (_) => RoomScreen(
@@ -1445,6 +1474,7 @@ final GlobalKey _fieldKey = GlobalKey();
         'ROOM_AT': _atBtnKey,
         'ROOM_SEND': _sendBtnKey,
         'ROOM_FIELD': _fieldKey,
+        'ROOM_SETTINGS': RoomSettingsButton.rectKey,
         'ROOM_ATTACH': _attachBtnKey
       }.entries) {
         final b = e.value.currentContext?.findRenderObject() as RenderBox?;
@@ -1777,6 +1807,15 @@ final GlobalKey _fieldKey = GlobalKey();
       appBar: AppBar(
         title: Text(widget.roomName),
         actions: [
+          if (isStaff(s(widget.prof['role'])))
+            LiveMap(
+              query: () => db.ref('rooms/${widget.roomId}'),
+              builder: (context, data, err, retry) {
+                final room = asMap(data);
+                if (room.isEmpty) return const SizedBox.shrink();
+                return RoomSettingsButton(roomId: widget.roomId, room: room);
+              },
+            ),
           IconButton(
             tooltip: 'ألعاب الغرفة',
             icon: const Icon(Icons.sports_esports, color: Colors.white),
