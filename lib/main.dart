@@ -1408,6 +1408,7 @@ class _RoomScreenState extends State<RoomScreen> {
   final GlobalKey _atBtnKey = GlobalKey();
   Timer? _rectTimer;
   final Set<String> _mentioned = <String>{};
+  int _lastCount = 0;
   final GlobalKey _mentionRowKey = GlobalKey();
   final GlobalKey _sendBtnKey = GlobalKey();
   final GlobalKey _wallBtnKey = GlobalKey();
@@ -1783,7 +1784,12 @@ class _RoomScreenState extends State<RoomScreen> {
                           style: TextStyle(color: kMuted)));
                 }
                 WidgetsBinding.instance.addPostFrameCallback((_) {
-                  if (mounted) _checkMentions(data);
+                  if (!mounted) return;
+                  _checkMentions(data);
+                  if (_scroll.hasClients && keys.length != _lastCount) {
+                    _lastCount = keys.length;
+                    _scroll.jumpTo(_scroll.position.maxScrollExtent);
+                  }
                 });
                 return ListView.builder(
                   controller: _scroll,
