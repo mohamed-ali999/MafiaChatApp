@@ -7,6 +7,9 @@ import 'package:flutter/material.dart';
 import 'main.dart'
     show asMap, db, kAccent, kCard, kCard2, kLine, kMuted, kText, nowMs, s;
 
+/// آخر غرفة فتحها العضو — بندخل منها على الألعاب من تاب الألعاب.
+String onlineGamesRoom = '';
+
 /// الألعاب الأونلاين في الغرفة — نفس شكل بيانات الموقع:
 /// games/{gid} = {type, room, host, ts, status, max, seats{0,1}, players{uid:{name,seat}}, st, winner}
 class OnlineGamesPanel extends StatefulWidget {
@@ -42,7 +45,7 @@ class _OnlineGamesPanelState extends State<OnlineGamesPanel> {
       all.forEach((gid, v) {
         final g = asMap(v);
         if (g.isEmpty) return;
-        if (s(g['room']) != widget.roomId) return;
+        if (widget.roomId.isNotEmpty && s(g['room']) != widget.roomId) return;
         final status = s(g['status']);
         if (status == 'done' || status == 'canceled') return;
         list.add(MapEntry(gid, g));
@@ -71,12 +74,28 @@ class _OnlineGamesPanelState extends State<OnlineGamesPanel> {
     if (_busy) return;
     setState(() => _busy = true);
     try {
+      var room = widget.roomId;
+      if (room.isEmpty) {
+        final snap = await db.ref('rooms').get();
+        final rooms = asMap(snap.value).entries
+            .map((e) => MapEntry(e.key, asMap(e.value)))
+            .where((e) => e.value.isNotEmpty)
+            .toList();
+        rooms.sort((a, b) {
+          final oa = int.tryParse(s(a.value['order'])) ?? 99;
+          final ob = int.tryParse(s(b.value['order'])) ?? 99;
+          if (oa != ob) return oa.compareTo(ob);
+          return s(a.value['name']).compareTo(s(b.value['name']));
+        });
+        if (rooms.isEmpty) throw 'مفيش غرف';
+        room = rooms.first.key;
+      }
       final gid = db.ref('games').push().key;
       if (gid == null) throw 'مش قادر أعمل لعبة';
       await db.ref('games/$gid').set({
         'type': 'xo',
         'k': 'xo',
-        'room': widget.roomId,
+        'room': room,
         'host': widget.uid,
         'ts': nowMs(),
         'status': 'waiting',
@@ -146,7 +165,10 @@ class _OnlineGamesPanelState extends State<OnlineGamesPanel> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: kCard,
-      appBar: AppBar(title: Text('ألعاب ${widget.roomName}')),
+      appBar: AppBar(
+          title: Text(widget.roomName.isEmpty
+              ? 'ألعاب أونلاين'
+              : 'ألعاب ${widget.roomName}')),
       body: Column(
         children: [
           Padding(
