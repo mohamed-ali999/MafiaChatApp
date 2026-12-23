@@ -105,7 +105,7 @@ jobs:
           profile: pixel_5
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim
-          pre-emulator-launch-script: ./tool/audio_input.sh
+          pre-emulator-launch-script: sh ./tool/audio_input.sh
           script: |
             set +e
             rm -f state.log logcat.txt
