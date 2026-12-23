@@ -1437,8 +1437,7 @@ class _RoomScreenState extends State<RoomScreen> {
   bool _sending = false;
   String? _sid;
   Timer? _presTimer;
-  final GlobalKey _atBtnKey = GlobalKey();
-  Timer? _rectTimer;
+    Timer? _rectTimer;
   final Set<String> _mentioned = <String>{};
   final Map<String, GlobalKey> _nameKeys = <String, GlobalKey>{};
   final Map<String, bool> _mineByKey = <String, bool>{};
@@ -1471,7 +1470,6 @@ final GlobalKey _fieldKey = GlobalKey();
             'w=${(b.size.width * dpr).round()} h=${(b.size.height * dpr).round()}');
       }
       for (final e in {
-        'ROOM_AT': _atBtnKey,
         'ROOM_SEND': _sendBtnKey,
         'ROOM_FIELD': _fieldKey,
         'ROOM_SETTINGS': RoomSettingsButton.rectKey,
@@ -1923,12 +1921,6 @@ final GlobalKey _fieldKey = GlobalKey();
                     onPressed: _sending ? null : _showAttach,
                     icon: const Icon(Icons.attach_file, color: kMuted),
                     tooltip: 'ابعت مرفق',
-                  ),
-                  IconButton(
-                    key: _atBtnKey,
-                    onPressed: _sending ? null : _pickMention,
-                    icon: const Icon(Icons.alternate_email, color: kMuted),
-                    tooltip: 'منشن',
                   ),
                   Expanded(
                     child: TextField(

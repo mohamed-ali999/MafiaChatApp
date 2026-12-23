@@ -89,6 +89,7 @@ class _VoiceBarState extends State<VoiceBar> {
     });
     _micSub = db.ref('mics/${widget.roomId}').onValue.listen((e) {
       final v = asMap(e.snapshot.value);
+      debugPrint('MIC_MICS n=${v.length} keys=${v.keys.join(",")}');
       if (!mounted) return;
       setState(() {
         _mics = v;
@@ -100,7 +101,9 @@ class _VoiceBarState extends State<VoiceBar> {
         _mySeat = mine.isEmpty ? null : mine.first;
       });
       _syncPeers();
-    }, onError: (_) {});
+    }, onError: (Object err) {
+      debugPrint('MIC_MICS_ERR $err');
+    });
   }
 
   void _logRects() {
@@ -428,42 +431,74 @@ class _VoiceBarState extends State<VoiceBar> {
     debugPrint('MIC_MUTE on=${on ? 1 : 0} seat=${_mySeat ?? 0}');
   }
 
+  Widget _ctl({Key? key, required IconData icon, required Color color, VoidCallback? onTap, String? tip}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: Material(
+        color: kCard2,
+        shape: const CircleBorder(),
+        child: InkWell(
+          key: key,
+          customBorder: const CircleBorder(),
+          onTap: onTap,
+          child: Tooltip(
+            message: tip ?? '',
+            child: SizedBox(
+              width: 30,
+              height: 30,
+              child: Icon(icon, size: 16, color: color),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final seats = List.generate(_seats, (k) => k + 1);
+    // نفس ترتيب وشكل بار المايك في الموقع: كراسي في صف أفقي، كل كرسي دايرة
+    // 54 والصورة الرمزية جواها والاسم تحتها ورقم الكرسي تحته، وتحتها شريط أزرار صغير.
     return Container(
       color: kCard,
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-      child: Row(
+      padding: const EdgeInsets.only(top: 6, bottom: 4),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.mic, size: 16, color: kMuted),
-          const SizedBox(width: 6),
-          Expanded(
-            child: SizedBox(
-              height: 40,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                children: [
-                  for (final n in seats)
-                    _seatChip(n, s(asMap(_mics['$n'])['uid'])),
-                ],
-              ),
+          SizedBox(
+            height: 94,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              children: [
+                for (final n in seats)
+                  _seatChip(
+                      n,
+                      s(asMap(_mics['$n'])['uid']).isNotEmpty
+                          ? s(asMap(_mics['$n'])['uid'])
+                          : (n == _mySeat ? widget.me : '')),
+              ],
             ),
           ),
-          if (_staffMuted)
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 4),
-              child: Text('مكتّم من الإدارة',
-                  style: TextStyle(color: Color(0xFFF87171), fontSize: 10.5)),
-            ),
-          if (_mySeat != null)
-            IconButton(
-              key: _micBtnKey,
-              onPressed: _toggleMute,
-              icon: Icon(_muted ? Icons.mic_off : Icons.mic,
-                  color: _muted ? const Color(0xFFF87171) : kAccent),
-              tooltip: _muted ? 'شغّل المايك' : 'اكتم',
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (_mySeat != null)
+                _ctl(
+                  key: _micBtnKey,
+                  icon: _muted ? Icons.mic_off : Icons.mic,
+                  color: _muted ? const Color(0xFFFF6B6B) : kAccent,
+                  onTap: _toggleMute,
+                  tip: _muted ? 'شغّل المايك' : 'اكتم',
+                ),
+              if (_staffMuted)
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 6),
+                  child: Text('مكتّم من الإدارة',
+                      style: TextStyle(color: Color(0xFFF87171), fontSize: 10.5)),
+                ),
+            ],
+          ),
         ],
       ),
     );
@@ -472,11 +507,12 @@ class _VoiceBarState extends State<VoiceBar> {
   Widget _seatChip(int seat, String uid) {
     final mine = uid == widget.me;
     final empty = uid.isEmpty;
+    final label = empty ? '' : (mine ? 'إنت' : '');
     return Padding(
-      padding: const EdgeInsetsDirectional.only(end: 6),
+      padding: const EdgeInsetsDirectional.only(end: 10),
       child: InkWell(
         key: _seatKeys.putIfAbsent(seat, () => GlobalKey()),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(10),
         onTap: _busy
             ? null
             : () {
@@ -490,40 +526,69 @@ class _VoiceBarState extends State<VoiceBar> {
                 }
               },
         onLongPress: () => _seatMenu(seat, uid),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-          decoration: BoxDecoration(
-            color: empty ? kCard2 : (mine ? kAccent : kCard2),
-            borderRadius: BorderRadius.circular(20),
-            border: mine ? Border.all(color: Colors.white24) : null,
-          ),
-          child: Row(
+        child: SizedBox(
+          width: 62,
+          child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (empty)
-                const Padding(
-                  padding: EdgeInsets.all(4),
-                  child: Icon(Icons.add, size: 16, color: kMuted),
-                )
-              else
-                Avatar(uid: uid, name: uid, size: 26),
-              const SizedBox(width: 5),
-              if (!empty)
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 78),
-                  child: DisplayName(
-                    uid: uid,
-                    fallback: uid,
-                    maxLines: 1,
-                    style: TextStyle(
-                        color: mine ? Colors.white : kText, fontSize: 11.5),
+              Container(
+                width: 54,
+                height: 54,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: empty ? const Color(0xFF241B3D) : null,
+                  gradient: empty
+                      ? null
+                      : const LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [Color(0xFF8B5CF6), Color(0xFF6D28D9)],
+                        ),
+                  border: Border.all(
+                    color: empty ? const Color(0xFF3A2F52) : const Color(0xFF7C3AED),
+                    width: 2,
                   ),
+                  boxShadow: empty
+                      ? null
+                      : const [
+                          BoxShadow(
+                              color: Color(0x476D28D9),
+                              blurRadius: 16,
+                              offset: Offset(0, 6)),
+                        ],
                 ),
-              if (mine)
-                Icon(_muted ? Icons.mic_off : Icons.mic,
-                    size: 14,
-                    color: _muted ? const Color(0xFFFFD1D1) : Colors.white),
-              const SizedBox(width: 2),
+                child: empty
+                    ? const Icon(Icons.mic, size: 24, color: Color(0xFFC4B5FD))
+                    : ClipOval(
+                        child: Avatar(uid: uid, name: uid, size: 50),
+                      ),
+              ),
+              const SizedBox(height: 3),
+              if (!empty)
+                SizedBox(
+                  height: 13,
+                  child: label.isNotEmpty
+                      ? Text(label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                              color: kText,
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w700))
+                      : DisplayName(
+                          uid: uid,
+                          fallback: uid,
+                          maxLines: 1,
+                          style: const TextStyle(
+                              color: kText,
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w700),
+                        ),
+                ),
+              const SizedBox(height: 1),
+              Text('$seat',
+                  style: const TextStyle(
+                      color: kMuted, fontSize: 9.5, fontWeight: FontWeight.w800)),
             ],
           ),
         ),
