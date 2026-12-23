@@ -5,6 +5,7 @@ import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 
 import 'chess.dart';
+import 'domino.dart';
 
 import 'main.dart'
     show asMap, db, kAccent, kCard, kCard2, kLine, kMuted, kText, nowMs, s;
@@ -115,7 +116,13 @@ class _OnlineGamesPanelState extends State<OnlineGamesPanel> {
                 uid: widget.uid,
                 myName: widget.myName,
               )
-            : XoGameScreen(
+            : type == 'domino'
+                ? DominoGameScreen(
+                    gid: gid,
+                    uid: widget.uid,
+                    myName: widget.myName,
+                  )
+                : XoGameScreen(
                 gid: gid,
                 uid: widget.uid,
                 myName: widget.myName,
@@ -194,13 +201,13 @@ class _OnlineGamesPanelState extends State<OnlineGamesPanel> {
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12)),
                       ),
-                      icon: const Icon(Icons.add, size: 18),
-                      label: const Text('إكس أو جديدة',
+                      icon: const Icon(Icons.add, size: 16),
+                      label: const Text('إكس أو',
                           style: TextStyle(
-                              fontSize: 13, fontWeight: FontWeight.bold)),
+                              fontSize: 12.5, fontWeight: FontWeight.bold)),
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 6),
                   Expanded(
                     child: FilledButton.icon(
                       onPressed: _busy ? null : () => _create('chess'),
@@ -209,10 +216,25 @@ class _OnlineGamesPanelState extends State<OnlineGamesPanel> {
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12)),
                       ),
-                      icon: const Icon(Icons.add, size: 18),
-                      label: const Text('شطرنج جديدة',
+                      icon: const Icon(Icons.add, size: 16),
+                      label: const Text('شطرنج',
                           style: TextStyle(
-                              fontSize: 13, fontWeight: FontWeight.bold)),
+                              fontSize: 12.5, fontWeight: FontWeight.bold)),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: FilledButton.icon(
+                      onPressed: _busy ? null : () => _create('domino'),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: kAccent,
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12)),
+                      ),
+                      icon: const Icon(Icons.add, size: 16),
+                      label: const Text('دومينو',
+                          style: TextStyle(
+                              fontSize: 12.5, fontWeight: FontWeight.bold)),
                     ),
                   ),
                 ],
@@ -263,7 +285,13 @@ class _OnlineGamesPanelState extends State<OnlineGamesPanel> {
                                               uid: widget.uid,
                                               myName: widget.myName,
                                             )
-                                          : _OtherGame(type: _typeAr(type)),
+                                          : type == 'domino'
+                                              ? DominoGameScreen(
+                                                  gid: gid,
+                                                  uid: widget.uid,
+                                                  myName: widget.myName,
+                                                )
+                                              : _OtherGame(type: _typeAr(type)),
                                 ),
                               ),
                               child: Padding(
