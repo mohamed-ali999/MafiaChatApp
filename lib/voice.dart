@@ -467,18 +467,31 @@ class _VoiceBarState extends State<VoiceBar> {
         children: [
           SizedBox(
             height: 94,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              children: [
-                for (final n in seats)
-                  _seatChip(
-                      n,
-                      s(asMap(_mics['$n'])['uid']).isNotEmpty
-                          ? s(asMap(_mics['$n'])['uid'])
-                          : (n == _mySeat ? widget.me : '')),
-              ],
-            ),
+            child: seats.length <= 4
+                ? Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final n in seats)
+                        _seatChip(
+                            n,
+                            s(asMap(_mics['$n'])['uid']).isNotEmpty
+                                ? s(asMap(_mics['$n'])['uid'])
+                                : (n == _mySeat ? widget.me : '')),
+                    ],
+                  )
+                : ListView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    children: [
+                      for (final n in seats)
+                        _seatChip(
+                            n,
+                            s(asMap(_mics['$n'])['uid']).isNotEmpty
+                                ? s(asMap(_mics['$n'])['uid'])
+                                : (n == _mySeat ? widget.me : '')),
+                    ],
+                  ),
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,

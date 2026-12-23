@@ -1569,8 +1569,17 @@ final GlobalKey _fieldKey = GlobalKey();
     }
   }
 
-  void _insertMention(String handle) {
-    final h = handle.trim().replaceAll('@', '');
+  Future<void> _insertMention(String handle) async {
+    var h = handle.trim().replaceAll('@', '');
+    // المنشن في الموقع بيتعرف باليوزرنيم مش بالاسم الظاهر، فلو اللي جالنا
+    // uid بنجيب اليوزرنيم بتاعه من users/{uid}/username.
+    if (h.length > 20 && !h.contains(' ')) {
+      try {
+        final u = await db.ref('users/$h/username').get();
+        final un = s(u.value).trim();
+        if (un.isNotEmpty) h = un;
+      } catch (_) {}
+    }
     if (h.isEmpty) return;
     final cur = _input.text;
     final sep = (cur.isEmpty || cur.endsWith(' ')) ? '' : ' ';
@@ -2032,9 +2041,9 @@ class _Bubble extends StatelessWidget {
                 key: nameKey,
                 onTap: onNameTap == null
                     ? null
-                    : () => onNameTap!(s(m['username']).isEmpty
-                        ? (s(m['name']).isEmpty ? 'عضو' : s(m['name']))
-                        : s(m['username'])),
+                    : () => onNameTap!(s(m['username']).isNotEmpty
+                        ? s(m['username'])
+                        : s(m['uid'])),
                 child: Text(
                   s(m['name']).isEmpty ? 'عضو' : s(m['name']),
                   style: TextStyle(
