@@ -66,9 +66,9 @@ jobs:
       - name: Attach APK to a release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.5.0
-          name: "شات قروب العواطلية 1.5.0"
-          body: "نسخة الأندرويد 1.5.0: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، والألعاب."
+          tag_name: v1.5.1
+          name: "شات قروب العواطلية 1.5.1"
+          body: "نسخة الأندرويد 1.5.1: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، والألعاب."
           files: build/app/outputs/flutter-apk/app-release.apk
 
   screenshot:
@@ -172,8 +172,8 @@ jobs:
             adb shell input tap 947 400
             sleep 4
             adb exec-out screencap -p > shot-10-story-viewer.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-10-story-viewer.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-10-story-viewer.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; adb logcat -d | grep -A6 "FATAL EXCEPTION" | tail -25 | tee -a state.log; exit 1; }; H=$(md5sum shot-10-story-viewer.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-10-story-viewer.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
-            adb shell input keyevent 4
-            sleep 3
+            adb shell input tap 96 249
+            sleep 2
             adb shell input tap 323 2197
             sleep 3
             adb exec-out screencap -p > shot-11-games-tab.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-11-games-tab.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-11-games-tab.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; adb logcat -d | grep -A6 "FATAL EXCEPTION" | tail -25 | tee -a state.log; exit 1; }; H=$(md5sum shot-11-games-tab.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-11-games-tab.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
@@ -195,7 +195,7 @@ jobs:
         if: always()
         run: |
           echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA" > RUN.txt
-          echo "version=1.5.0" >> RUN.txt
+          echo "version=1.5.1" >> RUN.txt
           echo "shots:" >> RUN.txt
           for f in shot-*.png; do
             sz=$(wc -c < "$f")
@@ -238,7 +238,7 @@ jobs:
         if: always()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.5.0
+          tag_name: v1.5.1
           files: |
             shot-*.png
             state.log
