@@ -89,12 +89,15 @@ class _VoiceBarState extends State<VoiceBar> {
     });
     _micSub = db.ref('mics/${widget.roomId}').onValue.listen((e) {
       try {
-        debugPrint('MIC_MICS_RAW ${e.snapshot.value}');
+        // ignore: avoid_print
+        print('MIC_MICS_RAW ${e.snapshot.value}');
       } catch (err) {
-        debugPrint('MIC_MICS_THROW $err');
+        // ignore: avoid_print
+        print('MIC_MICS_THROW $err');
       }
       final v = asMap(e.snapshot.value);
-      debugPrint('MIC_MICS n=${v.length} keys=${v.keys.join(",")}');
+      // ignore: avoid_print
+      print('MIC_MICS n=${v.length} keys=${v.keys.join(",")}');
       if (!mounted) return;
       setState(() {
         _mics = v;
@@ -107,7 +110,8 @@ class _VoiceBarState extends State<VoiceBar> {
       });
       _syncPeers();
     }, onError: (Object err) {
-      debugPrint('MIC_MICS_ERR $err');
+      // ignore: avoid_print
+      print('MIC_MICS_ERR $err');
     });
   }
 
@@ -388,12 +392,19 @@ class _VoiceBarState extends State<VoiceBar> {
       // قراءة مباشرة لكراسي المايك بعد القعدة، عشان الاتصال بالناس
       // مايعتمدش على المستمع لوحده
       try {
-        final snap = await db.ref('mics/${widget.roomId}').get();
+        // ignore: avoid_print
+        print('MIC_MICS_GET_START ${widget.roomId}');
+        final snap = await db
+            .ref('mics/${widget.roomId}')
+            .get()
+            .timeout(const Duration(seconds: 8));
         final v = asMap(snap.value);
-        debugPrint('MIC_MICS_GET n=${v.length} keys=${v.keys.join(",")}');
+        // ignore: avoid_print
+        print('MIC_MICS_GET n=${v.length} keys=${v.keys.join(",")}');
         if (mounted) setState(() => _mics = v);
       } catch (err) {
-        debugPrint('MIC_MICS_GET_ERR $err');
+        // ignore: avoid_print
+        print('MIC_MICS_GET_ERR $err');
       }
       _syncPeers();
     } catch (e) {
