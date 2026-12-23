@@ -1405,13 +1405,8 @@ class _RoomScreenState extends State<RoomScreen> {
   bool _sending = false;
   String? _sid;
   Timer? _presTimer;
-  final VoiceNoteRecorder _rec = VoiceNoteRecorder();
-  final GlobalKey _recBtnKey = GlobalKey();
   final GlobalKey _atBtnKey = GlobalKey();
   Timer? _rectTimer;
-  bool _recording = false;
-  int _recSecs = 0;
-  Timer? _recTimer;
   final Set<String> _mentioned = <String>{};
   final GlobalKey _mentionRowKey = GlobalKey();
   final GlobalKey _sendBtnKey = GlobalKey();
@@ -1429,7 +1424,6 @@ class _RoomScreenState extends State<RoomScreen> {
       if (!mounted) return;
       final dpr = MediaQuery.of(context).devicePixelRatio;
       for (final e in {
-        'ROOM_REC': _recBtnKey,
         'ROOM_AT': _atBtnKey,
         'ROOM_SEND': _sendBtnKey
       }.entries) {
@@ -1488,9 +1482,7 @@ class _RoomScreenState extends State<RoomScreen> {
   @override
   void dispose() {
     _presTimer?.cancel();
-    _recTimer?.cancel();
     _rectTimer?.cancel();
-    _rec.dispose();
     final sid = _sid;
     if (sid != null) {
       () async {
@@ -1524,75 +1516,6 @@ class _RoomScreenState extends State<RoomScreen> {
       _input.clear();
     } catch (e) {
       if (mounted) _snack(context, 'الرسالة مبعتتش: ${friendlyAuth(e)}');
-    } finally {
-      if (mounted) setState(() => _sending = false);
-    }
-  }
-
-  Future<void> _startRec() async {
-    if (_recording || _sending) return;
-    final ok = await _rec.start();
-    if (!ok) {
-      if (mounted) _snack(context, 'مش عارف أفتح المايك — اتأكد من إذن المايك');
-      return;
-    }
-    setState(() {
-      _recording = true;
-      _recSecs = 0;
-    });
-    _recTimer?.cancel();
-    _recTimer = Timer.periodic(const Duration(seconds: 1), (t) {
-      if (!mounted) {
-        t.cancel();
-        return;
-      }
-      setState(() => _recSecs++);
-      if (_recSecs >= 45) _stopRec(send: true);
-    });
-  }
-
-  Future<void> _stopRec({required bool send}) async {
-    _recTimer?.cancel();
-    _recTimer = null;
-    if (!send) {
-      await _rec.cancel();
-      if (mounted) {
-        setState(() {
-          _recording = false;
-          _recSecs = 0;
-        });
-      }
-      return;
-    }
-    setState(() {
-      _recording = false;
-      _sending = true;
-    });
-    final meta = await _rec.stop();
-    if (mounted) setState(() => _recSecs = 0);
-    try {
-      if (meta == null) {
-        if (mounted) _snack(context, 'الريكورد مبعتش — جرّب تاني');
-        return;
-      }
-      if (meta['tooBig'] == true) {
-        if (mounted) _snack(context, 'الريكورد طويل — خليه أقصر من ٤٥ ثانية');
-        return;
-      }
-      final m = <String, dynamic>{
-        'uid': widget.uid,
-        'name': s(widget.prof['name']).isEmpty ? 'عضو' : s(widget.prof['name']),
-        'role': s(widget.prof['role']).isEmpty ? 'member' : s(widget.prof['role']),
-        'color': s(widget.prof['color']).isEmpty ? '#22d3ee' : s(widget.prof['color']),
-        'type': 'voice',
-        'text': '',
-        'meta': meta,
-        'ts': nowMs(),
-      };
-      await db.ref('rooms/${widget.roomId}/messages').push().set(m);
-      debugPrint('VOICE_SENT b64=${s(meta['src']).length} dur=${meta['dur']}');
-    } catch (e) {
-      if (mounted) _snack(context, 'الريكورد مبعتش: ${friendlyAuth(e)}');
     } finally {
       if (mounted) setState(() => _sending = false);
     }
@@ -1885,12 +1808,6 @@ class _RoomScreenState extends State<RoomScreen> {
               },
             ),
           ),
-          if (_recording)
-            RecordingBar(
-              seconds: _recSecs,
-              onCancel: () => _stopRec(send: false),
-              onStop: () => _stopRec(send: true),
-            ),
           SafeArea(
             top: false,
             child: Container(
@@ -1902,13 +1819,6 @@ class _RoomScreenState extends State<RoomScreen> {
                     onPressed: _sending ? null : _showAttach,
                     icon: const Icon(Icons.attach_file, color: kMuted),
                     tooltip: 'ابعت مرفق',
-                  ),
-                  IconButton(
-                    key: _recBtnKey,
-                    onPressed: _recording || _sending ? null : _startRec,
-                    icon: Icon(_recording ? Icons.stop_circle : Icons.mic_none,
-                        color: _recording ? const Color(0xFFF87171) : kMuted),
-                    tooltip: _recording ? 'وقف وسيب الريكورد' : 'ريكورد صوتي',
                   ),
                   IconButton(
                     key: _atBtnKey,
