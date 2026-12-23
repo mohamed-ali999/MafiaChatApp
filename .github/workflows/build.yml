@@ -185,12 +185,20 @@ jobs:
             # ---- two player proof: a second account joins over REST and plays the game ----
             KEY=AIzaSyAwSu43CiHHXTwZmcYr26NonC7efzVbVw4
             DB=https://mafiachat99-default-rtdb.firebaseio.com
-            E2="ci2_${GITHUB_RUN_ID}_${RANDOM}@mafia.local"
-            P2="Ci2x${GITHUB_RUN_ID}${RANDOM}q9"
-            SU=$(curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=$KEY" -H 'Content-Type: application/json' -d "{\"email\":\"$E2\",\"password\":\"$P2\",\"returnSecureToken\":true}")
-            TOK2=$(echo "$SU" | jq -r '.idToken // empty')
-            UID2=$(echo "$SU" | jq -r '.localId // empty')
-            echo "p2_signup uid_len=${#UID2} tok_len=${#TOK2}" >> state.log
+            STAMP=$(date +%s%N)
+            E2="ci2_${GITHUB_RUN_ID}_${STAMP}@mafia.local"
+            P2="Ci2x${GITHUB_RUN_ID}${STAMP}q9"
+            echo "p2_tools curl=$(command -v curl || echo none) jq=$(command -v jq || echo none)" >> state.log
+            TOK2=""; UID2=""; SUCODE=""
+            for att in 1 2 3; do
+              SUCODE=$(curl -s -o /tmp/p2su.json -w '%{http_code}' -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=$KEY" -H 'Content-Type: application/json' -d "{\"email\":\"$E2\",\"password\":\"$P2\",\"returnSecureToken\":true}")
+              SU=$(cat /tmp/p2su.json 2>/dev/null)
+              TOK2=$(echo "$SU" | jq -r '.idToken // empty' 2>/dev/null)
+              UID2=$(echo "$SU" | jq -r '.localId // empty' 2>/dev/null)
+              echo "p2_signup_try=$att http=$SUCODE uid_len=${#UID2} tok_len=${#TOK2} msg=$(echo "$SU" | jq -r '.error.message // "ok"' 2>/dev/null | head -c 120)" >> state.log
+              [ -n "$UID2" ] && break
+              sleep 3
+            done
             GID=$(curl -s "$DB/games.json?auth=$TOK2" | jq -r 'to_entries | map(select((.value.type=="xo") and (.value.status=="waiting"))) | sort_by(.value.ts) | last | .key // empty')
             echo "p2_game=$GID" >> state.log
             [ -n "$GID" ] || { echo "TWO_PLAYER_NO_GAME" | tee -a state.log; exit 1; }
