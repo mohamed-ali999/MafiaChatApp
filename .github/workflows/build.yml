@@ -66,9 +66,9 @@ jobs:
       - name: Attach APK to a release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.4
-          name: "شات قروب العواطلية 1.4.4"
-          body: "نسخة الأندرويد 1.4.4: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، والألعاب."
+          tag_name: v1.4.5
+          name: "شات قروب العواطلية 1.4.5"
+          body: "نسخة الأندرويد 1.4.5: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، والألعاب."
           files: build/app/outputs/flutter-apk/app-release.apk
 
   screenshot:
@@ -105,6 +105,10 @@ jobs:
             set +e
             rm -f state.log logcat.txt
             echo "run=${GITHUB_RUN_ID} sha=${GITHUB_SHA}" > state.log
+            adb wait-for-device
+            j=0; while [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != "1" ] && [ $j -lt 80 ]; do sleep 3; j=$((j+1)); done
+            echo "boot_completed after $j waits" >> state.log
+            adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard; true
             adb install -r app-release.apk
             adb shell pm grant com.mafiachat.mafiachat_app android.permission.RECORD_AUDIO || true
             adb shell screencap -p /sdcard/Pictures/test.png || true
@@ -120,7 +124,7 @@ jobs:
             sleep 5
             adb shell am start -n com.mafiachat.mafiachat_app/.MainActivity
             sleep 25
-            i=0; while [ $i -lt 40 ]; do L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "wait $i | $L" >> state.log; echo "$L" | grep -q com.mafiachat && break; adb shell input keyevent KEYCODE_WAKEUP > /dev/null 2>&1; adb shell wm dismiss-keyguard > /dev/null 2>&1; adb shell am start -n com.mafiachat.mafiachat_app/.MainActivity > /dev/null 2>&1; i=$((i+1)); sleep 3; done; true
+            i=0; while [ $i -lt 60 ]; do L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "wait $i | $L" >> state.log; echo "$L" | grep -q com.mafiachat && break; adb shell input keyevent KEYCODE_WAKEUP > /dev/null 2>&1; adb shell wm dismiss-keyguard > /dev/null 2>&1; adb shell am force-stop com.mafiachat.mafiachat_app > /dev/null 2>&1; adb shell am start -n com.mafiachat.mafiachat_app/.MainActivity > /dev/null 2>&1; i=$((i+1)); sleep 3; done; true
             adb exec-out screencap -p > shot-01-login.png; L=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "shot-01-login.png | $L" >> state.log; echo "$L" | grep -q com.mafiachat || { echo "LEFT_APP at shot-01-login.png: $L" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; adb logcat -d | grep -A6 "FATAL EXCEPTION" | tail -25 | tee -a state.log; exit 1; }; H=$(md5sum shot-01-login.png | cut -d' ' -f1); if [ -f /tmp/prev.md5 ] && [ "$H" = "$(cat /tmp/prev.md5)" ]; then echo "DUP at shot-01-login.png" | tee -a state.log; adb logcat -d > logcat.txt 2>/dev/null; exit 1; fi; echo "$H" > /tmp/prev.md5; true
             adb shell input tap 534 1271
             sleep 2
@@ -184,7 +188,7 @@ jobs:
         if: always()
         run: |
           echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA" > RUN.txt
-          echo "version=1.4.4" >> RUN.txt
+          echo "version=1.4.5" >> RUN.txt
           echo "shots:" >> RUN.txt
           for f in shot-*.png; do
             sz=$(wc -c < "$f")
@@ -213,7 +217,7 @@ jobs:
       - name: Attach screenshots and logs to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.4
+          tag_name: v1.4.5
           files: |
             shot-*.png
             state.log
