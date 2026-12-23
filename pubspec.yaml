@@ -18,7 +18,6 @@ dependencies:
   video_player: any
   path_provider: any
   flutter_webrtc: any
-  record: ^5.1.2
 
 dev_dependencies:
   flutter_test:
