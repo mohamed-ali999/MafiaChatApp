@@ -8,6 +8,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'package:image_picker/image_picker.dart';
@@ -23,7 +24,7 @@ import 'voice.dart';
 // Firebase — نفس مشروع الشات (mafiachat99)
 // ---------------------------------------------------------------------------
 
-const String kAppVersion = '1.3.0';
+const String kAppVersion = '1.3.1';
 
 const String kDbUrl = 'https://mafiachat99-default-rtdb.firebaseio.com';
 
@@ -439,6 +440,22 @@ void main() {
   runApp(const MafiaChatApp());
 }
 
+/// Status bar: transparent so the page shows through, dark icons on the light
+/// screens, light icons on the purple app bar (set per screen below).
+const SystemUiOverlayStyle kLightBars = SystemUiOverlayStyle(
+  statusBarColor: Colors.transparent,
+  statusBarIconBrightness: Brightness.dark,
+  statusBarBrightness: Brightness.light,
+  systemNavigationBarColor: Colors.white,
+  systemNavigationBarIconBrightness: Brightness.dark,
+);
+
+const SystemUiOverlayStyle kBarOverlay = SystemUiOverlayStyle(
+  statusBarColor: Colors.transparent,
+  statusBarIconBrightness: Brightness.light,
+  statusBarBrightness: Brightness.dark,
+);
+
 class MafiaChatApp extends StatefulWidget {
   const MafiaChatApp({super.key});
   @override
@@ -487,6 +504,7 @@ class _MafiaChatAppState extends State<MafiaChatApp> {
           foregroundColor: Colors.white,
           elevation: 0,
           centerTitle: true,
+          systemOverlayStyle: kBarOverlay,
         ),
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
@@ -661,7 +679,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: kLightBars,
+      child: Scaffold(
       backgroundColor: kAuthBg,
       body: SafeArea(
         child: Center(
@@ -717,7 +737,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   height: 52,
                   child: FilledButton(
                     onPressed: _busy ? null : _login,
-                    style: FilledButton.styleFrom(backgroundColor: kAccent),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: kAccent,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14)),
+                    ),
                     child: _busy
                         ? const SizedBox(
                             width: 22,
@@ -734,6 +758,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ),
         ),
+      ),
       ),
     );
   }
@@ -1347,7 +1372,9 @@ class _RoomScreenState extends State<RoomScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 14),
                 child: Center(
                   child: Text('$n متصل',
-                      style: const TextStyle(color: kMuted, fontSize: 12)),
+                      style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.85),
+                          fontSize: 12)),
                 ),
               );
             },
@@ -1488,7 +1515,7 @@ class _Bubble extends StatelessWidget {
     final nameColor = roleColor(s(m['role']));
     final content = Column(
       crossAxisAlignment:
-          mine ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+          mine ? CrossAxisAlignment.start : CrossAxisAlignment.end,
       mainAxisSize: MainAxisSize.min,
       children: [
         Row(
@@ -1544,14 +1571,14 @@ class _Bubble extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: mine
             ? [
-                Expanded(child: content),
-                const SizedBox(width: 8),
                 av,
+                const SizedBox(width: 8),
+                Expanded(child: content),
               ]
             : [
-                av,
-                const SizedBox(width: 8),
                 Expanded(child: content),
+                const SizedBox(width: 8),
+                av,
               ],
       ),
     );
