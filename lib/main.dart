@@ -15,6 +15,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:video_player/video_player.dart';
 
+import 'bots.dart';
 import 'games.dart';
 import 'gifts.dart';
 import 'levels.dart';
@@ -1479,6 +1480,7 @@ class _RoomScreenState extends State<RoomScreen> {
   String? _sid;
   Timer? _presTimer;
     Timer? _rectTimer;
+  RoomBots? _bots;
   final Set<String> _mentioned = <String>{};
   final Map<String, GlobalKey> _nameKeys = <String, GlobalKey>{};
   final Map<String, bool> _mineByKey = <String, bool>{};
@@ -1495,6 +1497,13 @@ final GlobalKey _fieldKey = GlobalKey();
   void initState() {
     super.initState();
     debugPrint('ROOM_ID ${widget.roomId}');
+    _bots = RoomBots(
+      roomId: widget.roomId,
+      me: widget.uid,
+      myName: s(widget.prof['name']),
+      myRole: s(widget.prof['role']),
+      roomName: s(widget.roomName),
+    )..start();
     _sid = 'a${nowMs().toRadixString(36)}${Random().nextInt(999)}';
     _presence();
     _presTimer = Timer.periodic(const Duration(seconds: 45), (_) => _presence());
@@ -1570,6 +1579,7 @@ final GlobalKey _fieldKey = GlobalKey();
 
   @override
   void dispose() {
+    _bots?.dispose();
     _presTimer?.cancel();
     _rectTimer?.cancel();
     final sid = _sid;
