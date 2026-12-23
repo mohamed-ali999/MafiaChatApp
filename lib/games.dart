@@ -3,16 +3,31 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import 'main.dart' show kCard, kCard2, kAccent, kText, kMuted;
+import 'online_games.dart';
 
 /// ألعاب بتشتغل من غير سيرفر — نفس ألعاب الموقع اللي مش محتاجة خصم رصيد.
 class GamesScreen extends StatelessWidget {
-  const GamesScreen({super.key});
+  const GamesScreen({super.key, required this.uid, required this.myName});
+  final String uid;
+  final String myName;
 
   @override
   Widget build(BuildContext context) {
     return ListView(
       padding: const EdgeInsets.all(14),
       children: [
+          _tile(
+            context,
+            emoji: '🎮',
+            name: 'ألعاب أونلاين',
+            sub: 'إكس أو مع عضو تاني في الغرفة',
+            builder: (_) => OnlineGamesPanel(
+              roomId: onlineGamesRoom,
+              roomName: '',
+              uid: uid,
+              myName: myName,
+            ),
+          ),
           _tile(
             context,
             emoji: '✊',
