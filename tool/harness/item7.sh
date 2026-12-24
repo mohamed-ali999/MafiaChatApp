@@ -57,11 +57,11 @@ log "item7_poll=$PID"
 AT=$(adb logcat -d | grep 'ROOM_ATTACH ' | tail -1)
 log "item7_attach $AT"
 if tapel "$AT"; then
-  sleep 3
+  sleep 7
   PB=$(adb logcat -d | grep 'ROOM_POLL_BTN ' | tail -1)
   log "item7_poll_btn $PB"
   if tapel "$PB"; then
-    sleep 5
+    sleep 6
     shot shot-90-polls.png
     O0=$(adb logcat -d | grep 'POLL_OPT0 ' | tail -1)
     log "item7_opt0 $O0"

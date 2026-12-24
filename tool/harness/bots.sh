@@ -68,7 +68,11 @@ if [ -n "$U5" ]; then
 fi
 
 # ===== ١) الترحيب: العضو التجريبي يدخل =====
+# استنى التطبيق ياخد أول لقطة presence (وإلا العضو يتحسب موجود أصلاً)
+sleep 22
 curl -s -m 25 -X PUT "$DB/presence/$RID/ci5join_$GITHUB_RUN_ID.json?auth=$TOK" -H 'Content-Type: application/json' -d "{\"uid\":\"$U5\",\"name\":\"عضو ترحيب\",\"role\":\"member\",\"ts\":$(date +%s)000}" > /dev/null
+sleep 10
+curl -s -m 25 -X PUT "$DB/presence/$RID/ci5join2_$GITHUB_RUN_ID.json?auth=$TOK" -H 'Content-Type: application/json' -d "{\"uid\":\"$U5\",\"name\":\"عضو ترحيب\",\"role\":\"member\",\"ts\":$(date +%s)000}" > /dev/null
 sleep 14
 adb shell input swipe 540 1500 540 900 300
 sleep 2
@@ -106,6 +110,7 @@ else
   curl -s -m 20 -X PUT "$DB/settings/athkar.json?auth=$TOK" -H 'Content-Type: application/json' -d "$(cat /tmp/athkar_orig.json)" > /dev/null 2>&1
 fi
 curl -s -m 20 -X DELETE "$DB/presence/$RID/ci5join_$GITHUB_RUN_ID.json?auth=$TOK" > /dev/null 2>&1
+curl -s -m 20 -X DELETE "$DB/presence/$RID/ci5join2_$GITHUB_RUN_ID.json?auth=$TOK" > /dev/null 2>&1
 # امسح رسايل البوتات التجريبية والعضو التجريبي
 for K in $(curl -s -m 25 "$DB/rooms/$RID/messages.json?auth=$TOK" | jq -r --arg u "$U5" 'to_entries[]|select((.value.uid|tostring|startswith("bot_")) or .value.uid==$u)|.key' 2>/dev/null); do
   curl -s -m 20 -X DELETE "$DB/rooms/$RID/messages/$K.json?auth=$TOK" > /dev/null 2>&1

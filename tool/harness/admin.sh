@@ -54,6 +54,23 @@ log "admin_room=$RID"
 MICS0=$(curl -s -m 20 "$DB/rooms/$RID/maxMics.json?auth=$TOK")
 log "admin_mics_before=$MICS0"
 
+# ===== أوامر الشات =====
+adb logcat -c; sleep 1
+FLD=$(adb logcat -d | grep 'ROOM_FIELD ' | tail -1)
+log "cmd_field $FLD"
+if tapel "$FLD"; then
+  sleep 2
+  adb shell input text "/dice"
+  sleep 2
+  SB2=$(adb logcat -d | grep 'ROOM_SEND ' | tail -1)
+  if tapel "$SB2"; then
+    sleep 4
+    log "cmd_dice $(adb logcat -d | grep CMD_DICE | tail -1)"
+    shot shot-85-cmd-dice.png
+  else log "CMD_NO_SEND"; fi
+fi
+
+
 # ===== لوحة الإدارة =====
 SB=$(adb logcat -d | grep 'ROOM_SETTINGS ' | tail -1)
 log "admin_settings_btn $SB"
@@ -119,20 +136,5 @@ else
 fi
 log "admin_mics_restored=$(curl -s -m 20 "$DB/rooms/$RID/maxMics.json?auth=$TOK")"
 
-# ===== أوامر الشات =====
-adb logcat -c; sleep 1
-FLD=$(adb logcat -d | grep 'ROOM_FIELD ' | tail -1)
-log "cmd_field $FLD"
-if tapel "$FLD"; then
-  sleep 2
-  adb shell input text "/dice"
-  sleep 2
-  SB2=$(adb logcat -d | grep 'ROOM_SEND ' | tail -1)
-  if tapel "$SB2"; then
-    sleep 4
-    log "cmd_dice $(adb logcat -d | grep CMD_DICE | tail -1)"
-    shot shot-85-cmd-dice.png
-  else log "CMD_NO_SEND"; fi
-fi
 log "ADMIN_BLOCK_DONE"
 exit 0

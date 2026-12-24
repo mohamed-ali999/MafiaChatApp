@@ -69,13 +69,13 @@ shot shot-64-members.png
 adb shell input keyevent 4; sleep 2
 adb shell input keyevent 4; sleep 2
 NB=$(adb logcat -d | grep 'NAV_MEMBERS ' | tail -1); log "nav_members $NB"
-if tapel "$NB"; then sleep 5; shot shot-64-members.png; else log "NO_NAV_MEMBERS"; fi
+if tapel "$NB"; then sleep 8; shot shot-64-members.png; else log "NO_NAV_MEMBERS"; fi
 GIFTED=0
 i=0
 while [ $i -lt 12 ]; do
   R=$(adb logcat -d | grep "MEMBER_ROW$i " | tail -1)
   if tapel "$R"; then
-    sleep 3
+    sleep 7
     NM=$(adb logcat -d | grep 'PROF_NAME ' | tail -1)
     log "member_open$i $NM"
     case "$NM" in
