@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset="utf-8"><title>mic peer</title></head><body>
+<script>
+const KEY='AIzaSyAwSu43CiHHXTwZmcYr26NonC7efzVbVw4';
+const DB='https://mafiachat99-default-rtdb.firebaseio.com';
+const RTC={iceServers:[{urls:['stun:stun.l.google.com:19302']},{urls:['turn:global.relay.metered.ca:80','turn:global.relay.metered.ca:80?transport=tcp','turn:global.relay.metered.ca:443','turns:global.relay.metered.ca:443?transport=tcp'],username:'96b589bea5e4c0041fce0136',credential:'3JvqakLWH4xCne5V'}]};
+const q=new URLSearchParams(location.search); const RUN=q.get('run')||'0';
+const CUSER='__CU__', CPASS='__CP__';
+
+const log=(s)=>{console.log('MICP '+s);};
+const put=(p,tok,val)=>fetch(DB+'/'+p+'.json?auth='+tok,{method:'PUT',body:JSON.stringify(val)});
+const get=(p,tok)=>fetch(DB+'/'+p+'.json?auth='+tok).then(r=>r.json());
+
+async function main(){
+  const c={user:CUSER,pass:CPASS};
+  const a=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+KEY,{method:'POST',body:JSON.stringify({email:c.user,password:c.pass,returnSecureToken:true})}).then(r=>r.json());
+  const uid1=a.localId; if(!uid1){log('SIGNIN_ERR '+(a.error?a.error.message:JSON.stringify(a).slice(0,160)));return;}
+  const stamp=Date.now();
+  const b=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+KEY,{method:'POST',body:JSON.stringify({email:'mic'+stamp+'@mafia.local',password:'Mic'+stamp+'x9',returnSecureToken:true})}).then(r=>r.json());
+  const uid2=b.localId, tok2=b.idToken; if(!uid2){log('SIGNUP_ERR '+(b.error?b.error.message:JSON.stringify(b).slice(0,160)));return;}
+  log('uids '+uid1.slice(0,6)+' '+uid2.slice(0,6));
+  let room=null, seat=null;
+  for(let i=0;i<120 && !room;i++){
+    let tree=await get('mics',tok2);
+    if(!tree||tree.error){
+      const rooms=await get('rooms',tok2)||{};
+      tree={};
+      for(const r of Object.keys(rooms).slice(0,60)){ const m=await get('mics/'+r,tok2); if(m&&!m.error)tree[r]=m; }
+    }
+    for(const r of Object.keys(tree)){
+      const seats=tree[r]||{}; if(seats.error)continue;
+      const mineSeat=Object.keys(seats).find(k=>seats[k]&&seats[k].uid===uid1);
+      if(mineSeat){
+        const rm=await get('rooms/'+r,tok2)||{}; const max=Number(rm.maxMics||3)||3;
+        const cands=[]; for(let k=1;k<=max;k++){ if(!seats[String(k)]) cands.push(k); }
+        if(!cands.length) continue;
+        room=r; seat=cands[0]; break; }
+    }
+    if(!room) await new Promise(r=>setTimeout(r,1000));
+  }
+  if(!room){log('NO_ROOM');return;}
+  await put('mics/'+room+'/'+seat,tok2,{uid:uid2,name:'mic peer',ts:Date.now()});
+  log('joined room '+room+' seat '+seat);
+
+  const ctx=new AudioContext(); const osc=ctx.createOscillator(); osc.frequency.value=440;
+  const dst=ctx.createMediaStreamDestination(); osc.connect(dst); osc.start();
+  const stream=dst.stream;
+  const pair=[uid1,uid2].sort().join('__');
+  const offerer=uid2<uid1;
+  const pc=new RTCPeerConnection(RTC);
+  stream.getTracks().forEach(t=>pc.addTrack(t,stream));
+  let iceSent=0;
+  pc.onicecandidate=(e)=>{ if(e.candidate){ put('signal/'+room+'/'+pair+'/ice/'+uid2+'/'+(Date.now())+'_'+(iceSent++),tok2,{from:uid2,cand:e.candidate.toJSON(),ts:Date.now()}); } };
+  if(offerer){ const o=await pc.createOffer(); await pc.setLocalDescription(o);
+    await put('signal/'+room+'/'+pair+'/offer',tok2,{from:uid2,sdp:{type:'offer',sdp:o.sdp},ts:Date.now()}); log('offered'); }
+  const seenIce=new Set();
+  setInterval(async()=>{
+    try{
+      const s=await get('signal/'+room+'/'+pair,tok2)||{};
+      if(!offerer && s.offer && !pc.currentRemoteDescription){
+        await pc.setRemoteDescription(new RTCSessionDescription(s.offer.sdp));
+        const ans=await pc.createAnswer(); await pc.setLocalDescription(ans);
+        await put('signal/'+room+'/'+pair+'/answer',tok2,{from:uid2,sdp:{type:'answer',sdp:ans.sdp},ts:Date.now()});
+        log('answered');
+      }
+      if(offerer && s.answer && !pc.currentRemoteDescription){
+        await pc.setRemoteDescription(new RTCSessionDescription(s.answer.sdp)); log('got answer');
+      }
+      const ice=s.ice&&s.ice[uid1]?s.ice[uid1]:{};
+      for(const k of Object.keys(ice)){ if(seenIce.has(k))continue; seenIce.add(k);
+        try{ await pc.addIceCandidate(ice[k].cand); }catch(e){} }
+    }catch(e){}
+  },700);
+  setInterval(async()=>{
+    let inB=0,outB=0,lvl=0;
+    try{ const st=await pc.getStats(); st.forEach(r=>{
+      if(r.type==='inbound-rtp'&&(r.kind==='audio'||r.mediaType==='audio')){inB=Math.max(inB,r.bytesReceived||0); if(typeof r.audioLevel==='number')lvl=r.audioLevel;}
+      if(r.type==='outbound-rtp'&&(r.kind==='audio'||r.mediaType==='audio')){outB=Math.max(outB,r.bytesSent||0);}
+    }); }catch(e){}
+    const line='PEER state='+pc.connectionState+' in_bytes='+inB+' out_bytes='+outB+' level='+lvl.toFixed(3);
+    log(line);
+  },3000);
+}
+main().catch(e=>log('ERR '+e));
+</script></body></html>
