@@ -1170,21 +1170,21 @@ class _HomeScreenState extends State<HomeScreen> {
             TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white)),
         selectedIndex: _tab,
         onDestinationSelected: (v) => setState(() => _tab = v),
-        destinations: const [
+        destinations: [
           NavigationDestination(
-              icon: Icon(Icons.forum_outlined, color: Colors.white),
+              icon: RectLogger(tag: 'NAV_ROOMS', child: const Icon(Icons.forum_outlined, color: Colors.white)),
               label: 'الغرف'),
           NavigationDestination(
-              icon: Icon(Icons.people_outline, color: Colors.white),
+              icon: RectLogger(tag: 'NAV_MEMBERS', child: const Icon(Icons.people_outline, color: Colors.white)),
               label: 'الأعضاء'),
           NavigationDestination(
-              icon: Icon(Icons.chat_bubble_outline, color: Colors.white),
+              icon: RectLogger(tag: 'NAV_DMS', child: const Icon(Icons.chat_bubble_outline, color: Colors.white)),
               label: 'الخاص'),
           NavigationDestination(
-              icon: Icon(Icons.extension_outlined, color: Colors.white),
+              icon: RectLogger(tag: 'NAV_GAMES', child: const Icon(Icons.extension_outlined, color: Colors.white)),
               label: 'الألعاب'),
           NavigationDestination(
-              icon: Icon(Icons.person_outline, color: Colors.white),
+              icon: RectLogger(tag: 'NAV_ME', child: const Icon(Icons.person_outline, color: Colors.white)),
               label: 'ملفي'),
         ],
       ),
