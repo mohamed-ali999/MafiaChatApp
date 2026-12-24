@@ -28,19 +28,20 @@ TOK=$(echo "$AUTH" | jq -r '.idToken'); MYU=$(echo "$AUTH" | jq -r '.localId')
 ensure_room(){
   adb logcat -c; sleep 4
   F=$(adb logcat -d | grep 'ROOM_FIELD ' | tail -1)
-  if [ -n "$F" ]; then log "in_room_ok $F"; return 0; fi
-  log "in_room_nav_needed"
-  adb shell input keyevent 4; sleep 2
-  adb shell input keyevent 4; sleep 2
-  adb shell input tap 961 2136; sleep 4
-  adb shell input tap 540 706; sleep 9
+  if [ -n "$F" ]; then log "in_room_ok"; return 0; fi
+  # إعادة تشغيل نظيفة: التطبيق بيفتح على تبويب الغرف، وبعدها ندوس أول كارت
+  log "app_restart_for_room"
+  adb shell am force-stop com.mafiachat.mafiachat_app; sleep 3
+  adb shell am start -W -n com.mafiachat.mafiachat_app/.MainActivity > /dev/null 2>&1; sleep 20
+  adb logcat -c; sleep 2
+  adb shell input tap 540 706; sleep 10
   adb logcat -c; sleep 4
   F=$(adb logcat -d | grep 'ROOM_FIELD ' | tail -1)
-  if [ -n "$F" ]; then log "in_room_after_nav $F"; return 0; fi
-  adb shell input tap 540 932; sleep 9
+  if [ -n "$F" ]; then log "in_room_after_restart"; return 0; fi
+  adb shell input tap 540 780; sleep 10
   adb logcat -c; sleep 4
   F=$(adb logcat -d | grep 'ROOM_FIELD ' | tail -1)
-  if [ -n "$F" ]; then log "in_room_after_nav2 $F"; return 0; fi
+  if [ -n "$F" ]; then log "in_room_after_restart2"; return 0; fi
   shot shot-79-not-in-room.png
   log "NOT_IN_ROOM"
   return 1
