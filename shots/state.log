@@ -1,0 +1,9 @@
+mk run=51648985065
+mk-0-login.png |   mCurrentFocus=Window{2b0a830 u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+mk-1-rooms.png |   mCurrentFocus=Window{2b0a830 u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+mk-2-room.png |   mCurrentFocus=Window{2b0a830 u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+mk-3-games.png |   mCurrentFocus=Window{2b0a830 u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+mk-4-profile.png |   mCurrentFocus=Window{2b0a830 u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+shop_entry 12-24 19:05:48.924  4487  4487 I flutter : SHOP_ENTRY x=66 y=1501 w=948 h=154
+mk-5-shop.png |   mCurrentFocus=Window{2b0a830 u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+MK_DONE
