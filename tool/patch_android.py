@@ -61,9 +61,9 @@ for path in glob.glob('android/app/build.gradle*'):
                           'release {\n            signingConfig signingConfigs.debug',
                           1)
 
-    # فلترة الأبيس اللي بتدخل جوه الـAPK (بيتحكم فيها الوركفلو عن طريق ABI_FILTERS)
+    # فلترة الأبيس اللي بتدخل جوه الـAPK على حسب --target-platform
     # من غيرها الـplugins (زي webrtc) بتحط مكتبات x86_64 جوه الفايل العام، وده وزن ميّت
-    if 'ABI_FILTERS' not in t:
+    if 'target-platform' not in t:
         m = re.search(r'^([ \t]*)defaultConfig\s*\{', t, re.M)
         if not m:
             raise SystemExit('defaultConfig not found in ' + path)
@@ -71,18 +71,22 @@ for path in glob.glob('android/app/build.gradle*'):
         if path.endswith('.kts'):
             block = (
                 ind + 'defaultConfig {\n'
-                + ind + '    val _abi = System.getenv("ABI_FILTERS")\n'
-                + ind + '    if (!_abi.isNullOrBlank()) { ndk { abiFilters.addAll(_abi.split(",")) } }\n'
+                + ind + '    val _tp = (project.findProperty("target-platform") ?: "").toString()\n'
+                + ind + '    val _abiMap = mapOf("android-arm" to "armeabi-v7a", "android-arm64" to "arm64-v8a", "android-x64" to "x86_64", "android-x86" to "x86")\n'
+                + ind + '    val _abis = _tp.split(",").mapNotNull { _abiMap[it.trim()] }\n'
+                + ind + '    if (_abis.isNotEmpty()) { println("ABI filter from target-platform: $_abis"); ndk { abiFilters.addAll(_abis) } }\n'
             )
         else:
             block = (
                 ind + 'defaultConfig {\n'
-                + ind + '    def _abi = System.getenv("ABI_FILTERS")\n'
-                + ind + '    if (_abi) { ndk { abiFilters.addAll(_abi.split(",").toList()) } }\n'
+                + ind + '    def _tp = (project.findProperty("target-platform") ?: "").toString()\n'
+                + ind + '    def _abiMap = ["android-arm": "armeabi-v7a", "android-arm64": "arm64-v8a", "android-x64": "x86_64", "android-x86": "x86"]\n'
+                + ind + '    def _abis = _tp.split(",").collect { _abiMap[it.trim()] }.findAll { it != null }\n'
+                + ind + '    if (_abis) { println "ABI filter from target-platform: $_abis"; ndk { abiFilters.addAll(_abis) } }\n'
             )
         t = t[:m.start()] + block + t[m.end():]
-        if 'ABI_FILTERS' not in t:
-            raise SystemExit('ABI_FILTERS injection failed for ' + path)
+        if 'target-platform' not in t:
+            raise SystemExit('target-platform injection failed for ' + path)
     if t != orig:
         write(path, t)
         changed.append(path)
