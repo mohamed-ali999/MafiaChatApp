@@ -1,0 +1,61 @@
+name: marketing-shots
+
+on:
+  push:
+    branches: [ marketing ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download the emulator APK from the v1.6.30 build
+        uses: actions/download-artifact@v4
+        with:
+          name: mafiachat-apk
+          run-id: 51642003361
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Write test credentials to files
+        run: |
+          printf '%s' "${{ secrets.TEST_USER }}" > .ci_user
+          printf '%s' "${{ secrets.TEST_PASS }}" > .ci_pass
+
+      - name: Capture marketing shots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -wipe-data
+          script: |
+            sh .github/workflows/mk.sh
+
+      - name: Publish shots
+        if: always()
+        run: |
+          mkdir -p shots
+          cp mk-*.png state.log logcat.txt shots/ 2>/dev/null || true
+          ls -l shots | head -20
+          git config user.email "ci@users.noreply.github.com"
+          git config user.name "ci"
+          git checkout -b mk-shots 2>/dev/null || git checkout mk-shots
+          git add -f shots
+          git commit -m "mk shots ${GITHUB_RUN_ID}" || true
+          git push -f origin HEAD:mk-shots || true
