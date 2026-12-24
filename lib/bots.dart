@@ -75,6 +75,8 @@ class RoomBots {
         _present
           ..clear()
           ..addAll(now);
+        // زي الموقع: اللي داخل الغرفة هو اللي بيرحب بنفسه (مش المالك/صاحبة الموقع)
+        unawaited(_selfWelcome());
         return;
       }
       for (final uid in now) {
@@ -133,6 +135,54 @@ class RoomBots {
   String _fill(String tpl, String name) => tpl
       .replaceAll('{name}', name)
       .replaceAll('{room}', roomName.isEmpty ? 'الغرفة' : roomName);
+
+  /// ترحيب الداخل بنفسه — نفس سلوك الموقع: رسالة «انضم للغرفة» + ترحيب،
+  /// مرة واحدة لكل غرفة (وجود ترحيب ليّا في آخر ٢٠ رسالة بيمنع التكرار).
+  Future<void> _selfWelcome() async {
+    if (me.isEmpty) return;
+    if (myRole == 'owner' || myRole == 'owneress') return;
+    if (_settings['welcomeOff'] == true) return;
+    if (_welcomed.contains(me)) return;
+    try {
+      final snap = await db.ref('rooms/$roomId/messages').limitToLast(20).get();
+      final v = snap.value;
+      if (v is Map) {
+        for (final row in v.values) {
+          final m = row is Map ? row : const {};
+          if (s(m['uid']) != 'bot_welcome') continue;
+          if (s(m['for']).trim() == me) return;
+        }
+      }
+    } catch (_) {}
+    _welcomed.add(me);
+    final nm = myName.trim().isEmpty ? 'عضو' : myName.trim();
+    try {
+      await db.ref('rooms/$roomId/messages').push().set(<String, dynamic>{
+        'uid': 'bot_sys',
+        'name': _botName,
+        'role': 'bot',
+        'type': 'sys',
+        'bot': 1,
+        'text': '$nm — انضم للغرفة',
+        'ts': nowMs(),
+      });
+    } catch (_) {}
+    try {
+      final tpl = kWelcomeTpl[_rnd.nextInt(kWelcomeTpl.length)];
+      await db.ref('rooms/$roomId/messages').push().set(<String, dynamic>{
+        'uid': 'bot_welcome',
+        'name': _botName,
+        'role': 'bot',
+        'color': '#22d3ee',
+        'type': 'sys',
+        'bot': 1,
+        'for': me,
+        'text': _fill(tpl, nm),
+        'ts': nowMs(),
+      });
+      debugPrint('BOT_WELCOME_SELF uid=$me name=$nm');
+    } catch (_) {}
+  }
 
   Future<void> _welcome(String uid) async {
     if (_welcomed.contains(uid)) return;
