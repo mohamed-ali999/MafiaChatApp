@@ -68,28 +68,58 @@ jobs:
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
       - name: Build release APK (one universal file, obfuscated)
-        # الموبايلات الحقيقية arm بس، فمنع الدخول لأي مكتبة x86 جوه الفايل العام
-        env:
-          ABI_FILTERS: arm64-v8a,armeabi-v7a
         run: |
           flutter build apk --release --obfuscate --split-debug-info=build/symbols --target-platform android-arm,android-arm64
-          cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/mafiachat-universal.apk
+          APKDIR=build/app/outputs/flutter-apk
+          cp "$APKDIR/app-release.apk" "$APKDIR/mafiachat-universal.apk"
+          python3 - "$APKDIR/mafiachat-universal.apk" <<'PYEOF'
+          import shutil, sys, zipfile
+          src = sys.argv[1]
+          tmp = src + '.tmp'
+          zin = zipfile.ZipFile(src)
+          zout = zipfile.ZipFile(tmp, 'w')
+          dropped = []
+          for it in zin.infolist():
+              n = it.filename
+              sig = n.startswith('META-INF/') and n.upper().endswith(('.RSA', '.SF', '.MF', '.DSA'))
+              if n.startswith('lib/x86') or sig:
+                  dropped.append(n)
+                  continue
+              zi = zipfile.ZipInfo(n, date_time=it.date_time)
+              zi.compress_type = it.compress_type
+              zi.external_attr = it.external_attr
+              zout.writestr(zi, zin.read(n))
+          zout.close()
+          zin.close()
+          shutil.move(tmp, src)
+          print('removed %d entries (x86 libs + old signatures)' % len(dropped))
+          PYEOF
+          if [ ! -f "$HOME/.android/debug.keystore" ]; then
+            mkdir -p "$HOME/.android"
+            keytool -genkeypair -keystore "$HOME/.android/debug.keystore" -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
+          echo "build-tools: $BT"
+          "$BT/zipalign" -f -p 4 "$APKDIR/mafiachat-universal.apk" "$APKDIR/uni-aligned.apk"
+          "$BT/apksigner" sign --ks "$HOME/.android/debug.keystore" --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey --out "$APKDIR/uni-signed.apk" "$APKDIR/uni-aligned.apk"
+          mv "$APKDIR/uni-signed.apk" "$APKDIR/mafiachat-universal.apk"
+          rm -f "$APKDIR/uni-aligned.apk"
+          "$BT/apksigner" verify --print-certs "$APKDIR/mafiachat-universal.apk"
           echo "--- universal apk ---"
-          ls -l build/app/outputs/flutter-apk/*.apk
-          python3 - <<'PYEOF'
-          import zipfile, sys
-          z = zipfile.ZipFile('build/app/outputs/flutter-apk/mafiachat-universal.apk')
+          ls -l "$APKDIR"/*.apk
+          python3 - "$APKDIR/mafiachat-universal.apk" <<'PYEOF'
+          import os, sys, zipfile
+          p = sys.argv[1]
+          z = zipfile.ZipFile(p)
           abis = sorted({n.split('/')[1] for n in z.namelist() if n.startswith('lib/')})
           print('abis inside the universal apk:', abis)
+          print('universal apk bytes:', os.path.getsize(p), '=', round(os.path.getsize(p)/1048576, 1), 'MB')
           bad = [a for a in abis if a not in ('arm64-v8a', 'armeabi-v7a')]
           if bad:
               sys.exit('unexpected abis in the universal apk: %s' % bad)
-          print('universal apk bytes:', __import__('os').path.getsize('build/app/outputs/flutter-apk/mafiachat-universal.apk'))
           PYEOF
 
       - name: Build x86_64 APK for the emulator (same obfuscation)
-        env:
-          ABI_FILTERS: x86_64
         run: |
           flutter build apk --release --obfuscate --split-debug-info=build/symbols --target-platform android-x64
           cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/app-x86_64-release.apk
