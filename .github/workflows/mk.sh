@@ -75,3 +75,5 @@ fi
 adb logcat -d > logcat.txt 2>/dev/null
 log MK_DONE
 exit 0
+
+# rerun marker
