@@ -56,7 +56,11 @@ if [ -n "$NEW" ]; then
   log "room_new name=$NAME0 hash=$HASH"
   if [ "$HASH" = "$EXP" ]; then log "ROOM_HASH_OK"; else log "ROOM_HASH_FAIL"; fi
   # تنظيف: الغرفة دي بتاعتنا احنا، بنمسحها
-  echo "$NEW" > /tmp/rid.txt; log "space_room=$NEW (kept for admin/item7/bots, deleted by cleanup.sh)"
+  # خلي غرفتنا تبقى أول واحدة في القائمة + اسم نضيف
+curl -s -m 20 -X PUT "$DB/rooms/$NEW/order.json?auth=$TOK" -H 'Content-Type: application/json' -d '-1' > /dev/null 2>&1
+curl -s -m 20 -X PUT "$DB/rooms/$NEW/name.json?auth=$TOK" -H 'Content-Type: application/json' -d '"cispace"' > /dev/null 2>&1
+log "space_order=$(curl -s -m 20 "$DB/rooms/$NEW/order.json?auth=$TOK") space_name=$(curl -s -m 20 "$DB/rooms/$NEW/name.json?auth=$TOK")"
+echo "$NEW" > /tmp/rid.txt; log "space_room=$NEW (kept for admin/item7/bots, deleted by cleanup.sh)"
   AFTER=$(curl -s -m 25 "$DB/rooms.json?auth=$TOK&shallow=true" | jq -r 'keys|join(",")' 2>/dev/null)
   log "rooms_after=$AFTER"
   [ "$BEFORE" = "$AFTER" ] && log "ROOMS_UNCHANGED_OK" || log "ROOMS_UNCHANGED_FAIL"
