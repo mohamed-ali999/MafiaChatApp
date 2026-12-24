@@ -67,17 +67,30 @@ jobs:
       - name: Analyse
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
-      - name: Build release APK (split per ABI + obfuscated)
+      - name: Build release APK (one universal file, obfuscated)
         run: |
-          flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols
-          echo "--- sizes ---"
+          flutter build apk --release --obfuscate --split-debug-info=build/symbols --target-platform android-arm,android-arm64
+          cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/mafiachat-universal.apk
+          echo "--- universal apk ---"
           ls -l build/app/outputs/flutter-apk/*.apk
+
+      - name: Build x86_64 APK for the emulator (same obfuscation)
+        run: |
+          flutter build apk --release --obfuscate --split-debug-info=build/symbols --target-platform android-x64
+          cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/app-x86_64-release.apk
+          ls -l build/app/outputs/flutter-apk/app-x86_64-release.apk
 
       - name: Upload APK artifact (x86_64 for the emulator)
         uses: actions/upload-artifact@v4
         with:
           name: mafiachat-apk
           path: build/app/outputs/flutter-apk/app-x86_64-release.apk
+
+      - name: Upload symbols (for de-obfuscating crashes)
+        uses: actions/upload-artifact@v4
+        with:
+          name: symbols
+          path: build/symbols
 
       - name: Read app version
         id: ver
@@ -92,9 +105,7 @@ jobs:
           tag_name: v${{ steps.ver.outputs.v }}
           name: "شات قروب العواطلية ${{ steps.ver.outputs.v }}"
           body: "نسخة الأندرويد 1.6.5: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، الستوري، وألعاب أونلاين: إكس أو، شطرنج، دومينو، وسلم وتعبان."
-          files: |
-            build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
-            build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
+          files: build/app/outputs/flutter-apk/mafiachat-universal.apk
 
   screenshot:
     needs: build
