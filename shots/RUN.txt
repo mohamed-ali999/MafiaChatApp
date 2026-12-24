@@ -1,0 +1,34 @@
+run=51642003361 sha=fe10836f445088d81a28e15f34e4281170469d63
+version=1.6.30+64
+shots:
+  shot-01-login.png 89938
+  shot-02-room-list.png 111465
+  shot-03-room.png 105866
+  shot-06-story-sheet.png 109028
+  shot-07-story-text.png 100543
+  shot-08-after-publish.png 111627
+  shot-09-story-viewer.png 139731
+  shot-10-games-tab.png 132011
+  shot-11-games-panel.png 84116
+  shot-32-mic-seats.png 110311
+  shot-33-mic-peer-joined.png 114683
+  shot-34-mic-muted.png 111029
+  shot-35-mic-open.png 110724
+  shot-36-mic-left.png 106311
+  shot-37-voice-note.png 121488
+  shot-38-voice-playing.png 121492
+  shot-39-mention.png 136096
+  shot-42-name-mention.png 148979
+  shot-43-name-mention-sent.png 160445
+  shot-44-profile-edit.png 112467
+  shot-50-create-room.png 111737
+  shot-60-shop.png 112208
+  shot-64-members.png 112253
+  shot-80-dms.png 51954
+  shot-81-dm-thread.png 40047
+  shot-82-notifications.png 88497
+  shot-83-me.png 113489
+  shot-84-me-scrolled.png 128196
+  shot-85-members.png 121449
+  shot-86-games.png 131939
+  shot-87-rooms.png 112005

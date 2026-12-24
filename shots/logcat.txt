@@ -1,0 +1,1641 @@
+--------- beginning of main
+12-24 18:32:40.636  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:40.636  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:40.799  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:40.800  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:40.800  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:40.800  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:40.800  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:40.800  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:40.891  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:40.894  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:40.901  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:40.902  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:40.902  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:40.961  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.137  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.138  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.301  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.301  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.302  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.302  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.302  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.302  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.391  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.394  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.401  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.403  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.404  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.430  7105  7105 I flutter : ROOM_SEND x=28 y=2123 w=127 h=127
+12-24 18:32:41.430  7105  7105 I flutter : ROOM_FIELD x=176 y=2120 w=745 h=132
+12-24 18:32:41.430  7105  7105 I flutter : ROOM_SETTINGS x=450 y=147 w=132 h=132
+12-24 18:32:41.430  7105  7105 I flutter : ROOM_ATTACH x=921 y=2120 w=132 h=132
+12-24 18:32:41.430  7105  7105 I flutter : MIC_SEAT1 x=781 y=301 w=165 h=146
+12-24 18:32:41.430  7105  7105 I flutter : MIC_SEAT2 x=466 y=301 w=165 h=146
+12-24 18:32:41.431  7105  7105 I flutter : MIC_SEAT3 x=150 y=301 w=165 h=146
+12-24 18:32:41.461  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.639  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.639  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.802  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.802  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.803  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.803  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.803  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.803  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.893  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.894  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.901  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.904  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.904  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:41.947  7105  7105 I flutter : MEMBER_ROW0 x=-270 y=471 w=1080 h=198
+12-24 18:32:41.947  7105  7105 I flutter : MEMBER_ROW1 x=-270 y=670 w=1080 h=198
+12-24 18:32:41.947  7105  7105 I flutter : MEMBER_ROW2 x=-270 y=868 w=1080 h=198
+12-24 18:32:41.947  7105  7105 I flutter : MEMBER_ROW3 x=-270 y=1066 w=1080 h=198
+12-24 18:32:41.948  7105  7105 I flutter : MEMBER_ROW4 x=-270 y=1264 w=1080 h=198
+12-24 18:32:41.948  7105  7105 I flutter : MEMBER_ROW5 x=-270 y=1462 w=1080 h=198
+12-24 18:32:41.949  7105  7105 I flutter : MEMBER_ROW6 x=-270 y=1660 w=1080 h=198
+12-24 18:32:41.949  7105  7105 I flutter : MEMBER_ROW7 x=-270 y=1858 w=1080 h=198
+12-24 18:32:41.950  7105  7105 I flutter : MEMBER_ROW8 x=-270 y=2056 w=1080 h=198
+12-24 18:32:41.950  7105  7105 I flutter : MEMBER_ROW9 x=-270 y=2254 w=1080 h=198
+12-24 18:32:41.950  7105  7105 I flutter : MEMBER_ROW10 x=-270 y=2452 w=1080 h=198
+12-24 18:32:41.951  7105  7105 I flutter : MEMBER_ROW11 x=-270 y=2650 w=1080 h=198
+12-24 18:32:41.962  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.140  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.141  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.303  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.303  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.303  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.304  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.304  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.304  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.353  7105  7105 I flutter : GAMES_TILE online x=-232 y=329 w=1003 h=231
+12-24 18:32:42.353  7105  7105 I flutter : GAMES_TILE rps x=-232 y=560 w=1003 h=231
+12-24 18:32:42.353  7105  7105 I flutter : GAMES_TILE sudoku x=-232 y=791 w=1003 h=231
+12-24 18:32:42.353  7105  7105 I flutter : GAMES_TILE snake x=-232 y=1022 w=1003 h=231
+12-24 18:32:42.353  7105  7105 I flutter : GAMES_TILE domino x=-232 y=1253 w=1003 h=231
+12-24 18:32:42.394  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.395  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.401  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.404  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.404  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.462  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.642  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.643  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.804  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.805  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.805  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.805  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.805  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.806  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.895  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.896  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.901  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.905  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.905  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:42.962  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.144  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.144  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.304  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.305  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.305  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.305  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.307  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.307  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.352  7105  7105 I flutter : HOME_CREATE x=16 y=147 w=132 h=132
+12-24 18:32:43.353  7105  7105 I flutter : PROF_EDIT_BTN x=88 y=1000 w=364 h=132
+12-24 18:32:43.353  7105  7105 I flutter : SHOP_ENTRY x=-204 y=1501 w=948 h=154
+12-24 18:32:43.354  7105  7105 I flutter : NAV_ROOMS x=669 y=2106 w=66 h=66
+12-24 18:32:43.354  7105  7105 I flutter : NAV_MEMBERS x=453 y=2106 w=66 h=66
+12-24 18:32:43.354  7105  7105 I flutter : NAV_DMS x=237 y=2106 w=66 h=66
+12-24 18:32:43.354  7105  7105 I flutter : NAV_GAMES x=21 y=2106 w=66 h=66
+12-24 18:32:43.354  7105  7105 I flutter : NAV_ME x=-195 y=2106 w=66 h=66
+12-24 18:32:43.395  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.397  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.401  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.405  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.406  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.462  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.645  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.645  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.806  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.807  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.807  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.807  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.807  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.807  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.897  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.897  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.902  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.906  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.906  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:43.963  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.146  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.146  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.307  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.307  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.307  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.307  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.308  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.308  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.353  7105  7105 I flutter : GAMES_TILE online x=-232 y=329 w=1003 h=231
+12-24 18:32:44.353  7105  7105 I flutter : GAMES_TILE rps x=-232 y=560 w=1003 h=231
+12-24 18:32:44.353  7105  7105 I flutter : GAMES_TILE sudoku x=-232 y=791 w=1003 h=231
+12-24 18:32:44.353  7105  7105 I flutter : GAMES_TILE snake x=-232 y=1022 w=1003 h=231
+12-24 18:32:44.353  7105  7105 I flutter : GAMES_TILE domino x=-232 y=1253 w=1003 h=231
+12-24 18:32:44.397  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.398  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.402  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.406  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.406  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.430  7105  7105 I flutter : ROOM_SEND x=28 y=2123 w=127 h=127
+12-24 18:32:44.430  7105  7105 I flutter : ROOM_FIELD x=176 y=2120 w=745 h=132
+12-24 18:32:44.430  7105  7105 I flutter : ROOM_SETTINGS x=450 y=147 w=132 h=132
+12-24 18:32:44.430  7105  7105 I flutter : ROOM_ATTACH x=921 y=2120 w=132 h=132
+12-24 18:32:44.430  7105  7105 I flutter : MIC_SEAT1 x=781 y=301 w=165 h=146
+12-24 18:32:44.431  7105  7105 I flutter : MIC_SEAT2 x=466 y=301 w=165 h=146
+12-24 18:32:44.431  7105  7105 I flutter : MIC_SEAT3 x=150 y=301 w=165 h=146
+12-24 18:32:44.464  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.647  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+--------- beginning of kernel
+12-24 18:32:44.829     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7185 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-24 18:32:44.648  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.671  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onKeyDown():2444 Received KEYCODE_BACK. isAllViewsInvisible=true
+--------- beginning of system
+12-24 18:32:44.672   523   541 D AutofillManagerService: onBackKeyPressed()
+12-24 18:32:44.689  7105  7128 D EGL_emulation: app_time_stats: avg=4540.72ms min=12.52ms max=17337.18ms count=4
+12-24 18:32:44.807  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.808  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.808  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.808  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.808  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.808  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.899  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.900  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.903  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.906  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.907  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:44.947  7105  7105 I flutter : MEMBER_ROW0 x=0 y=471 w=1080 h=198
+12-24 18:32:44.947  7105  7105 I flutter : MEMBER_ROW1 x=0 y=670 w=1080 h=198
+12-24 18:32:44.948  7105  7105 I flutter : MEMBER_ROW2 x=0 y=868 w=1080 h=198
+12-24 18:32:44.948  7105  7105 I flutter : MEMBER_ROW3 x=0 y=1066 w=1080 h=198
+12-24 18:32:44.949  7105  7105 I flutter : MEMBER_ROW4 x=0 y=1264 w=1080 h=198
+12-24 18:32:44.949  7105  7105 I flutter : MEMBER_ROW5 x=0 y=1462 w=1080 h=198
+12-24 18:32:44.949  7105  7105 I flutter : MEMBER_ROW6 x=0 y=1660 w=1080 h=198
+12-24 18:32:44.950  7105  7105 I flutter : MEMBER_ROW7 x=0 y=1858 w=1080 h=198
+12-24 18:32:44.953  7105  7105 I flutter : MEMBER_ROW8 x=0 y=2056 w=1080 h=198
+12-24 18:32:44.953  7105  7105 I flutter : MEMBER_ROW9 x=0 y=2254 w=1080 h=198
+12-24 18:32:44.953  7105  7105 I flutter : MEMBER_ROW10 x=0 y=2452 w=1080 h=198
+12-24 18:32:44.953  7105  7105 I flutter : MEMBER_ROW11 x=0 y=2650 w=1080 h=198
+12-24 18:32:45.000  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.148  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.148  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.308  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.308  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.309  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.309  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.309  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.309  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.372  4504  4504 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-24 18:32:45.400  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.401  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.403  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.407  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.408  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.501  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.649  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.649  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.809  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.809  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.809  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.810  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.810  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.810  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.901  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.901  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.903  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.908  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:45.908  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.001  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.149  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.150  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.310  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.310  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.310  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.311  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.311  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.311  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.352  7105  7105 I flutter : HOME_CREATE x=286 y=147 w=132 h=132
+12-24 18:32:46.352  7105  7105 I flutter : PROF_EDIT_BTN x=358 y=1000 w=364 h=132
+12-24 18:32:46.352  7105  7105 I flutter : SHOP_ENTRY x=66 y=1501 w=948 h=154
+12-24 18:32:46.353  7105  7105 I flutter : GAMES_TILE online x=39 y=329 w=1003 h=231
+12-24 18:32:46.353  7105  7105 I flutter : GAMES_TILE rps x=39 y=560 w=1003 h=231
+12-24 18:32:46.353  7105  7105 I flutter : GAMES_TILE sudoku x=39 y=791 w=1003 h=231
+12-24 18:32:46.353  7105  7105 I flutter : GAMES_TILE snake x=39 y=1022 w=1003 h=231
+12-24 18:32:46.353  7105  7105 I flutter : GAMES_TILE domino x=39 y=1253 w=1003 h=231
+12-24 18:32:46.353  7105  7105 I flutter : NAV_ROOMS x=939 y=2106 w=66 h=66
+12-24 18:32:46.353  7105  7105 I flutter : NAV_MEMBERS x=723 y=2106 w=66 h=66
+12-24 18:32:46.353  7105  7105 I flutter : NAV_DMS x=507 y=2106 w=66 h=66
+12-24 18:32:46.354  7105  7105 I flutter : NAV_GAMES x=291 y=2106 w=66 h=66
+12-24 18:32:46.354  7105  7105 I flutter : NAV_ME x=75 y=2106 w=66 h=66
+12-24 18:32:46.402  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.402  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.404  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.408  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.410  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.502  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.651  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.651  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.810  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.811  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.811  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.811  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.811  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.812  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.903  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.903  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.904  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.908  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:46.910  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.004  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.152  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.152  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.312  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.312  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.312  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.313  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.313  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.313  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.404  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.404  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.405  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.408  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.410  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.505  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.653  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.654  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.716  7105  7105 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-24 18:32:47.716  7105  7105 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-24 18:32:47.726  7105  7128 D EGL_emulation: app_time_stats: avg=757.20ms min=32.83ms max=2692.10ms count=4
+12-24 18:32:47.813  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.815  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.820  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.824  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.824  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.828  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.911  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.924  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.925  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.925  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.925  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:47.952  7105  7105 I flutter : MEMBER_ROW0 x=-270 y=471 w=1080 h=198
+12-24 18:32:47.952  7105  7105 I flutter : MEMBER_ROW1 x=-270 y=670 w=1080 h=198
+12-24 18:32:47.953  7105  7105 I flutter : MEMBER_ROW2 x=-270 y=868 w=1080 h=198
+12-24 18:32:47.953  7105  7105 I flutter : MEMBER_ROW3 x=-270 y=1066 w=1080 h=198
+12-24 18:32:47.953  7105  7105 I flutter : MEMBER_ROW4 x=-270 y=1264 w=1080 h=198
+12-24 18:32:47.953  7105  7105 I flutter : MEMBER_ROW5 x=-270 y=1462 w=1080 h=198
+12-24 18:32:47.953  7105  7105 I flutter : MEMBER_ROW6 x=-270 y=1660 w=1080 h=198
+12-24 18:32:47.953  7105  7105 I flutter : MEMBER_ROW7 x=-270 y=1858 w=1080 h=198
+12-24 18:32:47.953  7105  7105 I flutter : MEMBER_ROW8 x=-270 y=2056 w=1080 h=198
+12-24 18:32:47.953  7105  7105 I flutter : MEMBER_ROW9 x=-270 y=2254 w=1080 h=198
+12-24 18:32:47.953  7105  7105 I flutter : MEMBER_ROW10 x=-270 y=2452 w=1080 h=198
+12-24 18:32:47.954  7105  7105 I flutter : MEMBER_ROW11 x=-270 y=2650 w=1080 h=198
+12-24 18:32:48.007  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.158  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.158  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.232  4504  4504 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-24 18:32:48.315  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.315  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.322  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.324  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.325  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.354  7105  7105 I flutter : GAMES_TILE online x=-232 y=329 w=1003 h=231
+12-24 18:32:48.355  7105  7105 I flutter : GAMES_TILE rps x=-232 y=560 w=1003 h=231
+12-24 18:32:48.355  7105  7105 I flutter : GAMES_TILE sudoku x=-232 y=791 w=1003 h=231
+12-24 18:32:48.355  7105  7105 I flutter : GAMES_TILE snake x=-232 y=1022 w=1003 h=231
+12-24 18:32:48.355  7105  7105 I flutter : GAMES_TILE domino x=-232 y=1253 w=1003 h=231
+12-24 18:32:48.383  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.412  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.424  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.425  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.427  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.428  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.517  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.661  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.661  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.748  7105  7128 D EGL_emulation: app_time_stats: avg=81.92ms min=46.00ms max=122.73ms count=12
+12-24 18:32:48.816  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.816  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.825  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.826  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.826  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.884  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.914  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.928  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.932  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.933  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:48.933  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.021  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.163  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.164  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.317  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.318  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.330  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.330  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.331  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.352  7105  7105 I flutter : HOME_CREATE x=16 y=147 w=132 h=132
+12-24 18:32:49.353  7105  7105 I flutter : PROF_EDIT_BTN x=88 y=1000 w=364 h=132
+12-24 18:32:49.353  7105  7105 I flutter : SHOP_ENTRY x=-204 y=1501 w=948 h=154
+12-24 18:32:49.354  7105  7105 I flutter : NAV_ROOMS x=669 y=2106 w=66 h=66
+12-24 18:32:49.354  7105  7105 I flutter : NAV_MEMBERS x=453 y=2106 w=66 h=66
+12-24 18:32:49.354  7105  7105 I flutter : NAV_DMS x=237 y=2106 w=66 h=66
+12-24 18:32:49.355  7105  7105 I flutter : NAV_GAMES x=21 y=2106 w=66 h=66
+12-24 18:32:49.355  7105  7105 I flutter : NAV_ME x=-195 y=2106 w=66 h=66
+12-24 18:32:49.386  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.415  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.428  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.434  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.434  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.434  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.524  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.664  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.665  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.748   398  1052 D audioserver: FGS Logger Transaction failed
+12-24 18:32:49.748   398  1052 D audioserver: -129
+12-24 18:32:49.800   398   509 D AudioFlinger: mixer(0x76e94bce6930) throttle end: throttle time(33)
+12-24 18:32:49.808  7105  7128 D EGL_emulation: app_time_stats: avg=96.36ms min=83.59ms max=109.71ms count=11
+12-24 18:32:49.853  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.854  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.854  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.854  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.854  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.887  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.917  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.930  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.934  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.934  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.935  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:49.936   398   509 D audioserver: FGS Logger Transaction failed
+12-24 18:32:49.936   398   509 D audioserver: -129
+12-24 18:32:50.028  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.166  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.166  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.353  7105  7105 I flutter : GAMES_TILE online x=39 y=329 w=1003 h=231
+12-24 18:32:50.353  7105  7105 I flutter : GAMES_TILE rps x=39 y=560 w=1003 h=231
+12-24 18:32:50.353  7105  7105 I flutter : GAMES_TILE sudoku x=39 y=791 w=1003 h=231
+12-24 18:32:50.353  7105  7105 I flutter : GAMES_TILE snake x=39 y=1022 w=1003 h=231
+12-24 18:32:50.353  7105  7105 I flutter : GAMES_TILE domino x=39 y=1253 w=1003 h=231
+12-24 18:32:50.355  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.355  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.356  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.356  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.356  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.388  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.417  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.430  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.434  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.435  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.435  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.529  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.667  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.667  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.856  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.857  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.857  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.857  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.857  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.889  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.918  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.930  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.935  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.936  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.936  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:50.947  7105  7105 I flutter : MEMBER_ROW0 x=0 y=471 w=1080 h=198
+12-24 18:32:50.947  7105  7105 I flutter : MEMBER_ROW1 x=0 y=670 w=1080 h=198
+12-24 18:32:50.947  7105  7105 I flutter : MEMBER_ROW2 x=0 y=868 w=1080 h=198
+12-24 18:32:50.947  7105  7105 I flutter : MEMBER_ROW3 x=0 y=1066 w=1080 h=198
+12-24 18:32:50.948  7105  7105 I flutter : MEMBER_ROW4 x=0 y=1264 w=1080 h=198
+12-24 18:32:50.948  7105  7105 I flutter : MEMBER_ROW5 x=0 y=1462 w=1080 h=198
+12-24 18:32:50.949  7105  7105 I flutter : MEMBER_ROW6 x=0 y=1660 w=1080 h=198
+12-24 18:32:50.949  7105  7105 I flutter : MEMBER_ROW7 x=0 y=1858 w=1080 h=198
+12-24 18:32:50.950  7105  7105 I flutter : MEMBER_ROW8 x=0 y=2056 w=1080 h=198
+12-24 18:32:50.950  7105  7105 I flutter : MEMBER_ROW9 x=0 y=2254 w=1080 h=198
+12-24 18:32:50.950  7105  7105 I flutter : MEMBER_ROW10 x=0 y=2452 w=1080 h=198
+12-24 18:32:50.951  7105  7105 I flutter : MEMBER_ROW11 x=0 y=2650 w=1080 h=198
+12-24 18:32:51.030  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.168  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.168  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.358  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.358  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.358  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.358  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.359  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.389  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.419  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.430  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.436  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.436  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.436  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.531  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.669  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.669  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.798  7105  7105 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-24 18:32:51.798  7105  7105 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-24 18:32:51.809  7105  7128 D EGL_emulation: app_time_stats: avg=331.38ms min=34.25ms max=1643.20ms count=6
+12-24 18:32:51.859  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.860  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.860  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.863  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.866  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.897  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.925  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.931  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.936  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.937  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:51.937  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.032  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.170  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.170  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.352  7105  7105 I flutter : HOME_CREATE x=286 y=147 w=132 h=132
+12-24 18:32:52.352  7105  7105 I flutter : PROF_EDIT_BTN x=358 y=1000 w=364 h=132
+12-24 18:32:52.353  7105  7105 I flutter : SHOP_ENTRY x=66 y=1501 w=948 h=154
+12-24 18:32:52.353  7105  7105 I flutter : GAMES_TILE online x=39 y=329 w=1003 h=231
+12-24 18:32:52.353  7105  7105 I flutter : GAMES_TILE rps x=39 y=560 w=1003 h=231
+12-24 18:32:52.353  7105  7105 I flutter : GAMES_TILE sudoku x=39 y=791 w=1003 h=231
+12-24 18:32:52.353  7105  7105 I flutter : GAMES_TILE snake x=39 y=1022 w=1003 h=231
+12-24 18:32:52.353  7105  7105 I flutter : GAMES_TILE domino x=39 y=1253 w=1003 h=231
+12-24 18:32:52.353  7105  7105 I flutter : NAV_ROOMS x=939 y=2106 w=66 h=66
+12-24 18:32:52.353  7105  7105 I flutter : NAV_MEMBERS x=723 y=2106 w=66 h=66
+12-24 18:32:52.354  7105  7105 I flutter : NAV_DMS x=507 y=2106 w=66 h=66
+12-24 18:32:52.354  7105  7105 I flutter : NAV_GAMES x=291 y=2106 w=66 h=66
+12-24 18:32:52.354  7105  7105 I flutter : NAV_ME x=75 y=2106 w=66 h=66
+12-24 18:32:52.360  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.361  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.361  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.365  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.366  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.398  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.426  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.431  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.437  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.438  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.438  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.533  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.671  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.671  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.792   343  1691 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 1994304
+12-24 18:32:52.862  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.863  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.863  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.866  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.867  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.899  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.927  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.931  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.938  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.938  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:52.938  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.033  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.171  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.172  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.364  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.364  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.364  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.368  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.368  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.401  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.427  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.432  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.439  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.439  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.439  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.534  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.673  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.673  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.865  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.865  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.865  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.868  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.868  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.876  7213  7213 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-24 18:32:53.876  7213  7213 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-24 18:32:54.071     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-24 18:32:53.888   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-24 18:32:53.889  7213  7214 I Gralloc4: mapper 4.x is not supported
+12-24 18:32:53.902  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.930  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.932  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.940  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.940  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.940  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:53.947  7105  7105 I flutter : MEMBER_ROW0 x=0 y=471 w=1080 h=198
+12-24 18:32:53.947  7105  7105 I flutter : MEMBER_ROW1 x=0 y=670 w=1080 h=198
+12-24 18:32:53.948  7105  7105 I flutter : MEMBER_ROW2 x=0 y=868 w=1080 h=198
+12-24 18:32:53.948  7105  7105 I flutter : MEMBER_ROW3 x=0 y=1066 w=1080 h=198
+12-24 18:32:53.948  7105  7105 I flutter : MEMBER_ROW4 x=0 y=1264 w=1080 h=198
+12-24 18:32:53.948  7105  7105 I flutter : MEMBER_ROW5 x=0 y=1462 w=1080 h=198
+12-24 18:32:53.949  7105  7105 I flutter : MEMBER_ROW6 x=0 y=1660 w=1080 h=198
+12-24 18:32:53.949  7105  7105 I flutter : MEMBER_ROW7 x=0 y=1858 w=1080 h=198
+12-24 18:32:53.950  7105  7105 I flutter : MEMBER_ROW8 x=0 y=2056 w=1080 h=198
+12-24 18:32:53.950  7105  7105 I flutter : MEMBER_ROW9 x=0 y=2254 w=1080 h=198
+12-24 18:32:53.950  7105  7105 I flutter : MEMBER_ROW10 x=0 y=2452 w=1080 h=198
+12-24 18:32:53.951  7105  7105 I flutter : MEMBER_ROW11 x=0 y=2650 w=1080 h=198
+12-24 18:32:54.035  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.101   523   596 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10192; state: DISABLED
+12-24 18:32:54.101   523   596 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10192; state: DISABLED
+12-24 18:32:54.102   523   596 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10192; state: DISABLED
+12-24 18:32:54.102   523   596 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10192; state: DISABLED
+12-24 18:32:54.104   523   596 W PackageManager: Default package for ROLE_HOME is not set in RoleManager
+12-24 18:32:54.165   398  1052 D audioserver: FGS Logger Transaction failed
+12-24 18:32:54.165   398  1052 D audioserver: -129
+12-24 18:32:54.174  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.174  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.187  7105  7105 I ImeTracker: com.mafiachat.mafiachat_app:5d508897: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-24 18:32:54.190  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-24 18:32:54.191  7105  7105 D InputMethodManager: showSoftInput() view=v30{f59e313 VFE...... .F....ID 0,0-1080,2274 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-24 18:32:54.191  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-24 18:32:54.191  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mafiachat.mafiachat_app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, false)
+12-24 18:32:54.191  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-24 18:32:54.192  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-24 18:32:54.192   523   826 D OomAdjuster: Not killing cached processes
+12-24 18:32:54.194  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mafiachat.mafiachat_app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, false)
+12-24 18:32:54.195  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-24 18:32:54.196  1543  1604 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:393
+12-24 18:32:54.197  1543  1543 W ModuleManager: ModuleManager.loadModule():450 Module erj is not available
+12-24 18:32:54.198   523  2322 W FillRequestEventLogger: Couldn't find packageName: com.google.android.inputmethod.latin
+12-24 18:32:54.202  7105  7105 I ImeTracker: com.mafiachat.mafiachat_app:838b12cc: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-24 18:32:54.202  7105  7105 D InputMethodManager: showSoftInput() view=v30{f59e313 VFE...... .F....ID 0,0-1080,2274 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-24 18:32:54.208   523   523 D AutofillInlineSuggestionsRequestSession: onCreateInlineSuggestionsRequestLocked called: 1073741824:-1584928547@1838133452
+12-24 18:32:54.210  7105  7128 D EGL_emulation: app_time_stats: avg=1200.47ms min=62.60ms max=2338.33ms count=2
+12-24 18:32:54.212   398   509 D AudioFlinger: mixer(0x76e94bce6930) throttle end: throttle time(32)
+12-24 18:32:54.227  7105  7123 D EGL_emulation: app_time_stats: avg=24922.71ms min=425.96ms max=49419.46ms count=2
+12-24 18:32:54.238  1543  1543 I InputContextChangeTracker: InputContextChangeTracker.fixLyingSelectionRangeFromSurroundingText():1497 fixLyingSelectionRangeFromSurroundingText(): [-1, -1]([-1, -1]) -> [0, 0]([0, 0])
+12-24 18:32:54.239  1543  1543 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-24 18:32:54.239  1543  1543 W Keyboard: Keyboard.getKeyboardViewHelper():619 null helper is returned: keyboardDef=iia{className=.keyboard.impl.Keyboard, id=#0x7f0b04ad, initialStates=0, keyboardViewDefs=[], keyTextSizeRatio=1.0, persistentStates=0, persistentStatesPrefKey=null, popupBubbleLayoutId=#0x7f0e04dd, recentKeyLayoutId=0, recentKeyPopupLayoutId=0, recentKeyType=null, rememberRecentKey=NONE, sessionStates=0}, type=HEADER, helpersCreated=[null, null, null], 
+12-24 18:32:54.240  1543  1543 W Keyboard: Keyboard.getKeyboardViewHelper():619 null helper is returned: keyboardDef=iia{className=.keyboard.impl.Keyboard, id=#0x7f0b04ad, initialStates=0, keyboardViewDefs=[], keyTextSizeRatio=1.0, persistentStates=0, persistentStatesPrefKey=null, popupBubbleLayoutId=#0x7f0e04dd, recentKeyLayoutId=0, recentKeyPopupLayoutId=0, recentKeyType=null, rememberRecentKey=NONE, sessionStates=0}, type=BODY, helpersCreated=[null, null, null], 
+12-24 18:32:54.240  1543  1543 W Keyboard: Keyboard.getKeyboardViewHelper():619 null helper is returned: keyboardDef=iia{className=.keyboard.impl.Keyboard, id=#0x7f0b04ad, initialStates=0, keyboardViewDefs=[], keyTextSizeRatio=1.0, persistentStates=0, persistentStatesPrefKey=null, popupBubbleLayoutId=#0x7f0e04dd, recentKeyLayoutId=0, recentKeyPopupLayoutId=0, recentKeyType=null, rememberRecentKey=NONE, sessionStates=0}, type=FLOATING_CANDIDATES, helpersCreated=[null, null, null], 
+12-24 18:32:54.246  1543  1543 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:393
+12-24 18:32:54.246  1543  1543 W Keyboard: Keyboard.getKeyboardViewHelper():619 null helper is returned: keyboardDef=iia{className=.keyboard.impl.Keyboard, id=#0x7f0b04ad, initialStates=0, keyboardViewDefs=[], keyTextSizeRatio=1.0, persistentStates=0, persistentStatesPrefKey=null, popupBubbleLayoutId=#0x7f0e04dd, recentKeyLayoutId=0, recentKeyPopupLayoutId=0, recentKeyType=null, rememberRecentKey=NONE, sessionStates=0}, type=HEADER, helpersCreated=[null, null, null], 
+12-24 18:32:54.246  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = HIDE
+12-24 18:32:54.246  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+12-24 18:32:54.246  1543  1543 W Keyboard: Keyboard.getKeyboardViewHelper():619 null helper is returned: keyboardDef=iia{className=.keyboard.impl.Keyboard, id=#0x7f0b04ad, initialStates=0, keyboardViewDefs=[], keyTextSizeRatio=1.0, persistentStates=0, persistentStatesPrefKey=null, popupBubbleLayoutId=#0x7f0e04dd, recentKeyLayoutId=0, recentKeyPopupLayoutId=0, recentKeyType=null, rememberRecentKey=NONE, sessionStates=0}, type=BODY, helpersCreated=[null, null, null], 
+12-24 18:32:54.246  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = HIDE
+12-24 18:32:54.246  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+12-24 18:32:54.246  1543  1543 W Keyboard: Keyboard.getKeyboardViewHelper():619 null helper is returned: keyboardDef=iia{className=.keyboard.impl.Keyboard, id=#0x7f0b04ad, initialStates=0, keyboardViewDefs=[], keyTextSizeRatio=1.0, persistentStates=0, persistentStatesPrefKey=null, popupBubbleLayoutId=#0x7f0e04dd, recentKeyLayoutId=0, recentKeyPopupLayoutId=0, recentKeyType=null, rememberRecentKey=NONE, sessionStates=0}, type=FLOATING_CANDIDATES, helpersCreated=[null, null, null], 
+12-24 18:32:54.246  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+12-24 18:32:54.246  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+12-24 18:32:54.247  1543  1543 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:393
+12-24 18:32:54.247  1543  1543 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:393
+12-24 18:32:54.247  1543  1543 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=false
+12-24 18:32:54.247  1543  1543 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:HARD_QWERTY systemPaddingBottom:-1
+12-24 18:32:54.247  1543  1543 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:HARD_QWERTY systemPaddingBottom:-1
+12-24 18:32:54.248  1543  1543 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-24 18:32:54.252  1543  1543 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+12-24 18:32:54.253   523   596 D AutofillInlineSuggestionsRequestSession: onInlineSuggestionsUnsupported() called.
+12-24 18:32:54.253   523  2203 D AutofillInlineSuggestionsRequestSession: onInlineSuggestionsSessionInvalidated() called.
+12-24 18:32:54.254   523   940 I ImeTracker: com.mafiachat.mafiachat_app:5d508897: onFailed at PHASE_WM_SHOW_IME_RUNNER
+12-24 18:32:54.279  7105  7105 I AssistStructure: Flattened final assist data: 468 bytes, containing 1 windows, 3 views
+12-24 18:32:54.279   523  1769 D AutofillSession: createPendingIntent for request 5
+12-24 18:32:54.280   523  1769 D ContentCapturePerUserService: Notified activity assist data for activity: Token{74d6322 ActivityRecord{1d56b04 u0 com.mafiachat.mafiachat_app/.MainActivity t27}} without a session Id
+12-24 18:32:54.282   523   596 D CoreBackPreview: Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@611f143, mPriority=0, mIsAnimationCallback=false}
+12-24 18:32:54.329   523  2203 D ActivityManager: sync unfroze 5666 com.google.android.gms for 4
+12-24 18:32:54.331   523  2203 W ProcessStats: Tracking association SourceState{7eeebec com.google.android.inputmethod.latin/10141 BFgs #13926} whose proc state 4 is better than process ProcessState{b0cd4d0 com.google.android.gms/10131 pkg=com.google.android.gms} proc state 14 (23 skipped)
+12-24 18:32:54.345  5666  5666 D BoundBrokerSvc: onBind: Intent { act=com.google.firebase.dynamiclinks.service.START pkg=com.google.android.gms }
+12-24 18:32:54.354  7105  7105 I flutter : GAMES_TILE online x=39 y=329 w=1003 h=231
+12-24 18:32:54.355  7105  7105 I flutter : GAMES_TILE rps x=39 y=560 w=1003 h=231
+12-24 18:32:54.355  7105  7105 I flutter : GAMES_TILE sudoku x=39 y=791 w=1003 h=231
+12-24 18:32:54.355  7105  7105 I flutter : GAMES_TILE snake x=39 y=1022 w=1003 h=231
+12-24 18:32:54.355  7105  7105 I flutter : GAMES_TILE domino x=39 y=1253 w=1003 h=231
+12-24 18:32:54.377  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.377  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.384  5666  5666 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.firebase.dynamiclinks.service.START pkg=com.google.android.gms }
+12-24 18:32:54.435  4504  4504 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-24 18:32:54.445   523   523 W Looper  : Slow dispatch took 157ms main h=android.os.Handler c=com.android.internal.infra.ServiceConnector$Impl$$ExternalSyntheticLambda2@3d4dad8 m=0
+12-24 18:32:54.454   398   509 D audioserver: FGS Logger Transaction failed
+12-24 18:32:54.454   398   509 D audioserver: -129
+12-24 18:32:54.460  7105  7105 D InsetsController: show(ime(), fromIme=true)
+12-24 18:32:54.469  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.469  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.469  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.470  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.470  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.477  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.478  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.478  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.478  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.495  5552  5552 W AutofillChimeraService: Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+12-24 18:32:54.500  7105  7105 I ImeTracker: com.mafiachat.mafiachat_app:838b12cc: onShown
+12-24 18:32:54.529  5666  5666 D BoundBrokerSvc: onBind: Intent { act=com.google.android.mdd.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-24 18:32:54.529  5666  5666 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.mdd.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-24 18:32:54.536  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.629   523   523 W FillRequestEventLogger: Shouldn't be logging AutofillFillRequestReported again for same event
+12-24 18:32:54.629   523   523 W FillResponseEventLogger: Shouldn't be logging AutofillFillRequestReported again for same event
+12-24 18:32:54.630   523   523 D AutofillSession: clearPendingIntentLocked
+12-24 18:32:54.630   523   523 D AutofillInlineSuggestionsRequestSession: onInlineSuggestionsResponseLocked called for:1073741824:-1584928547@1838133452
+12-24 18:32:54.632  1550  1550 V InlineSuggestionRenderService: handleDestroySuggestionViews called for 0:1838133452
+12-24 18:32:54.637   523   541 D AutofillUI: destroySaveUiUiThread(): already destroyed
+12-24 18:32:54.774  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.780  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.786  5666  5666 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-24 18:32:54.793  5666  5666 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-24 18:32:54.803  5666  5666 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-24 18:32:54.812  5666  5666 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-24 18:32:54.812  5666  5666 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-24 18:32:54.818  5666  5666 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-24 18:32:54.878  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.878  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.970  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.971  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.971  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.972  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.975  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.981  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.982  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.983  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:54.983  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.037  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.213  7105  7128 D EGL_emulation: app_time_stats: avg=165.35ms min=44.29ms max=369.89ms count=6
+12-24 18:32:55.277  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.282  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.352  7105  7105 I flutter : HOME_CREATE x=286 y=147 w=132 h=132
+12-24 18:32:55.352  7105  7105 I flutter : PROF_EDIT_BTN x=358 y=1000 w=364 h=132
+12-24 18:32:55.352  7105  7105 I flutter : SHOP_ENTRY x=66 y=1501 w=948 h=154
+12-24 18:32:55.353  7105  7105 I flutter : NAV_ROOMS x=939 y=2106 w=66 h=66
+12-24 18:32:55.353  7105  7105 I flutter : NAV_MEMBERS x=723 y=2106 w=66 h=66
+12-24 18:32:55.354  7105  7105 I flutter : NAV_DMS x=507 y=2106 w=66 h=66
+12-24 18:32:55.355  7105  7105 I flutter : NAV_GAMES x=291 y=2106 w=66 h=66
+12-24 18:32:55.355  7105  7105 I flutter : NAV_ME x=75 y=2106 w=66 h=66
+12-24 18:32:55.379  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.380  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.471  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.471  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.472  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.472  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.475  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.482  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.483  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.483  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.484  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.538  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.783  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.783  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.879  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.880  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.972  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.972  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.973  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.973  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.975  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.983  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.984  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.984  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:55.984  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.039  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.284  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.285  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.353  7105  7105 I flutter : GAMES_TILE online x=39 y=329 w=1003 h=231
+12-24 18:32:56.353  7105  7105 I flutter : GAMES_TILE rps x=39 y=560 w=1003 h=231
+12-24 18:32:56.353  7105  7105 I flutter : GAMES_TILE sudoku x=39 y=791 w=1003 h=231
+12-24 18:32:56.353  7105  7105 I flutter : GAMES_TILE snake x=39 y=1022 w=1003 h=231
+12-24 18:32:56.353  7105  7105 I flutter : GAMES_TILE domino x=39 y=1253 w=1003 h=231
+12-24 18:32:56.381  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.381  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.473  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.473  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.473  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.474  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.475  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.485  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.485  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.485  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.485  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.539  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.716  7105  7128 D EGL_emulation: app_time_stats: avg=500.90ms min=498.17ms max=503.31ms count=3
+12-24 18:32:56.787  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.788  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.883  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.883  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.947  7105  7105 I flutter : MEMBER_ROW0 x=0 y=471 w=1080 h=198
+12-24 18:32:56.947  7105  7105 I flutter : MEMBER_ROW1 x=0 y=670 w=1080 h=198
+12-24 18:32:56.947  7105  7105 I flutter : MEMBER_ROW2 x=0 y=868 w=1080 h=198
+12-24 18:32:56.947  7105  7105 I flutter : MEMBER_ROW3 x=0 y=1066 w=1080 h=198
+12-24 18:32:56.948  7105  7105 I flutter : MEMBER_ROW4 x=0 y=1264 w=1080 h=198
+12-24 18:32:56.948  7105  7105 I flutter : MEMBER_ROW5 x=0 y=1462 w=1080 h=198
+12-24 18:32:56.949  7105  7105 I flutter : MEMBER_ROW6 x=0 y=1660 w=1080 h=198
+12-24 18:32:56.949  7105  7105 I flutter : MEMBER_ROW7 x=0 y=1858 w=1080 h=198
+12-24 18:32:56.950  7105  7105 I flutter : MEMBER_ROW8 x=0 y=2056 w=1080 h=198
+12-24 18:32:56.950  7105  7105 I flutter : MEMBER_ROW9 x=0 y=2254 w=1080 h=198
+12-24 18:32:56.950  7105  7105 I flutter : MEMBER_ROW10 x=0 y=2452 w=1080 h=198
+12-24 18:32:56.951  7105  7105 I flutter : MEMBER_ROW11 x=0 y=2650 w=1080 h=198
+12-24 18:32:56.973  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.974  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.974  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.974  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.975  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.986  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.986  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.986  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:56.987  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.040  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.206  1543  1604 W LatinCommonCountersMetricsProcessor: LatinCommonCountersMetricsProcessor$DelightProblemReporter.run():741 Missing LM for 'en'
+12-24 18:32:57.212   343  1691 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 2139008
+12-24 18:32:57.307  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.308  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.399  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.448  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.478  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.478  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.478  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.479  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.479  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.486  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.486  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.488  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.488  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.541  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.808  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.809  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.900  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.913  7105  7128 D EGL_emulation: app_time_stats: avg=165.83ms min=27.49ms max=500.13ms count=7
+12-24 18:32:57.949  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.980  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.981  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.981  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.982  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.983  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.987  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.987  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.988  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:57.988  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.041  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.230  4504  4504 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-24 18:32:58.247  4504  4544 D EGL_emulation: app_time_stats: avg=29999.90ms min=29999.90ms max=29999.90ms count=1
+12-24 18:32:58.309  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.311  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.352  7105  7105 I flutter : HOME_CREATE x=286 y=147 w=132 h=132
+12-24 18:32:58.352  7105  7105 I flutter : PROF_EDIT_BTN x=358 y=1000 w=364 h=132
+12-24 18:32:58.353  7105  7105 I flutter : SHOP_ENTRY x=66 y=1501 w=948 h=154
+12-24 18:32:58.353  7105  7105 I flutter : GAMES_TILE online x=39 y=329 w=1003 h=231
+12-24 18:32:58.353  7105  7105 I flutter : GAMES_TILE rps x=39 y=560 w=1003 h=231
+12-24 18:32:58.353  7105  7105 I flutter : GAMES_TILE sudoku x=39 y=791 w=1003 h=231
+12-24 18:32:58.353  7105  7105 I flutter : GAMES_TILE snake x=39 y=1022 w=1003 h=231
+12-24 18:32:58.353  7105  7105 I flutter : GAMES_TILE domino x=39 y=1253 w=1003 h=231
+12-24 18:32:58.353  7105  7105 I flutter : NAV_ROOMS x=939 y=2106 w=66 h=66
+12-24 18:32:58.353  7105  7105 I flutter : NAV_MEMBERS x=723 y=2106 w=66 h=66
+12-24 18:32:58.353  7105  7105 I flutter : NAV_DMS x=507 y=2106 w=66 h=66
+12-24 18:32:58.354  7105  7105 I flutter : NAV_GAMES x=291 y=2106 w=66 h=66
+12-24 18:32:58.354  7105  7105 I flutter : NAV_ME x=75 y=2106 w=66 h=66
+12-24 18:32:58.402  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.454  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.483  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.483  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.484  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.484  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.484  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.487  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.487  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.489  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.489  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.542  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.810  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.811  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.902  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.915  7105  7128 D EGL_emulation: app_time_stats: avg=500.64ms min=500.63ms max=500.64ms count=2
+12-24 18:32:58.955  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.984  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.985  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.985  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.985  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.985  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.987  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.987  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.989  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:58.990  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:59.043  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:59.311  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:59.312  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:59.405  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:59.455  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:59.486  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:59.486  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:59.487  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:59.487  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:59.487  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:59.487  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:59.487  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:59.489  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:59.491  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:59.542  7244  7244 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-24 18:32:59.543  7244  7244 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-24 18:32:59.544  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:59.738     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-24 18:32:59.556   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-24 18:32:59.556  7244  7245 I Gralloc4: mapper 4.x is not supported
+12-24 18:32:59.786   523  2326 W PackageManager: Default package for ROLE_HOME is not set in RoleManager
+12-24 18:32:59.812  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:59.812  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:59.850  7105  7105 I ImeTracker: com.mafiachat.mafiachat_app:2d21ae60: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-24 18:32:59.851  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onFinishInputView():2241 
+12-24 18:32:59.851   523  2326 D OomAdjuster: Not killing cached processes
+12-24 18:32:59.851  1543  1543 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-24 18:32:59.854  7105  7105 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@143220691 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@dc20fb0
+12-24 18:32:59.854   523  2326 D CoreBackPreview: Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@56d3daa, mPriority=0, mIsAnimationCallback=false}
+12-24 18:32:59.887  7105  7123 D EGL_emulation: app_time_stats: avg=1886.56ms min=47.89ms max=5248.96ms count=3
+12-24 18:32:59.916  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:59.918  7105  7105 I ImeTracker: com.mafiachat.mafiachat_app:12d3efbd: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-24 18:32:59.918   523  2326 I ImeTracker: com.mafiachat.mafiachat_app:12d3efbd: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 18:32:59.918  7105  7105 I ImeTracker: com.mafiachat.mafiachat_app:2d21ae60: onHidden
+12-24 18:32:59.927  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mafiachat.mafiachat_app fieldId=0 fieldName=null extras=null}, true)
+12-24 18:32:59.927  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-24 18:32:59.927  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-24 18:32:59.927  1543  1543 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-24 18:32:59.949  7105  7105 I flutter : MEMBER_ROW0 x=0 y=471 w=1080 h=198
+12-24 18:32:59.949  7105  7105 I flutter : MEMBER_ROW1 x=0 y=670 w=1080 h=198
+12-24 18:32:59.950  7105  7105 I flutter : MEMBER_ROW2 x=0 y=868 w=1080 h=198
+12-24 18:32:59.950  7105  7105 I flutter : MEMBER_ROW3 x=0 y=1066 w=1080 h=198
+12-24 18:32:59.950  7105  7105 I flutter : MEMBER_ROW4 x=0 y=1264 w=1080 h=198
+12-24 18:32:59.950  7105  7105 I flutter : MEMBER_ROW5 x=0 y=1462 w=1080 h=198
+12-24 18:32:59.950  7105  7105 I flutter : MEMBER_ROW6 x=0 y=1660 w=1080 h=198
+12-24 18:32:59.950  7105  7105 I flutter : MEMBER_ROW7 x=0 y=1858 w=1080 h=198
+12-24 18:32:59.951  7105  7105 I flutter : MEMBER_ROW8 x=0 y=2056 w=1080 h=198
+12-24 18:32:59.951  7105  7105 I flutter : MEMBER_ROW9 x=0 y=2254 w=1080 h=198
+12-24 18:32:59.951  7105  7105 I flutter : MEMBER_ROW10 x=0 y=2452 w=1080 h=198
+12-24 18:32:59.951  7105  7105 I flutter : MEMBER_ROW11 x=0 y=2650 w=1080 h=198
+12-24 18:32:59.957  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:32:59.970  7105  7128 D EGL_emulation: app_time_stats: avg=527.39ms min=500.08ms max=554.70ms count=2
+12-24 18:33:00.010  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.010  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.011  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.011  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.011  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.011  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.012  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.018  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.018  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.020  1661  1969 I AiAiEcho: Predicting[0]: 
+12-24 18:33:00.020  1661  1969 I AiAiEcho: EchoTargets: 
+12-24 18:33:00.020  1661  1969 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 18:33:00.021  1661  1969 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 18:33:00.021  1661  1969 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-24 18:33:00.024  4504  4504 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-24 18:33:00.056  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.067  4504  4544 D EGL_emulation: app_time_stats: avg=1818.98ms min=1818.98ms max=1818.98ms count=1
+12-24 18:33:00.313  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.314  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.353  7105  7105 I flutter : GAMES_TILE online x=39 y=329 w=1003 h=231
+12-24 18:33:00.353  7105  7105 I flutter : GAMES_TILE rps x=39 y=560 w=1003 h=231
+12-24 18:33:00.353  7105  7105 I flutter : GAMES_TILE sudoku x=39 y=791 w=1003 h=231
+12-24 18:33:00.353  7105  7105 I flutter : GAMES_TILE snake x=39 y=1022 w=1003 h=231
+12-24 18:33:00.353  7105  7105 I flutter : GAMES_TILE domino x=39 y=1253 w=1003 h=231
+12-24 18:33:00.417  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.458  4504  4504 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-24 18:33:00.458  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.510  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.511  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.511  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.512  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.512  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.512  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.513  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.518  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.518  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.557  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.814  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.814  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.917  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:00.958  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.012  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.012  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.012  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.012  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.013  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.013  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.013  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.018  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.019  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.058  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.316  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.316  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.352  7105  7105 I flutter : HOME_CREATE x=286 y=147 w=132 h=132
+12-24 18:33:01.352  7105  7105 I flutter : PROF_EDIT_BTN x=358 y=1000 w=364 h=132
+12-24 18:33:01.352  7105  7105 I flutter : SHOP_ENTRY x=66 y=1501 w=948 h=154
+12-24 18:33:01.353  7105  7105 I flutter : NAV_ROOMS x=939 y=2106 w=66 h=66
+12-24 18:33:01.353  7105  7105 I flutter : NAV_MEMBERS x=723 y=2106 w=66 h=66
+12-24 18:33:01.353  7105  7105 I flutter : NAV_DMS x=507 y=2106 w=66 h=66
+12-24 18:33:01.354  7105  7105 I flutter : NAV_GAMES x=291 y=2106 w=66 h=66
+12-24 18:33:01.354  7105  7105 I flutter : NAV_ME x=75 y=2106 w=66 h=66
+12-24 18:33:01.418  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.459  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.513  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.513  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.513  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.513  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.513  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.513  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.514  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.519  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.519  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.559  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.817  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.817  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.919  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:01.960  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.013  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.014  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.014  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.014  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.014  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.014  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.014  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.019  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.019  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.059  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.317  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.318  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.353  7105  7105 I flutter : GAMES_TILE online x=39 y=329 w=1003 h=231
+12-24 18:33:02.353  7105  7105 I flutter : GAMES_TILE rps x=39 y=560 w=1003 h=231
+12-24 18:33:02.353  7105  7105 I flutter : GAMES_TILE sudoku x=39 y=791 w=1003 h=231
+12-24 18:33:02.353  7105  7105 I flutter : GAMES_TILE snake x=39 y=1022 w=1003 h=231
+12-24 18:33:02.353  7105  7105 I flutter : GAMES_TILE domino x=39 y=1253 w=1003 h=231
+12-24 18:33:02.420  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.460  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.515  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.515  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.516  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.516  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.516  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.516  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.516  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.519  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.520  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.562  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.819  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.819  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.921  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:02.947  7105  7105 I flutter : MEMBER_ROW0 x=0 y=471 w=1080 h=198
+12-24 18:33:02.947  7105  7105 I flutter : MEMBER_ROW1 x=0 y=670 w=1080 h=198
+12-24 18:33:02.947  7105  7105 I flutter : MEMBER_ROW2 x=0 y=868 w=1080 h=198
+12-24 18:33:02.947  7105  7105 I flutter : MEMBER_ROW3 x=0 y=1066 w=1080 h=198
+12-24 18:33:02.948  7105  7105 I flutter : MEMBER_ROW4 x=0 y=1264 w=1080 h=198
+12-24 18:33:02.948  7105  7105 I flutter : MEMBER_ROW5 x=0 y=1462 w=1080 h=198
+12-24 18:33:02.949  7105  7105 I flutter : MEMBER_ROW6 x=0 y=1660 w=1080 h=198
+12-24 18:33:02.949  7105  7105 I flutter : MEMBER_ROW7 x=0 y=1858 w=1080 h=198
+12-24 18:33:02.950  7105  7105 I flutter : MEMBER_ROW8 x=0 y=2056 w=1080 h=198
+12-24 18:33:02.950  7105  7105 I flutter : MEMBER_ROW9 x=0 y=2254 w=1080 h=198
+12-24 18:33:02.950  7105  7105 I flutter : MEMBER_ROW10 x=0 y=2452 w=1080 h=198
+12-24 18:33:02.951  7105  7105 I flutter : MEMBER_ROW11 x=0 y=2650 w=1080 h=198
+12-24 18:33:02.960  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.015  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.016  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.016  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.016  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.016  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.017  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.017  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.019  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.020  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.062  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.320  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.320  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.422  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.461  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.463  4504  4504 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-24 18:33:03.517  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.517  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.518  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.518  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.518  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.518  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.518  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.519  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.521  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.563  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.821  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.821  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.923  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:03.962  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.018  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.018  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.018  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.018  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.018  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.019  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.019  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.019  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.021  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.064  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.322  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.322  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.352  7105  7105 I flutter : HOME_CREATE x=286 y=147 w=132 h=132
+12-24 18:33:04.352  7105  7105 I flutter : PROF_EDIT_BTN x=358 y=1000 w=364 h=132
+12-24 18:33:04.352  7105  7105 I flutter : SHOP_ENTRY x=66 y=1501 w=948 h=154
+12-24 18:33:04.353  7105  7105 I flutter : GAMES_TILE online x=39 y=329 w=1003 h=231
+12-24 18:33:04.353  7105  7105 I flutter : GAMES_TILE rps x=39 y=560 w=1003 h=231
+12-24 18:33:04.353  7105  7105 I flutter : GAMES_TILE sudoku x=39 y=791 w=1003 h=231
+12-24 18:33:04.353  7105  7105 I flutter : GAMES_TILE snake x=39 y=1022 w=1003 h=231
+12-24 18:33:04.353  7105  7105 I flutter : GAMES_TILE domino x=39 y=1253 w=1003 h=231
+12-24 18:33:04.353  7105  7105 I flutter : NAV_ROOMS x=939 y=2106 w=66 h=66
+12-24 18:33:04.353  7105  7105 I flutter : NAV_MEMBERS x=723 y=2106 w=66 h=66
+12-24 18:33:04.353  7105  7105 I flutter : NAV_DMS x=507 y=2106 w=66 h=66
+12-24 18:33:04.355  7105  7105 I flutter : NAV_GAMES x=291 y=2106 w=66 h=66
+12-24 18:33:04.355  7105  7105 I flutter : NAV_ME x=75 y=2106 w=66 h=66
+12-24 18:33:04.424  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.462  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.518  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.518  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.518  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.519  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.519  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.519  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.519  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.519  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.522  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.564  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.794  7105  7105 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.mafiachat.mafiachat_app>
+12-24 18:33:04.822  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.823  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.924  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:04.941  7262  7262 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-24 18:33:04.941  7262  7262 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-24 18:33:05.136     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-24 18:33:04.952   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-24 18:33:04.952  7262  7263 I Gralloc4: mapper 4.x is not supported
+12-24 18:33:04.963  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.019  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.020  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.020  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.020  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.020  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.021  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.021  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.021  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.022  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.065  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.176   523  2240 W PackageManager: Default package for ROLE_HOME is not set in RoleManager
+12-24 18:33:05.249  7105  7105 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-24 18:33:05.249  7105  7105 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-24 18:33:05.258  7105  7128 D EGL_emulation: app_time_stats: avg=1314.28ms min=45.71ms max=5082.73ms count=4
+12-24 18:33:05.324  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.325  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.425  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.466  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.525  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.529  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.529  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.529  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.529  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.529  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.530  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.530  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.530  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.569  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.833  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.836  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.927  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:05.954  7105  7105 I flutter : MEMBER_ROW0 x=-270 y=471 w=1080 h=198
+12-24 18:33:05.955  7105  7105 I flutter : MEMBER_ROW1 x=-270 y=670 w=1080 h=198
+12-24 18:33:05.955  7105  7105 I flutter : MEMBER_ROW2 x=-270 y=868 w=1080 h=198
+12-24 18:33:05.955  7105  7105 I flutter : MEMBER_ROW3 x=-270 y=1066 w=1080 h=198
+12-24 18:33:05.955  7105  7105 I flutter : MEMBER_ROW4 x=-270 y=1264 w=1080 h=198
+12-24 18:33:05.955  7105  7105 I flutter : MEMBER_ROW5 x=-270 y=1462 w=1080 h=198
+12-24 18:33:05.955  7105  7105 I flutter : MEMBER_ROW6 x=-270 y=1660 w=1080 h=198
+12-24 18:33:05.955  7105  7105 I flutter : MEMBER_ROW7 x=-270 y=1858 w=1080 h=198
+12-24 18:33:05.955  7105  7105 I flutter : MEMBER_ROW8 x=-270 y=2056 w=1080 h=198
+12-24 18:33:05.955  7105  7105 I flutter : MEMBER_ROW9 x=-270 y=2254 w=1080 h=198
+12-24 18:33:05.955  7105  7105 I flutter : MEMBER_ROW10 x=-270 y=2452 w=1080 h=198
+12-24 18:33:05.956  7105  7105 I flutter : MEMBER_ROW11 x=-270 y=2650 w=1080 h=198
+12-24 18:33:05.965   523  2240 D WifiNl80211Manager: Scan result ready event
+12-24 18:33:05.965   523  2240 D WifiNative: Scan result ready event
+12-24 18:33:05.986  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.032  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.036  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.037  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.044  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.048  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.054  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.056  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.060  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.066  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.072  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.335  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.339  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.350  7105  7128 D EGL_emulation: app_time_stats: avg=80.97ms min=47.21ms max=116.03ms count=13
+12-24 18:33:06.353  7105  7105 I flutter : GAMES_TILE online x=-232 y=329 w=1003 h=231
+12-24 18:33:06.353  7105  7105 I flutter : GAMES_TILE rps x=-232 y=560 w=1003 h=231
+12-24 18:33:06.353  7105  7105 I flutter : GAMES_TILE sudoku x=-232 y=791 w=1003 h=231
+12-24 18:33:06.353  7105  7105 I flutter : GAMES_TILE snake x=-232 y=1022 w=1003 h=231
+12-24 18:33:06.353  7105  7105 I flutter : GAMES_TILE domino x=-232 y=1253 w=1003 h=231
+12-24 18:33:06.428  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.471  4504  4504 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-24 18:33:06.487  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.535  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.538  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.539  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.546  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.548  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.557  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.558  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.571  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.572  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.573  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.840  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.841  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.930  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:06.988  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.038  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.039  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.040  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.047  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.048  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.057  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.060  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.072  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.076  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.076  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.342  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.342  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.352  7105  7105 I flutter : HOME_CREATE x=16 y=147 w=132 h=132
+12-24 18:33:07.353  7105  7105 I flutter : PROF_EDIT_BTN x=88 y=1000 w=364 h=132
+12-24 18:33:07.353  7105  7105 I flutter : SHOP_ENTRY x=-204 y=1501 w=948 h=154
+12-24 18:33:07.354  7105  7105 I flutter : NAV_ROOMS x=669 y=2106 w=66 h=66
+12-24 18:33:07.354  7105  7105 I flutter : NAV_MEMBERS x=453 y=2106 w=66 h=66
+12-24 18:33:07.354  7105  7105 I flutter : NAV_DMS x=237 y=2106 w=66 h=66
+12-24 18:33:07.354  7105  7105 I flutter : NAV_GAMES x=21 y=2106 w=66 h=66
+12-24 18:33:07.355  7105  7105 I flutter : NAV_ME x=-195 y=2106 w=66 h=66
+12-24 18:33:07.452  7105  7128 D EGL_emulation: app_time_stats: avg=100.19ms min=92.16ms max=105.83ms count=11
+12-24 18:33:07.454  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.489  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.554  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.555  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.556  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.556  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.557  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.557  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.560  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.573  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.578  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.580  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.844  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.845  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.956  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:07.990  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.058  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.060  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.068  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.069  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.069  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.069  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.069  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.076  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.079  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.082  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.253  4504  4504 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-24 18:33:08.345  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.345  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.359  7105  7105 I flutter : GAMES_TILE online x=-232 y=329 w=1003 h=231
+12-24 18:33:08.359  7105  7105 I flutter : GAMES_TILE rps x=-232 y=560 w=1003 h=231
+12-24 18:33:08.359  7105  7105 I flutter : GAMES_TILE sudoku x=-232 y=791 w=1003 h=231
+12-24 18:33:08.359  7105  7105 I flutter : GAMES_TILE snake x=-232 y=1022 w=1003 h=231
+12-24 18:33:08.359  7105  7105 I flutter : GAMES_TILE domino x=-232 y=1253 w=1003 h=231
+12-24 18:33:08.453  7105  7128 D EGL_emulation: app_time_stats: avg=99.99ms min=94.37ms max=106.24ms count=10
+12-24 18:33:08.461  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.493  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.561  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.561  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.571  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.571  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.571  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.571  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.571  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.576  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.580  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.583  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.854  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.855  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:08.953  7105  7105 I flutter : MEMBER_ROW0 x=-270 y=471 w=1080 h=198
+12-24 18:33:08.954  7105  7105 I flutter : MEMBER_ROW1 x=-270 y=670 w=1080 h=198
+12-24 18:33:08.954  7105  7105 I flutter : MEMBER_ROW2 x=-270 y=868 w=1080 h=198
+12-24 18:33:08.954  7105  7105 I flutter : MEMBER_ROW3 x=-270 y=1066 w=1080 h=198
+12-24 18:33:08.954  7105  7105 I flutter : MEMBER_ROW4 x=-270 y=1264 w=1080 h=198
+12-24 18:33:08.954  7105  7105 I flutter : MEMBER_ROW5 x=-270 y=1462 w=1080 h=198
+12-24 18:33:08.954  7105  7105 I flutter : MEMBER_ROW6 x=-270 y=1660 w=1080 h=198
+12-24 18:33:08.954  7105  7105 I flutter : MEMBER_ROW7 x=-270 y=1858 w=1080 h=198
+12-24 18:33:08.954  7105  7105 I flutter : MEMBER_ROW8 x=-270 y=2056 w=1080 h=198
+12-24 18:33:08.954  7105  7105 I flutter : MEMBER_ROW9 x=-270 y=2254 w=1080 h=198
+12-24 18:33:08.954  7105  7105 I flutter : MEMBER_ROW10 x=-270 y=2452 w=1080 h=198
+12-24 18:33:08.954  7105  7105 I flutter : MEMBER_ROW11 x=-270 y=2650 w=1080 h=198
+12-24 18:33:08.970  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.000  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.072  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.075  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.077  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.078  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.080  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.082  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.084  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.085  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.087  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.089  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.362  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.363  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.380  7281  7281 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-24 18:33:09.380  7281  7281 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-24 18:33:09.598     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-24 18:33:09.429   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-24 18:33:09.429  7281  7282 I Gralloc4: mapper 4.x is not supported
+12-24 18:33:09.471  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.474  4504  4504 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-24 18:33:09.486  7105  7128 D EGL_emulation: app_time_stats: avg=103.22ms min=96.97ms max=123.77ms count=10
+12-24 18:33:09.510  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.589  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.589  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.590  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.590  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.591  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.591  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.591  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.591  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.591  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.592  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.593   523  2240 D OomAdjuster: Not killing cached processes
+12-24 18:33:09.593   523  2240 W ProcessStats: Tracking association SourceState{5777d26 com.google.android.gms.persistent/10131 BFgs #13950} whose proc state 4 is better than process ProcessState{b0cd4d0 com.google.android.gms/10131 pkg=com.google.android.gms} proc state 14 (40 skipped)
+12-24 18:33:09.663  5666  5666 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.mdd.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-24 18:33:09.834  5666  5666 D BoundBrokerSvc: onUnbind: Intent { act=com.google.firebase.dynamiclinks.service.START pkg=com.google.android.gms }
+12-24 18:33:09.864  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.864  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:09.972  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.010  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.022   523  2240 W PackageManager: Default package for ROLE_HOME is not set in RoleManager
+12-24 18:33:10.090  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.090  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.093  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.095  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.096  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.097  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.099  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.101  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.102  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.104  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.173   398  1052 D audioserver: FGS Logger Transaction failed
+12-24 18:33:10.173   398  1052 D audioserver: -129
+12-24 18:33:10.216  7105  7105 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.mafiachat.mafiachat_app>
+12-24 18:33:10.223   398   509 D AudioFlinger: mixer(0x76e94bce6930) throttle end: throttle time(33)
+12-24 18:33:10.370  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.371  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.388   398   509 D audioserver: FGS Logger Transaction failed
+12-24 18:33:10.388   398   509 D audioserver: -129
+12-24 18:33:10.390  7105  7105 I flutter : HOME_CREATE x=286 y=147 w=132 h=132
+12-24 18:33:10.390  7105  7105 I flutter : PROF_EDIT_BTN x=358 y=1000 w=364 h=132
+12-24 18:33:10.395  7105  7105 I flutter : SHOP_ENTRY x=66 y=1501 w=948 h=154
+12-24 18:33:10.395  7105  7105 I flutter : GAMES_TILE online x=39 y=329 w=1003 h=231
+12-24 18:33:10.395  7105  7105 I flutter : GAMES_TILE rps x=39 y=560 w=1003 h=231
+12-24 18:33:10.396  7105  7105 I flutter : GAMES_TILE sudoku x=39 y=791 w=1003 h=231
+12-24 18:33:10.396  7105  7105 I flutter : GAMES_TILE snake x=39 y=1022 w=1003 h=231
+12-24 18:33:10.396  7105  7105 I flutter : GAMES_TILE domino x=39 y=1253 w=1003 h=231
+12-24 18:33:10.396  7105  7105 I flutter : NAV_ROOMS x=939 y=2106 w=66 h=66
+12-24 18:33:10.396  7105  7105 I flutter : NAV_MEMBERS x=723 y=2106 w=66 h=66
+12-24 18:33:10.396  7105  7105 I flutter : NAV_DMS x=507 y=2106 w=66 h=66
+12-24 18:33:10.396  7105  7105 I flutter : NAV_GAMES x=291 y=2106 w=66 h=66
+12-24 18:33:10.396  7105  7105 I flutter : NAV_ME x=75 y=2106 w=66 h=66
+12-24 18:33:10.474  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.512  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.591  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.591  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.594  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.596  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.596  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.598  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.598  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.602  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.602  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.604  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.871  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.871  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:10.975  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.013  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.092  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.092  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.095  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.096  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.096  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.099  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.099  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.103  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.103  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.105  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.372  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.373  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.476  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.513  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.592  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.593  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.595  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.596  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.597  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.599  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.599  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.604  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.604  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.605  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.873  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.874  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:11.947  7105  7105 I flutter : MEMBER_ROW0 x=0 y=471 w=1080 h=198
+12-24 18:33:11.947  7105  7105 I flutter : MEMBER_ROW1 x=0 y=670 w=1080 h=198
+12-24 18:33:11.947  7105  7105 I flutter : MEMBER_ROW2 x=0 y=868 w=1080 h=198
+12-24 18:33:11.947  7105  7105 I flutter : MEMBER_ROW3 x=0 y=1066 w=1080 h=198
+12-24 18:33:11.948  7105  7105 I flutter : MEMBER_ROW4 x=0 y=1264 w=1080 h=198
+12-24 18:33:11.948  7105  7105 I flutter : MEMBER_ROW5 x=0 y=1462 w=1080 h=198
+12-24 18:33:11.949  7105  7105 I flutter : MEMBER_ROW6 x=0 y=1660 w=1080 h=198
+12-24 18:33:11.949  7105  7105 I flutter : MEMBER_ROW7 x=0 y=1858 w=1080 h=198
+12-24 18:33:11.950  7105  7105 I flutter : MEMBER_ROW8 x=0 y=2056 w=1080 h=198
+12-24 18:33:11.950  7105  7105 I flutter : MEMBER_ROW9 x=0 y=2254 w=1080 h=198
+12-24 18:33:11.950  7105  7105 I flutter : MEMBER_ROW10 x=0 y=2452 w=1080 h=198
+12-24 18:33:11.951  7105  7105 I flutter : MEMBER_ROW11 x=0 y=2650 w=1080 h=198
+12-24 18:33:11.977  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.015  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.093  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.093  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.095  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.097  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.097  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.099  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.100  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.104  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.104  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.106  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.205   398  1052 D audioserver: FGS Logger Transaction failed
+12-24 18:33:12.205   398  1052 D audioserver: -129
+12-24 18:33:12.218  7105  7105 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-24 18:33:12.218  7105  7105 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-24 18:33:12.241  7105  7128 D EGL_emulation: app_time_stats: avg=249.79ms min=54.82ms max=1836.53ms count=11
+12-24 18:33:12.356  7105  7105 I flutter : GAMES_TILE online x=39 y=329 w=1003 h=231
+12-24 18:33:12.358  7105  7105 I flutter : GAMES_TILE rps x=39 y=560 w=1003 h=231
+12-24 18:33:12.358  7105  7105 I flutter : GAMES_TILE sudoku x=39 y=791 w=1003 h=231
+12-24 18:33:12.358  7105  7105 I flutter : GAMES_TILE snake x=39 y=1022 w=1003 h=231
+12-24 18:33:12.358  7105  7105 I flutter : GAMES_TILE domino x=39 y=1253 w=1003 h=231
+12-24 18:33:12.375  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.387  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.429   398   509 D audioserver: FGS Logger Transaction failed
+12-24 18:33:12.431   398   509 D audioserver: -129
+12-24 18:33:12.477  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.516  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.594  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.594  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.596  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.597  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.597  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.600  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.600  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.604  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.605  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.606  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.876  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.888  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:12.979  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.017  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.094  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.095  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.096  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.097  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.098  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.100  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.101  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.105  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.105  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.107  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.353  7105  7105 I flutter : PROF_EDIT_BTN x=358 y=1000 w=364 h=132
+12-24 18:33:13.353  7105  7105 I flutter : SHOP_ENTRY x=66 y=1501 w=948 h=154
+12-24 18:33:13.353  7105  7105 I flutter : NAV_ROOMS x=939 y=2106 w=66 h=66
+12-24 18:33:13.354  7105  7105 I flutter : NAV_MEMBERS x=723 y=2106 w=66 h=66
+12-24 18:33:13.354  7105  7105 I flutter : NAV_DMS x=507 y=2106 w=66 h=66
+12-24 18:33:13.354  7105  7105 I flutter : NAV_GAMES x=291 y=2106 w=66 h=66
+12-24 18:33:13.354  7105  7105 I flutter : NAV_ME x=75 y=2106 w=66 h=66
+12-24 18:33:13.377  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.389  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.480  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.518  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.596  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.596  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.596  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.598  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.598  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.600  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.600  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.605  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.605  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.607  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.877  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.889  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:13.981  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.019  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.097  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.097  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.098  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.098  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.098  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.102  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.102  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.105  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.106  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.108  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.353  7105  7105 I flutter : GAMES_TILE online x=39 y=329 w=1003 h=231
+12-24 18:33:14.353  7105  7105 I flutter : GAMES_TILE rps x=39 y=560 w=1003 h=231
+12-24 18:33:14.353  7105  7105 I flutter : GAMES_TILE sudoku x=39 y=791 w=1003 h=231
+12-24 18:33:14.353  7105  7105 I flutter : GAMES_TILE snake x=39 y=1022 w=1003 h=231
+12-24 18:33:14.353  7105  7105 I flutter : GAMES_TILE domino x=39 y=1253 w=1003 h=231
+12-24 18:33:14.379  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.390  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.483  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.520  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.597  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.598  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.598  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.598  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.598  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.602  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.603  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.605  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.606  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.608  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.880  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.891  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:14.947  7105  7105 I flutter : MEMBER_ROW0 x=0 y=471 w=1080 h=198
+12-24 18:33:14.947  7105  7105 I flutter : MEMBER_ROW1 x=0 y=670 w=1080 h=198
+12-24 18:33:14.947  7105  7105 I flutter : MEMBER_ROW2 x=0 y=868 w=1080 h=198
+12-24 18:33:14.947  7105  7105 I flutter : MEMBER_ROW3 x=0 y=1066 w=1080 h=198
+12-24 18:33:14.948  7105  7105 I flutter : MEMBER_ROW4 x=0 y=1264 w=1080 h=198
+12-24 18:33:14.948  7105  7105 I flutter : MEMBER_ROW5 x=0 y=1462 w=1080 h=198
+12-24 18:33:14.949  7105  7105 I flutter : MEMBER_ROW6 x=0 y=1660 w=1080 h=198
+12-24 18:33:14.949  7105  7105 I flutter : MEMBER_ROW7 x=0 y=1858 w=1080 h=198
+12-24 18:33:14.950  7105  7105 I flutter : MEMBER_ROW8 x=0 y=2056 w=1080 h=198
+12-24 18:33:14.950  7105  7105 I flutter : MEMBER_ROW9 x=0 y=2254 w=1080 h=198
+12-24 18:33:14.950  7105  7105 I flutter : MEMBER_ROW10 x=0 y=2452 w=1080 h=198
+12-24 18:33:14.951  7105  7105 I flutter : MEMBER_ROW11 x=0 y=2650 w=1080 h=198
+12-24 18:33:14.984  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.021  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.099  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.099  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.099  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.099  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.100  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.103  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.103  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.106  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.107  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.108  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.294  7307  7307 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-24 18:33:15.294   343  1691 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 2385984
+12-24 18:33:15.294  7307  7307 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-24 18:33:15.495     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-24 18:33:15.313   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-24 18:33:15.314  7307  7308 I Gralloc4: mapper 4.x is not supported
+12-24 18:33:15.383  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.392  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.485  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.521  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.534   523  2240 W PackageManager: Default package for ROLE_HOME is not set in RoleManager
+12-24 18:33:15.600   398  1052 D audioserver: FGS Logger Transaction failed
+12-24 18:33:15.600   398  1052 D audioserver: -129
+12-24 18:33:15.600  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.601  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.602  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.602  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.605  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.605  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.605  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.605  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.607  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.608  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.630  7105  7128 D EGL_emulation: app_time_stats: avg=1124.00ms min=21.86ms max=3317.94ms count=3
+12-24 18:33:15.839   398   509 D audioserver: FGS Logger Transaction failed
+12-24 18:33:15.839   398   509 D audioserver: -129
+12-24 18:33:15.889  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.892  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:15.985  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.022  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.102  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.103  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.103  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.103  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.105  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.106  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.106  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.106  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.107  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.107  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.353  7105  7105 I flutter : PROF_EDIT_BTN x=88 y=1000 w=364 h=132
+12-24 18:33:16.353  7105  7105 I flutter : SHOP_ENTRY x=-204 y=1501 w=948 h=154
+12-24 18:33:16.353  7105  7105 I flutter : GAMES_TILE online x=-232 y=329 w=1003 h=231
+12-24 18:33:16.353  7105  7105 I flutter : GAMES_TILE rps x=-232 y=560 w=1003 h=231
+12-24 18:33:16.353  7105  7105 I flutter : GAMES_TILE sudoku x=-232 y=791 w=1003 h=231
+12-24 18:33:16.353  7105  7105 I flutter : GAMES_TILE snake x=-232 y=1022 w=1003 h=231
+12-24 18:33:16.353  7105  7105 I flutter : GAMES_TILE domino x=-232 y=1253 w=1003 h=231
+12-24 18:33:16.353  7105  7105 I flutter : NAV_ROOMS x=669 y=2106 w=66 h=66
+12-24 18:33:16.353  7105  7105 I flutter : NAV_MEMBERS x=453 y=2106 w=66 h=66
+12-24 18:33:16.354  7105  7105 I flutter : NAV_DMS x=237 y=2106 w=66 h=66
+12-24 18:33:16.354  7105  7105 I flutter : NAV_GAMES x=21 y=2106 w=66 h=66
+12-24 18:33:16.354  7105  7105 I flutter : NAV_ME x=-195 y=2106 w=66 h=66
+12-24 18:33:16.391  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.392  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.487  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.522  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.603  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.603  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.604  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.604  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.606  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.606  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.606  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.607  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.608  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.608  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.745   337   369 I netd    : tetherGetStats() -> {[]} <0.46ms>
+12-24 18:33:16.749   337   369 I netd    : bandwidthSetGlobalAlert(2097152) <0.12ms>
+12-24 18:33:16.750   337   369 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.60ms>
+12-24 18:33:16.751   337   369 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.46ms>
+12-24 18:33:16.893  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.893  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:16.989  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.023  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.104  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.104  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.104  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.104  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.106  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.107  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.107  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.107  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.108  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.108  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.394  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.394  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.490  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.523  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.604  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.604  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.605  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.605  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.606  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.607  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.608  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.608  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.608  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.608  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.897  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.897  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:17.947  7105  7105 I flutter : MEMBER_ROW0 x=-270 y=471 w=1080 h=198
+12-24 18:33:17.947  7105  7105 I flutter : MEMBER_ROW1 x=-270 y=670 w=1080 h=198
+12-24 18:33:17.947  7105  7105 I flutter : MEMBER_ROW2 x=-270 y=868 w=1080 h=198
+12-24 18:33:17.947  7105  7105 I flutter : MEMBER_ROW3 x=-270 y=1066 w=1080 h=198
+12-24 18:33:17.948  7105  7105 I flutter : MEMBER_ROW4 x=-270 y=1264 w=1080 h=198
+12-24 18:33:17.948  7105  7105 I flutter : MEMBER_ROW5 x=-270 y=1462 w=1080 h=198
+12-24 18:33:17.949  7105  7105 I flutter : MEMBER_ROW6 x=-270 y=1660 w=1080 h=198
+12-24 18:33:17.949  7105  7105 I flutter : MEMBER_ROW7 x=-270 y=1858 w=1080 h=198
+12-24 18:33:17.950  7105  7105 I flutter : MEMBER_ROW8 x=-270 y=2056 w=1080 h=198
+12-24 18:33:17.950  7105  7105 I flutter : MEMBER_ROW9 x=-270 y=2254 w=1080 h=198
+12-24 18:33:17.950  7105  7105 I flutter : MEMBER_ROW10 x=-270 y=2452 w=1080 h=198
+12-24 18:33:17.951  7105  7105 I flutter : MEMBER_ROW11 x=-270 y=2650 w=1080 h=198
+12-24 18:33:17.991  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.024  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.104  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.105  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.105  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.105  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.106  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.108  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.108  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.108  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.108  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.109  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.233  4504  4504 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-24 18:33:18.353  7105  7105 I flutter : GAMES_TILE online x=-232 y=329 w=1003 h=231
+12-24 18:33:18.353  7105  7105 I flutter : GAMES_TILE rps x=-232 y=560 w=1003 h=231
+12-24 18:33:18.353  7105  7105 I flutter : GAMES_TILE sudoku x=-232 y=791 w=1003 h=231
+12-24 18:33:18.353  7105  7105 I flutter : GAMES_TILE snake x=-232 y=1022 w=1003 h=231
+12-24 18:33:18.353  7105  7105 I flutter : GAMES_TILE domino x=-232 y=1253 w=1003 h=231
+12-24 18:33:18.398  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.398  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.489  4504  4504 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-24 18:33:18.492  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.526  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.605  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.607  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.608  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.609  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.609  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.610  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.610  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.610  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.610  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.610  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.650   343  1691 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 2533952
+12-24 18:33:18.694  7327  7327 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-24 18:33:18.694  7327  7327 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-24 18:33:18.710   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-24 18:33:18.710  7327  7328 I Gralloc4: mapper 4.x is not supported
+12-24 18:33:18.892     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-24 18:33:18.898  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.899  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:18.925   523  1095 W PackageManager: Default package for ROLE_HOME is not set in RoleManager
+12-24 18:33:19.163     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7338 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-24 18:33:18.992  1053  1053 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-24 18:33:19.186     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7341 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

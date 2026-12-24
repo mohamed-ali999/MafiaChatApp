@@ -1,0 +1,163 @@
+run=51642003361 sha=fe10836f445088d81a28e15f34e4281170469d63
+adb_device_wait=0
+boot_completed after 0 waits
+focus_waits=0   mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+wait 0 |   mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+try0 focus=  mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} resumed=    topResumedActivity=ActivityRecord{242c6a4 u0 com.mafiachat.mafiachat_app/.MainActivity t12}
+  mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+shot-01-login.png |   mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{242c6a4 u0 com.mafiachat.mafiachat_app/.MainActivity t12}
+try0 focus=  mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} resumed=    topResumedActivity=ActivityRecord{242c6a4 u0 com.mafiachat.mafiachat_app/.MainActivity t12}
+  mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+shot-02-room-list.png |   mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{242c6a4 u0 com.mafiachat.mafiachat_app/.MainActivity t12}
+try0 focus=  mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} resumed=    topResumedActivity=ActivityRecord{242c6a4 u0 com.mafiachat.mafiachat_app/.MainActivity t12}
+  mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+shot-03-room.png |   mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{242c6a4 u0 com.mafiachat.mafiachat_app/.MainActivity t12}
+composer block removed (typing proof deferred)
+mic_seat1 12-24 18:26:43.100  4770  4770 I flutter : MIC_SEAT1 x=781 y=301 w=165 h=146
+mic_seat2 12-24 18:26:43.100  4770  4770 I flutter : MIC_SEAT2 x=466 y=301 w=165 h=146
+mic_seat3 12-24 18:26:46.100  4770  4770 I flutter : MIC_SEAT3 x=150 y=301 w=165 h=146
+mic_tap_try 863 374
+mic_join_ok seat_tap=863,374 12-24 18:26:46.714  4770  4770 I flutter : MIC_JOIN seat=1 uid=WPzZlu5TL8Uq23aNOHA5sraMQbE3
+shot-32-mic-seats.png |   mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{242c6a4 u0 com.mafiachat.mafiachat_app/.MainActivity t12}
+mic_creds_email_suffix=mafia.local
+1
+chrome=/usr/bin/google-chrome
+[3506:3506:1224/182708.610622:INFO:CONSOLE:9] "MICP PEER state=new in_bytes=0 out_bytes=0 level=0.000", source: http://127.0.0.1:8899/mic_peer.html?run=51642003361 (9)
+[3506:3506:1224/182711.604481:INFO:CONSOLE:9] "MICP PEER state=new in_bytes=0 out_bytes=0 level=0.000", source: http://127.0.0.1:8899/mic_peer.html?run=51642003361 (9)
+[3506:3506:1224/182714.604501:INFO:CONSOLE:9] "MICP PEER state=new in_bytes=0 out_bytes=0 level=0.000", source: http://127.0.0.1:8899/mic_peer.html?run=51642003361 (9)
+[3506:3506:1224/182717.604518:INFO:CONSOLE:9] "MICP PEER state=new in_bytes=0 out_bytes=0 level=0.000", source: http://127.0.0.1:8899/mic_peer.html?run=51642003361 (9)
+[3506:3506:1224/182720.604536:INFO:CONSOLE:9] "MICP PEER state=new in_bytes=0 out_bytes=0 level=0.000", source: http://127.0.0.1:8899/mic_peer.html?run=51642003361 (9)
+[3506:3506:1224/182723.604505:INFO:CONSOLE:9] "MICP PEER state=new in_bytes=0 out_bytes=0 level=0.000", source: http://127.0.0.1:8899/mic_peer.html?run=51642003361 (9)
+[3506:3506:1224/182726.604724:INFO:CONSOLE:9] "MICP PEER state=new in_bytes=0 out_bytes=0 level=0.000", source: http://127.0.0.1:8899/mic_peer.html?run=51642003361 (9)
+[3506:3506:1224/182729.605752:INFO:CONSOLE:9] "MICP PEER state=new in_bytes=0 out_bytes=0 level=0.000", source: http://127.0.0.1:8899/mic_peer.html?run=51642003361 (9)
+[3506:3506:1224/182732.604513:INFO:CONSOLE:9] "MICP PEER state=new in_bytes=0 out_bytes=0 level=0.000", source: http://127.0.0.1:8899/mic_peer.html?run=51642003361 (9)
+[3506:3506:1224/182735.604484:INFO:CONSOLE:9] "MICP PEER state=new in_bytes=0 out_bytes=0 level=0.000", source: http://127.0.0.1:8899/mic_peer.html?run=51642003361 (9)
+[3506:3506:1224/182738.604531:INFO:CONSOLE:9] "MICP PEER state=new in_bytes=0 out_bytes=0 level=0.000", source: http://127.0.0.1:8899/mic_peer.html?run=51642003361 (9)
+[3506:3506:1224/182741.604498:INFO:CONSOLE:9] "MICP PEER state=new in_bytes=0 out_bytes=0 level=0.000", source: http://127.0.0.1:8899/mic_peer.html?run=51642003361 (9)
+shot-33-mic-peer-joined.png |   mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{242c6a4 u0 com.mafiachat.mafiachat_app/.MainActivity t12}
+peer_seat_cleanup room=room_ai_ask seat=2 after=null
+mic_last 12-24 18:27:07.102  4770  4770 I flutter : MIC_STATS peer=BzmOJAfW2FOMo8yqo7gv7DJMNNg2 state=null in_bytes=0 level=0.000
+mic_stats_count 1
+MIC_NO_AUDIO 12-24 18:27:07.102  4770  4770 I flutter : MIC_STATS peer=BzmOJAfW2FOMo8yqo7gv7DJMNNg2 state=null in_bytes=0 level=0.000
+mic_btn 12-24 18:27:40.100  4770  4770 I flutter : MIC_BTN x=499 y=532 w=83 h=83
+mic_mute_off 12-24 18:27:42.950  4770  4770 I flutter : MIC_MUTE on=1 seat=1
+shot-34-mic-muted.png |   mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{242c6a4 u0 com.mafiachat.mafiachat_app/.MainActivity t12}
+mic_mute_on 12-24 18:27:46.589  4770  4770 I flutter : MIC_MUTE on=0 seat=1
+shot-35-mic-open.png |   mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{242c6a4 u0 com.mafiachat.mafiachat_app/.MainActivity t12}
+mic_leave 12-24 18:27:50.267  4770  4770 I flutter : MIC_LEAVE seat=1 uid=WPzZlu5TL8Uq23aNOHA5sraMQbE3
+shot-36-mic-left.png | forced-capture
+MIC_BLOCK_DONE
+wav_b64_len=21392
+audio_in 	Input Method Service UID=10141
+ Available input devices (4):
+   - Input MixPorts (3):
+voice_room=room_ai_ask
+voice_auth uidlen=28 toklen=924
+voice_peer uidlen=28
+voice_post {"name":"-P9dIoyWjh8eYg1cgbY0"}
+shot-37-voice-note.png |   mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{242c6a4 u0 com.mafiachat.mafiachat_app/.MainActivity t12}
+voice_playbtn 12-24 18:28:08.816  4770  4770 I flutter : VOICE_PLAYBTN x=512 y=1203 w=94 h=94
+voice_play 12-24 18:28:14.814  4770  4770 I flutter : VOICE_PLAYBTN x=512 y=1203 w=94 h=94
+shot-38-voice-playing.png |   mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{242c6a4 u0 com.mafiachat.mafiachat_app/.MainActivity t12}
+mention_post {"name":"-P9dItsNnqMsHfvgW-CK"}
+mention_hit 12-24 18:28:16.898  4770  4770 I flutter : MENTION_HIT key=-P9dItsNnqMsHfvgW-CK from=منشن تجريبي
+shot-39-mention.png |   mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{242c6a4 u0 com.mafiachat.mafiachat_app/.MainActivity t12}
+MENTION_NO_AT_BTN
+name_rect 12-24 18:28:25.100  4770  4770 I flutter : MSG_NAME -P9dIoyWjh8eYg1cgbY0 x=244 y=1143 w=195 h=50
+name_insert 12-24 18:28:26.761  4770  4770 I flutter : MENTION_INSERT handle=xC3aoctkTTTfqc53yNYxEZwH0dS2 text=@xC3aoctkTTTfqc53yNYxEZwH0dS2 
+shot-42-name-mention.png |   mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{242c6a4 u0 com.mafiachat.mafiachat_app/.MainActivity t12}
+name_send_rect 12-24 18:28:34.100  4770  4770 I flutter : ROOM_SEND x=28 y=1991 w=127 h=127
+name_sent_text 
+NAME_MENTION_FAIL
+name_send_retry_rect 12-24 18:28:40.100  4770  4770 I flutter : ROOM_SEND x=28 y=1991 w=127 h=127
+name_sent_text2 
+NAME_MENTION_FAIL2
+shot-43-name-mention-sent.png |   mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{242c6a4 u0 com.mafiachat.mafiachat_app/.MainActivity t12}
+test_msgs_left 0
+VOICE_BLOCK_DONE
+prof_uid_len=28
+avatar_pushed -rw-rw---- 1 u0_a175 media_rw 65860 2026-12-24 18:28 /sdcard/Pictures/ci_avatar.png
+prof_edit_btn 12-24 18:28:51.322  4770  4770 I flutter : PROF_EDIT_BTN x=88 y=1000 w=364 h=132
+shot-44-profile-edit.png |   mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{242c6a4 u0 com.mafiachat.mafiachat_app/.MainActivity t12}
+PROF_NO_AVATAR_BTN
+PROF_NO_STATUS
+PROF_NO_SAVE
+PROFILE_BLOCK_DONE
+shop_entry 12-24 18:29:00.315  4770  4770 I flutter : SHOP_ENTRY x=-204 y=1501 w=948 h=154
+shot-60-shop.png |   mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{242c6a4 u0 com.mafiachat.mafiachat_app/.MainActivity t12}
+shop_item 
+SHOP_NO_ITEM
+gift_test_uid_len=28
+shot-64-members.png |   mCurrentFocus=Window{c717c9c u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{242c6a4 u0 com.mafiachat.mafiachat_app/.MainActivity t12}
+nav_members 12-24 18:29:12.325  4770  4770 I flutter : NAV_MEMBERS x=723 y=2106 w=66 h=66
+shot-64-members.png |   mCurrentFocus=Window{32e6299 u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{ffdb275 u0 com.mafiachat.mafiachat_app/.MainActivity t13}
+member_open0 
+member_open1 
+member_open2 
+member_open3 
+member_open4 
+member_open5 
+member_open6 
+member_open7 
+member_open8 
+member_open9 
+member_open10 
+member_open11 
+GIFT_DONE=0
+gift_feed_left 1
+SHOP_BLOCK_DONE
+room2_uid_len=28
+rooms_before=room_0hxuu,room_9czbo,room_ai_ask,room_yik3a
+home_create 12-24 18:29:38.056  4770  4770 I flutter : HOME_CREATE x=286 y=147 w=132 h=132
+shot-50-create-room.png |   mCurrentFocus=Window{4482ddc u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+NO_CR_SAVE_RECT
+room_new_id=
+NO_NEW_ROOM_ID
+ROOM2_BLOCK_DONE
+app_restart_for_room
+in_room_after_restart
+room_for_block=
+NO_RID_FILE
+in_room_ok
+room_for_block=
+NO_RID_FILE
+try0 focus=  mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} resumed=    topResumedActivity=ActivityRecord{1d56b04 u0 com.mafiachat.mafiachat_app/.MainActivity t27}
+  mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+shot-06-story-sheet.png |   mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{1d56b04 u0 com.mafiachat.mafiachat_app/.MainActivity t27}
+try0 focus=  mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} resumed=    topResumedActivity=ActivityRecord{1d56b04 u0 com.mafiachat.mafiachat_app/.MainActivity t27}
+  mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+shot-07-story-text.png |   mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{1d56b04 u0 com.mafiachat.mafiachat_app/.MainActivity t27}
+try0 focus=  mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} resumed=    topResumedActivity=ActivityRecord{1d56b04 u0 com.mafiachat.mafiachat_app/.MainActivity t27}
+  mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+shot-08-after-publish.png |   mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{1d56b04 u0 com.mafiachat.mafiachat_app/.MainActivity t27}
+try0 focus=  mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} resumed=    topResumedActivity=ActivityRecord{1d56b04 u0 com.mafiachat.mafiachat_app/.MainActivity t27}
+  mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+shot-09-story-viewer.png |   mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{1d56b04 u0 com.mafiachat.mafiachat_app/.MainActivity t27}
+try0 focus=  mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} resumed=    topResumedActivity=ActivityRecord{1d56b04 u0 com.mafiachat.mafiachat_app/.MainActivity t27}
+  mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+shot-10-games-tab.png |   mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{1d56b04 u0 com.mafiachat.mafiachat_app/.MainActivity t27}
+try0 focus=  mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} resumed=    topResumedActivity=ActivityRecord{1d56b04 u0 com.mafiachat.mafiachat_app/.MainActivity t27}
+  mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+shot-11-games-panel.png |   mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity} |     topResumedActivity=ActivityRecord{1d56b04 u0 com.mafiachat.mafiachat_app/.MainActivity t27}
+nav_dms 12-24 18:33:22.354  7105  7105 I flutter : NAV_DMS x=507 y=2106 w=66 h=66
+shot-80-dms.png |   mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+shot-81-dm-thread.png |   mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+shot-82-notifications.png |   mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+nav_me 12-24 18:33:40.354  7105  7105 I flutter : NAV_ME x=75 y=2106 w=66 h=66
+shot-83-me.png |   mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+shot-84-me-scrolled.png |   mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+nav_members 12-24 18:33:46.353  7105  7105 I flutter : NAV_MEMBERS x=723 y=2106 w=66 h=66
+shot-85-members.png |   mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+nav_games 12-24 18:33:52.354  7105  7105 I flutter : NAV_GAMES x=291 y=2106 w=66 h=66
+shot-86-games.png |   mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+nav_rooms 12-24 18:33:55.353  7105  7105 I flutter : NAV_ROOMS x=939 y=2106 w=66 h=66
+shot-87-rooms.png |   mCurrentFocus=Window{41777da u0 com.mafiachat.mafiachat_app/com.mafiachat.mafiachat_app.MainActivity}
+REVIEW_BLOCK_DONE
+app_restart_for_room
+in_room_after_restart
+room_for_block=
+NO_RID_FILE
+cleanup_room=
+cleanup_room_after={"room_0hxuu":true,"room_9czbo":true,"room_ai_ask":true,"room_yik3a":true}
+cleanup_rooms=room_0hxuu,room_9czbo,room_ai_ask,room_yik3a
+CLEANUP_BLOCK_DONE
