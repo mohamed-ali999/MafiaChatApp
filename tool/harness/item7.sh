@@ -24,26 +24,30 @@ shot(){
 }
 AUTH=$(curl -s -m 25 -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=$KEY" -H 'Content-Type: application/json' -d "{\"email\":\"$(cat .ci_user)@mafia.local\",\"password\":\"$(cat .ci_pass)\",\"returnSecureToken\":true}")
 TOK=$(echo "$AUTH" | jq -r '.idToken'); MYU=$(echo "$AUTH" | jq -r '.localId')
-# ارجع للرئيسية (٣ رجوع)، وبعدين تبويب الغرف بإحداثيات ثابتة (الـnav ثابت)
-adb shell input keyevent 4; sleep 1
-adb shell input keyevent 4; sleep 1
-adb shell input keyevent 4; sleep 2
-adb shell input tap 961 2136; sleep 5
-adb logcat -c
-RID=""
-for Y in 706 932 1157 1552 476; do
-  adb shell input tap 540 $Y; sleep 7
-  RID=$(adb logcat -d | grep 'ROOM_ID ' | tail -1 | sed -n 's/.*ROOM_ID //p')
-  [ -n "$RID" ] && break
+ensure_room(){
+  adb logcat -c; sleep 4
+  F=$(adb logcat -d | grep 'ROOM_FIELD ' | tail -1)
+  if [ -n "$F" ]; then log "in_room_ok $F"; return 0; fi
+  log "in_room_nav_needed"
   adb shell input keyevent 4; sleep 2
-done
-WANT=$(cat /tmp/rid.txt 2>/dev/null)
-log "room_entered=$RID want=$WANT"
-if [ -z "$RID" ]; then
-  shot shot-78-no-room.png
-  log "NO_ROOM_ENTERED"
-  exit 0
-fi
+  adb shell input keyevent 4; sleep 2
+  adb shell input tap 961 2136; sleep 4
+  adb shell input tap 540 706; sleep 9
+  adb logcat -c; sleep 4
+  F=$(adb logcat -d | grep 'ROOM_FIELD ' | tail -1)
+  if [ -n "$F" ]; then log "in_room_after_nav $F"; return 0; fi
+  adb shell input tap 540 932; sleep 9
+  adb logcat -c; sleep 4
+  F=$(adb logcat -d | grep 'ROOM_FIELD ' | tail -1)
+  if [ -n "$F" ]; then log "in_room_after_nav2 $F"; return 0; fi
+  shot shot-79-not-in-room.png
+  log "NOT_IN_ROOM"
+  return 1
+}
+ensure_room || exit 0
+RID=$(cat /tmp/rid.txt 2>/dev/null)
+log "room_for_block=$RID"
+[ -z "$RID" ] && { log "NO_RID_FILE"; exit 0; }
 log "item7_room=$RID"
 
 # ===== ١) استفتاء: نعمله من الداتابيز زي ما الشات بيعمل، ونجرب نصوّت من التطبيق =====

@@ -60,14 +60,14 @@ echo "== BLOCK profile.sh start =="
 timeout 300 sh /tmp/profile.sh || true
 echo "== BLOCK profile.sh end ==" 
 cp tool/harness/room2.sh /tmp/room2.sh
-echo "== BLOCK room2.sh start ==" 
-timeout 300 sh /tmp/room2.sh || true
-echo "== BLOCK room2.sh end ==" 
 cp tool/harness/shop.sh /tmp/shop.sh
 echo "== BLOCK shop.sh start ==" 
 timeout 300 sh /tmp/shop.sh || true
 echo "== BLOCK shop.sh end ==" 
 cp tool/harness/admin.sh /tmp/admin.sh
+echo "== BLOCK room2.sh start ==" 
+timeout 300 sh /tmp/room2.sh || true
+echo "== BLOCK room2.sh end ==" 
 echo "== BLOCK admin.sh start ==" 
 timeout 300 sh /tmp/admin.sh || true
 echo "== BLOCK admin.sh end ==" 
