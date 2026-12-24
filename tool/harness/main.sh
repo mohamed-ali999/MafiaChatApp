@@ -8,7 +8,7 @@ adb wait-for-device
 j=0; while [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != "1" ] && [ $j -lt 80 ]; do sleep 3; j=$((j+1)); done; echo "boot_completed after $j waits" >> state.log
 sleep 20
 adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard; true
-adb install -r app-release.apk
+adb install -r app-x86_64-release.apk
 adb shell pm grant com.mafiachat.mafiachat_app android.permission.RECORD_AUDIO || true
 adb shell screencap -p /sdcard/Pictures/test.png || true
 adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/test.png > /dev/null 2>&1 || true
