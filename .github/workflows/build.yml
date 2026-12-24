@@ -76,11 +76,18 @@ jobs:
           name: mafiachat-apk
           path: build/app/outputs/flutter-apk/app-release.apk
 
+      - name: Read app version
+        id: ver
+        run: |
+          V=$(awk '/^version:/{print $2}' pubspec.yaml | cut -d+ -f1)
+          echo "v=$V" >> "$GITHUB_OUTPUT"
+          echo "version=$V"
+
       - name: Attach APK to a release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.6.16
-          name: "شات قروب العواطلية 1.6.5"
+          tag_name: v${{ steps.ver.outputs.v }}
+          name: "شات قروب العواطلية ${{ steps.ver.outputs.v }}"
           body: "نسخة الأندرويد 1.6.5: دخول، الغرف، الكتابة، إرسال الصور والفيديو، مايك الغرفة، الأعضاء، الخاص، الإشعارات، الهدايا، صارحني والرسايل المجهولة، ملفي، الستوري، وألعاب أونلاين: إكس أو، شطرنج، دومينو، وسلم وتعبان."
           files: build/app/outputs/flutter-apk/app-release.apk
 
