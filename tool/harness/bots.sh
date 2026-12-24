@@ -25,17 +25,29 @@ shot(){
 AUTH=$(curl -s -m 25 -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=$KEY" -H 'Content-Type: application/json' -d "{\"email\":\"$(cat .ci_user)@mafia.local\",\"password\":\"$(cat .ci_pass)\",\"returnSecureToken\":true}")
 TOK=$(echo "$AUTH" | jq -r '.idToken'); MYU=$(echo "$AUTH" | jq -r '.localId')
 
-# ادخل غرفتنا (cispace) من قائمة الغرف — لوجكات نضيفة كل مرة
+# ارجع للرئيسية ٣ مرات، وبعدين افتح تبويب الغرف بزرار جديد مش قديم
+adb shell input keyevent 4; sleep 1
+adb shell input keyevent 4; sleep 1
 adb shell input keyevent 4; sleep 2
-adb shell input keyevent 4; sleep 2
+adb logcat -c
+sleep 5
 RB=$(adb logcat -d | grep 'NAV_ROOMS ' | tail -1); log "nav_rooms_rect $RB"
 tapel "$RB"; sleep 4
 adb logcat -c
-adb shell input tap 540 694; sleep 9
+adb shell input tap 540 706; sleep 9
 RID=$(adb logcat -d | grep 'ROOM_ID ' | tail -1 | sed -n 's/.*ROOM_ID //p')
+if [ -z "$RID" ]; then
+  log "room_retry"
+  adb shell input tap 540 932; sleep 8
+  RID=$(adb logcat -d | grep 'ROOM_ID ' | tail -1 | sed -n 's/.*ROOM_ID //p')
+fi
 WANT=$(cat /tmp/rid.txt 2>/dev/null)
 log "room_entered=$RID want=$WANT"
-[ -z "$RID" ] && { log "NO_ROOM_ENTERED"; exit 0; }
+if [ -z "$RID" ]; then
+  shot shot-78-no-room.png
+  log "NO_ROOM_ENTERED"
+  exit 0
+fi
 log "bots_room=$RID"
 
 # نسخة من الإعدادات الحالية عشان نرجّعها بالظبط
