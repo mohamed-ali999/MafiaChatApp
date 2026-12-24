@@ -1,7 +1,7 @@
 name: mafiachat_app
 description: "شات قروب العواطلية — تطبيق أندرويد"
 publish_to: 'none'
-version: 1.6.24+58
+version: 1.6.25+59
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
